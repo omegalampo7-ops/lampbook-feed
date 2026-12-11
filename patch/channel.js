@@ -1,0 +1,252 @@
+  /* ===== 2.7 — قناة LampBook جوه التطبيق =====
+     مصدر البيانات: feed.json من ريبو lampbook-feed (بيتحدّث من GitHub Action كل ٣٠ دقيقة)،
+     ونسخة مدمجة في js/feed.js عشان التطبيق يشتغل من غير نت. */
+  var FEED_URL = 'https://raw.githubusercontent.com/omegalampo7-ops/lampbook-feed/main/feed.json';
+  var FEED = null, curVid = null, feedTried = false;
+
+  function el(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function safeThumb(v) {
+    var u = (v && v.thumb) || '';
+    return /^https:\/\/i\.ytimg\.com\/vi\/[A-Za-z0-9_-]+\/[a-z0-9]+\.jpg$/.test(u) ? u : '';
+  }
+  function safeLink(u) {
+    return /^https:\/\//.test(String(u || '')) ? u : '';
+  }
+  function videoById(id) {
+    if (!FEED) return null;
+    for (var i = 0; i < FEED.videos.length; i++) if (FEED.videos[i].id === id) return FEED.videos[i];
+    return null;
+  }
+  function videoForBody(bid) {
+    if (!FEED) return null;
+    for (var i = 0; i < FEED.videos.length; i++) {
+      var v = FEED.videos[i];
+      if (v.topic && v.topic.kind === 'body' && v.topic.id === bid) return v;
+    }
+    return null;
+  }
+  function relTime(iso) {
+    var t = Date.parse(iso);
+    if (!t) return '';
+    var mins = Math.round((Date.now() - t) / 60000);
+    if (mins < 1) return 'الآن';
+    if (mins < 60) return 'قبل ' + ar(mins) + ' دقيقة';
+    var hrs = Math.round(mins / 60);
+    if (hrs < 24) return 'قبل ' + ar(hrs) + ' ساعة';
+    var days = Math.round(hrs / 24);
+    if (days === 1) return 'امبارح';
+    if (days < 30) return 'قبل ' + ar(days) + ' يوم';
+    var d = new Date(t);
+    return ar(d.getDate()) + '/' + ar(d.getMonth() + 1) + '/' + ar(d.getFullYear());
+  }
+  function sourceName(v) {
+    var s = v && v.source;
+    if (!s) return 'المصدر في الوصف';
+    if (s.name) return s.name;
+    if (s.url) return s.url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+    return 'المصدر في الوصف';
+  }
+  function chipHtml(v) {
+    var t = v && v.topic;
+    if (!t) return '<span class="chv-chip off">من غير جسم</span>';
+    return '<span class="chv-chip">' + esc(t.label) + '</span>';
+  }
+  function newer(a, b) {
+    if (!a || !a.videos || !a.videos.length) return b;
+    if (!b || !b.videos || !b.videos.length) return a;
+    return (Date.parse(a.updated) || 0) >= (Date.parse(b.updated) || 0) ? a : b;
+  }
+
+  function renderChannel() {
+    if (!FEED || !FEED.videos.length) return;
+    var vs = FEED.videos, hero = vs[0];
+    var cbSub = el('chb-sub'), cSub = el('chv-sub');
+    if (cbSub) cbSub.textContent = hero.title.length > 26 ? hero.title.slice(0, 26) + '…' : hero.title;
+    if (cSub) cSub.textContent = ar(vs.length) + ' فيديو · اتحدّث ' + relTime(FEED.updated);
+    var body = el('chv-body');
+    if (!body) return;
+    var h = '';
+    var ht = safeThumb(hero);
+    h += '<button class="chv-hero" data-vid="' + esc(hero.id) + '">';
+    h += '<span class="chv-hth"' + (ht ? ' style="background-image:url(&quot;' + esc(ht) + '&quot;)"' : '') + '>' +
+      (ht ? '<img src="' + esc(ht) + '" alt="">' : '') +
+      '<span class="chv-grad"></span><span class="chv-badge">جديد</span><span class="chv-bigplay">▶</span></span>';
+    h += '<span class="chv-htx"><b>' + esc(hero.title) + '</b><span class="chv-hm">' + chipHtml(hero) +
+      '<em>' + esc(sourceName(hero)) + '</em><em>' + relTime(hero.published) + '</em></span></span></button>';
+    h += '<div class="chv-sec"><span>كل الفيديوهات</span><i>' + ar(vs.length) + '</i></div><div class="chv-grid">';
+    for (var i = 1; i < vs.length; i++) {
+      var v = vs[i], t = safeThumb(v);
+      h += '<button class="chv-card" data-vid="' + esc(v.id) + '" style="animation-delay:' + Math.min(i * 35, 350) + 'ms">';
+      h += '<span class="chv-th"' + (t ? ' style="background-image:url(&quot;' + esc(t) + '&quot;)"' : '') + '>' +
+        (t ? '<img src="' + esc(t) + '" alt="" loading="lazy">' : '') + '<i class="chv-pl">▶</i></span>';
+      h += '<span class="chv-ct">' + esc(v.title) + '</span>';
+      h += '<span class="chv-cm">' + chipHtml(v) + '<em>' + relTime(v.published) + '</em></span>';
+      h += '</button>';
+    }
+    h += '</div>';
+    body.innerHTML = h;
+    var btn = el('chbtn-thumb');
+    var hthumb = safeThumb(hero);
+    if (btn && hthumb) btn.style.backgroundImage = 'url("' + hthumb + '")';
+  }
+
+  function openChannel() {
+    if (!FEED) return;
+    document.body.classList.remove('vfocus');
+    document.body.classList.add('chon');
+    var tools = el('tools'); if (tools) tools.classList.remove('show');
+    renderChannel();
+    if (!document.body.classList.contains('simson')) {
+      var home = el('home'); if (home && home.onclick) home.onclick();
+    }
+  }
+  function closeChannel() { document.body.classList.remove('chon'); }
+
+  function focusTopic(t) {
+    if (!t) return;
+    var sheet = el('sheet'), i;
+    if (t.kind === 'body' && byId[t.id]) {
+      travelTo(t.id);
+      if (sheet) sheet.classList.remove('open');
+    } else if (t.kind === 'deepsky') {
+      showDeepSky();
+      for (i = 0; i < D.deepsky.length; i++) if (D.deepsky[i].id === t.id) { travelToDeep(i); break; }
+    } else if (t.kind === 'galaxy') {
+      showGalaxies();
+      for (i = 0; i < D.galaxies.length; i++) if (D.galaxies[i].id === t.id) { travelToGalaxy(i); break; }
+    } else if (t.kind === 'deepsky-group') {
+      showDeepSky();
+      var b = el('dg-' + t.id);
+      if (b && b.onclick) b.onclick();
+    } else if (t.kind === 'missions') {
+      showMissions();
+    } else if (t.kind === 'solar') {
+      showSolar();
+    }
+  }
+
+  function openVideo(v) {
+    if (!v) return;
+    curVid = v;
+    document.body.classList.remove('chon');
+    document.body.classList.add('vfocus');
+    el('vc-title').textContent = v.title;
+    el('vc-meta').innerHTML = chipHtml(v) + '<span class="dot">·</span>' + esc(sourceName(v)) +
+      '<span class="dot">·</span>' + relTime(v.published);
+    var t = safeThumb(v);
+    el('vc-thumb').style.backgroundImage = t ? 'url("' + t + '")' : '';
+    var src = el('vc-src');
+    if (v.source && safeLink(v.source.url)) { src.href = v.source.url; src.style.display = ''; }
+    else { src.style.display = 'none'; }
+    var fb = el('vc-facts');
+    fb.style.display = v.topic && v.topic.kind === 'body' ? '' : 'none';
+    focusTopic(v.topic);
+    try { localStorage.setItem('lbseen', v.id); } catch (e) {}
+    var dot = el('chb-dot'); if (dot) dot.style.display = 'none';
+  }
+  function closeVideo() { document.body.classList.remove('vfocus'); openChannel(); }
+
+  function playVideo(v) {
+    if (!v) return;
+    el('pl-frame').src = 'https://www.youtube.com/embed/' + encodeURIComponent(v.id) +
+      '?autoplay=1&rel=0&playsinline=1&modestbranding=1';
+    el('pl-title').textContent = v.title;
+    el('pl-ext').href = v.url;
+    document.body.classList.add('plon');
+  }
+  function closePlayer() {
+    el('pl-frame').src = 'about:blank';
+    document.body.classList.remove('plon');
+  }
+
+  function lbBodyVideo(b) {
+    var box = el('bvideo');
+    if (!box) return;
+    var v = b ? videoForBody(b.id) : null;
+    if (!v) { box.hidden = true; box.innerHTML = ''; return; }
+    var t = safeThumb(v);
+    box.hidden = false;
+    box.innerHTML = '<button class="bv" data-bvid="' + esc(v.id) + '">' +
+      '<span class="bv-th"' + (t ? ' style="background-image:url(&quot;' + esc(t) + '&quot;)"' : '') + '><i>▶</i></span>' +
+      '<span class="bv-tx"><b>' + esc(v.title) + '</b><span>' + chipHtml(v) + ' · ' + esc(sourceName(v)) +
+      '</span></span></button>';
+  }
+  window.lbBodyVideo = lbBodyVideo;
+
+  function loadFeed() {
+    if (feedTried) return;
+    feedTried = true;
+    var cached = null;
+    try { cached = JSON.parse(localStorage.getItem('lbfeed') || 'null'); } catch (e) {}
+    FEED = newer(window.LBFEED || null, cached);
+    if (FEED) { renderChannel(); linkBodies(); }
+    if (!window.fetch) return;
+    fetch(FEED_URL + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (f) {
+        if (!f || !f.videos || !f.videos.length) return;
+        if (newer(f, FEED) !== f) return;
+        FEED = f;
+        try { localStorage.setItem('lbfeed', JSON.stringify(f)); } catch (e) {}
+        renderChannel(); linkBodies();
+      })
+      .catch(function () {});
+  }
+  function linkBodies() {
+    if (!FEED) return;
+    BODIES.forEach(function (b) {
+      var v = videoForBody(b.id);
+      if (v) b.video = v.url;
+    });
+    var dot = el('chb-dot'), seen = null;
+    try { seen = localStorage.getItem('lbseen'); } catch (e) {}
+    if (dot && FEED.videos[0] && FEED.videos[0].id !== seen) dot.style.display = '';
+  }
+
+  var btnCh = el('chbtn');
+  if (btnCh) btnCh.onclick = openChannel;
+  var btnChClose = el('chv-close');
+  if (btnChClose) btnChClose.onclick = closeChannel;
+  var bodyCh = el('chv-body');
+  if (bodyCh) bodyCh.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('[data-vid]') : null;
+    if (b) { sfx(660, 0.09); openVideo(videoById(b.getAttribute('data-vid'))); }
+  });
+  var vcClose = el('vc-close'); if (vcClose) vcClose.onclick = closeVideo;
+  var vcPlay = el('vc-play'); if (vcPlay) vcPlay.onclick = function () { playVideo(curVid); };
+  var vcThumb = el('vc-thumb'); if (vcThumb) vcThumb.onclick = function () { playVideo(curVid); };
+  var vcFacts = el('vc-facts');
+  if (vcFacts) vcFacts.onclick = function () {
+    document.body.classList.remove('vfocus');
+    var sheet = el('sheet');
+    if (sheet) sheet.classList.add('open');
+    if (curVid && curVid.topic && curVid.topic.kind === 'body') travelTo(curVid.topic.id);
+  };
+  var plClose = el('pl-close'); if (plClose) plClose.onclick = closePlayer;
+  var bvideo = el('bvideo');
+  if (bvideo) bvideo.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('[data-bvid]') : null;
+    if (b) playVideo(videoById(b.getAttribute('data-bvid')));
+  });
+  if (video) video.addEventListener('click', function (e) {
+    var m = /(?:watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/.exec(video.href || '');
+    if (m && videoById(m[1])) { e.preventDefault(); playVideo(videoById(m[1])); }
+  });
+  var tabsEl = el('tabs');
+  if (tabsEl) tabsEl.addEventListener('click', function () { closeChannel(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { closePlayer(); closeChannel(); }
+  });
+
+  loadFeed();
+  (function () {
+    var hash = location.hash || '';
+    var w = /#watch=([A-Za-z0-9_-]+)/.exec(hash);
+    if (w) { setTimeout(function () { var v = videoById(w[1]); if (v) openVideo(v); }, 500); }
+    else if (/#channel/.test(hash)) setTimeout(openChannel, 400);
+  })();

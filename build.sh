@@ -1,0 +1,7 @@
+set -e
+rm -rf /tmp/build/assets
+cp -r /tmp/apk/assets /tmp/build/assets
+rm -f /tmp/build/assets/style.css.bak_* /tmp/build/assets/js/app.js.bak_26
+python3 /tmp/build/patch/apply.py
+cp /tmp/build/app/feed.js /tmp/build/assets/js/feed.js
+echo "build ok: $(du -sh /tmp/build/assets | cut -f1)"
