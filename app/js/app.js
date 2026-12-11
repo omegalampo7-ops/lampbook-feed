@@ -2218,7 +2218,7 @@
   }
   function chipHtml(v) {
     var t = v && v.topic;
-    if (!t) return '<span class="chv-chip off">من غير جسم</span>';
+    if (!t) return '<span class="chv-chip off">فيديو عام</span>';
     return '<span class="chv-chip">' + esc(t.label) + '</span>';
   }
   function newer(a, b) {
