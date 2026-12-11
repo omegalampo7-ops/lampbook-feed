@@ -62,6 +62,99 @@
     return (Date.parse(a.updated) || 0) >= (Date.parse(b.updated) || 0) ? a : b;
   }
 
+  /* مصدر حيّ تاني من غير أي مفتاح: rss2json بيحوّل RSS يوتيوب لـJSON وبيبعت CORS.
+     بيشتغل من غير cron، وfeed.json يفضل fallback. */
+  var CH_ID = 'UCy_z3vKMnY2cr0rd94JVSKw';
+  var LIVE_URL = 'https://api.rss2json.com/v1/api.json?count=50&rss_url=' +
+    encodeURIComponent('https://www.youtube.com/feeds/videos.xml?channel_id=' + CH_ID);
+
+  function norm(s) {
+    return String(s || '').toLowerCase().replace(/(^|[\s،.:؛\-])ال/g, '$1');
+  }
+  function pickTopic(title, desc) {
+    var rules = (window.LBTOPICS || {}).rules || [], i, k, kws;
+    var t = norm(title), d = norm(desc), AR = /[\u0600-\u06FF]/;
+    for (i = 0; i < rules.length; i++) {
+      kws = rules[i].kw.map(norm);
+      for (k = 0; k < kws.length; k++) if (t.indexOf(kws[k]) >= 0) return rules[i].topic;
+    }
+    for (i = 0; i < rules.length; i++) {
+      if (rules[i].desc === false) continue;
+      kws = rules[i].kw.map(norm);
+      if (rules[i].desc !== true) kws = kws.filter(function (x) { return AR.test(x); });
+      for (k = 0; k < kws.length; k++) if (d.indexOf(kws[k]) >= 0) return rules[i].topic;
+    }
+    return null;
+  }
+  function stripHtml(s) {
+    return String(s || '').replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '');
+  }
+  function sourceOf(html) {
+    var text = stripHtml(html);
+    var lines = text.split('\n').map(function (l) { return l.trim(); }).filter(Boolean);
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i], low = line.toLowerCase();
+      if (line.indexOf('المصدر') >= 0 || line.indexOf('المصادر') >= 0 || low.indexOf('source') === 0) {
+        var m = /https?:\/\/[^\s»«)\]]+/.exec(line), url = m ? m[0].replace(/[.,;،؛]+$/, '') : null;
+        if (!url) {
+          for (var j = i + 1; j < Math.min(i + 3, lines.length); j++) {
+            var m2 = /https?:\/\/[^\s»«)\]]+/.exec(lines[j]);
+            if (m2) { url = m2[0].replace(/[.,;،؛]+$/, ''); break; }
+          }
+        }
+        var name = line.replace(/https?:\/\/[^\s]+/g, '')
+          .replace(/^(المصدر|المصادر|Sources?|Source)\s*[:\-–]?\s*/i, '')
+          .trim().replace(/[.:،\-–—|]+$/, '');
+        if (name.length > 45) name = null;
+        if (name && !/[A-Za-z]|ناسا|إيسا|ايسا|وكالة|مرصد|جامعة|مهمة|معهد|مركز/.test(name)) name = null;
+        if (!url) {
+          var m3 = /\b((?:[a-z0-9-]+\.)+(?:gov|com|org|net|edu|int|mil|eg|ca|uk|de|fr|jp|au))(\/[^\s]*)?/i.exec(line);
+          if (m3) url = 'https://' + m3[0].replace(/[.,;،؛]+$/, '');
+        }
+        if (url || name) return { name: name || null, url: url || null };
+      }
+    }
+    var m4 = /https?:\/\/[^\s»«)\]]+/.exec(text);
+    return m4 ? { name: null, url: m4[0].replace(/[.,;،؛]+$/, '') } : null;
+  }
+  function fromLive(j) {
+    if (!j || j.status !== 'ok' || !j.items || !j.items.length) return null;
+    var vids = [], i;
+    for (i = 0; i < j.items.length; i++) {
+      var it = j.items[i];
+      var m = /(?:watch\?v=|\/shorts\/|youtu\.be\/)([A-Za-z0-9_-]{6,})/.exec(it.link || it.guid || '');
+      if (!m) continue;
+      var id = m[1], desc = stripHtml(it.description || '').trim();
+      var iso = String(it.pubDate || '').replace(' ', 'T');
+      if (!/Z$|[+-]\d\d:?\d\d$/.test(iso)) iso += 'Z';
+      vids.push({
+        id: id, title: it.title || '', published: iso,
+        url: 'https://www.youtube.com/watch?v=' + id,
+        thumb: 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg',
+        summary: desc.replace(/\s+/g, ' ').slice(0, 220), desc: desc,
+        source: sourceOf(it.description), topic: pickTopic(it.title, desc)
+      });
+    }
+    if (!vids.length) return null;
+    vids.sort(function (a, b) { return a.published < b.published ? 1 : -1; });
+    return {
+      channel: { id: CH_ID, name: 'LampBook', url: 'https://www.youtube.com/@LampBookOfficial' },
+      updated: new Date().toISOString(), count: vids.length, videos: vids
+    };
+  }
+  function newestTs(f) {
+    if (!f || !f.videos || !f.videos.length) return 0;
+    return Date.parse(f.videos[0].published) || 0;
+  }
+  function consider(f, isLive) {
+    if (!f || !f.videos || !f.videos.length) return;
+    if (FEED && isLive && newestTs(f) <= newestTs(FEED)) return;  // live only wins when it really is newer
+    if (FEED && !isLive && newer(f, FEED) !== f) return;
+    FEED = f;
+    try { localStorage.setItem('lbfeed', JSON.stringify(f)); } catch (e) {}
+    renderChannel(); linkBodies();
+  }
+
   function renderChannel() {
     if (!FEED || !FEED.videos.length) return;
     var vs = FEED.videos, hero = vs[0];
@@ -188,13 +281,11 @@
     if (!window.fetch) return;
     fetch(FEED_URL + '?t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (f) {
-        if (!f || !f.videos || !f.videos.length) return;
-        if (newer(f, FEED) !== f) return;
-        FEED = f;
-        try { localStorage.setItem('lbfeed', JSON.stringify(f)); } catch (e) {}
-        renderChannel(); linkBodies();
-      })
+      .then(function (f) { consider(f, false); })
+      .catch(function () {});
+    fetch(LIVE_URL)
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { consider(fromLive(j), true); })
       .catch(function () {});
   }
   function linkBodies() {

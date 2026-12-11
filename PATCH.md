@@ -29,11 +29,13 @@
 - `app/index.html` → `assets/index.html`
 - `app/style.css` → `assets/style.css`
 - `app/js/app.js` → `assets/js/app.js`
-- `app/feed.js` → `assets/js/feed.js`  ← النسخة المدمجة (لازم تتحط في `index.html` **قبل** `app.js`)
+- `app/feed.js` → `assets/js/feed.js`  ← النسخة المدمجة
+- `app/js/topics.js` → `assets/js/topics.js`  ← خريطة المواضيع للقراءة الحيّة (لازم الاتنين قبل `app.js`)
 
 `index.html` المعدّل فيه السطر ده بالفعل:
 ```html
 <script src="js/feed.js"></script>
+<script src="js/topics.js"></script>
 <script src="js/app.js"></script>
 ```
 

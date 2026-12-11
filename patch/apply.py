@@ -64,7 +64,7 @@ assert bmeta in h
 h = h.replace(bmeta, bmeta + '\n  <div id="bvideo" class="bvideo" hidden></div>', 1)
 
 assert '<script src="js/app.js"></script>' in h
-h = h.replace('<script src="js/app.js"></script>', '<script src="js/feed.js"></script>\n<script src="js/app.js"></script>', 1)
+h = h.replace('<script src="js/app.js"></script>', '<script src="js/feed.js"></script>\n<script src="js/topics.js"></script>\n<script src="js/app.js"></script>', 1)
 open(p, 'w', encoding='utf-8').write(h)
 
 # ---------- style.css ----------
