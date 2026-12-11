@@ -1,0 +1,182 @@
+#!/usr/bin/env python3
+"""Build LampBook's video feed from the channel's public RSS feed.
+
+No API key, no quota, no secret: YouTube's public Atom feed plus an oEmbed
+liveness check. Writes feed.json (served to the app) and app/feed.js (the
+snapshot bundled inside the APK so the app is never empty offline).
+"""
+import json
+import os
+import re
+import urllib.error
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
+
+CHANNEL_ID = "UCy_z3vKMnY2cr0rd94JVSKw"
+CHANNEL_NAME = "LampBook"
+CHANNEL_URL = "https://www.youtube.com/@LampBookOfficial"
+RSS_URL = "https://www.youtube.com/feeds/videos.xml?channel_id=" + CHANNEL_ID
+UA = "LampBookFeed/1.0 (+https://github.com/omegalampo7-ops/lampbook-feed)"
+NS = {
+    "a": "http://www.w3.org/2005/Atom",
+    "m": "http://search.yahoo.com/mrss/",
+    "yt": "http://www.youtube.com/xml/schemas/2015",
+}
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+
+
+def fetch(url, timeout=30):
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read().decode("utf-8", "replace")
+
+
+def alive(video_id):
+    """A public, playable video answers oEmbed with JSON; a dead or private one 404s."""
+    q = urllib.parse.quote("https://www.youtube.com/watch?v=" + video_id, safe="")
+    try:
+        body = fetch("https://www.youtube.com/oembed?format=json&url=" + q, timeout=20)
+        return '"title"' in body
+    except urllib.error.HTTPError:
+        return False
+    except Exception:
+        return True
+
+
+def clean(text):
+    return re.sub(r"\s+", " ", (text or "")).strip()
+
+
+def extract_source(desc):
+    lines = [l.strip() for l in (desc or "").splitlines() if l.strip()]
+    for i, line in enumerate(lines):
+        low = line.lower()
+        if ("المصدر" in line or "المصادر" in line or low.startswith("source")):
+            m = re.search(r"https?://[^\s»«)\]]+", line)
+            url = m.group(0).rstrip(".,;،؛") if m else None
+            if not url:  # a URL on its own line just under the label
+                for nxt in lines[i + 1:i + 3]:
+                    m2 = re.search(r"https?://[^\s»«)\]]+", nxt)
+                    if m2:
+                        url = m2.group(0).rstrip(".,;،؛")
+                        break
+            name = re.sub(r"https?://[^\s]+", "", line)
+            name = re.sub(r"^(المصدر|المصادر|Sources?|Source)\s*[:\-–]?\s*", "", name, flags=re.I)
+            name = clean(name).strip(" .:،-–—|")
+            if len(name) > 45:  # a whole sentence is not a source label
+                name = None
+            if name and not re.search(r"[A-Za-z]|ناسا|إيسا|ايسا|وكالة|مرصد|جامعة|مهمة|معهد|مركز", name):
+                name = None  # a stray fragment, not an institution
+            if not url:
+                m3 = re.search(r"\b((?:[a-z0-9-]+\.)+(?:gov|com|org|net|edu|int|mil|eg|ca|uk|de|fr|jp|au))(/[^\s]*)?", line, re.I)
+                if m3:
+                    url = "https://" + m3.group(0).rstrip(".,;،؛")
+            if url or name:
+                return {"name": name, "url": url}
+    m = re.search(r"https?://[^\s»«)\]]+", desc or "")
+    if m:
+        return {"name": None, "url": m.group(0).rstrip(".,;،؛")}
+    return None
+
+
+def load_topics():
+    with open(os.path.join(HERE, "topic-map.json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+AL = re.compile(r"(^|[\s،.:؛\-])ال")
+
+
+def norm(text):
+    """Drop the Arabic definite article so 'الثقب الأسود' matches 'ثقب أسود'."""
+    return AL.sub(r"\1", (text or "").lower())
+
+
+def pick_topic(title, desc, rules):
+    """The first rule that names the object wins; a title match outranks a description match."""
+    t = norm(title)
+    d = norm(desc)
+    for rule in rules:
+        kws = [norm(k) for k in rule["kw"]]
+        if any(k in t for k in kws):
+            return rule["topic"]
+    arabic = re.compile(r"[\u0600-\u06FF]")
+    for rule in rules:
+        if rule.get("desc") is False:
+            continue
+        kws = [norm(k) for k in rule["kw"]]
+        # A Latin name in a description is usually a tool, a voice or a URL, not the
+        # subject ("Gemini TTS Charon"), so descriptions only trust Arabic keywords.
+        if rule.get("desc") is not True:
+            kws = [k for k in kws if arabic.search(k)]
+        if any(k in d for k in kws):
+            return rule["topic"]
+    return None
+
+
+def summary_of(desc):
+    text = clean(re.sub(r"https?://\S+", "", desc or ""))
+    if len(text) <= 220:
+        return text
+    cut = text[:220]
+    return cut[:cut.rfind(" ")] + "…"
+
+
+def main():
+    rules = load_topics()["rules"]
+    xml_text = fetch(RSS_URL)
+    root = ET.fromstring(xml_text)
+
+    videos, dropped = [], []
+    for e in root.findall("a:entry", NS):
+        vid = e.findtext("yt:videoId", namespaces=NS)
+        if not vid:
+            continue
+        if not alive(vid):
+            dropped.append(vid)
+            continue
+        title = clean(e.findtext("a:title", namespaces=NS))
+        desc = e.findtext("m:group/m:description", namespaces=NS) or ""
+        published = e.findtext("a:published", namespaces=NS)
+        videos.append({
+            "id": vid,
+            "title": title,
+            "published": published,
+            "url": "https://www.youtube.com/watch?v=" + vid,
+            "thumb": "https://i.ytimg.com/vi/%s/hqdefault.jpg" % vid,
+            "summary": summary_of(desc),
+            "desc": desc.strip(),
+            "source": extract_source(desc),
+            "topic": pick_topic(title, desc, rules),
+        })
+
+    videos.sort(key=lambda v: v["published"] or "", reverse=True)
+    feed = {
+        "channel": {"id": CHANNEL_ID, "name": CHANNEL_NAME, "url": CHANNEL_URL},
+        "updated": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
+        "count": len(videos),
+        "videos": videos,
+    }
+
+    with open(os.path.join(ROOT, "feed.json"), "w", encoding="utf-8") as f:
+        json.dump(feed, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+
+    app_dir = os.path.join(ROOT, "app")
+    os.makedirs(app_dir, exist_ok=True)
+    with open(os.path.join(app_dir, "feed.js"), "w", encoding="utf-8") as f:
+        f.write("window.LBFEED=")
+        json.dump(feed, f, ensure_ascii=False, separators=(",", ":"))
+        f.write(";\n")
+
+    print("feed: %d videos, %d dropped (%s)" % (len(videos), len(dropped), ",".join(dropped) or "-"))
+    for v in videos[:3]:
+        print("  -", v["id"], v["title"][:50], "|", (v["topic"] or {}).get("label", "-"))
+
+
+if __name__ == "__main__":
+    main()
