@@ -22,10 +22,10 @@ body.chon #sheet,body.chon #hud,body.chon #chips,body.chon #modelabel{display:no
 .chv-x{width:32px;height:32px;border-radius:10px;border:1px solid #2c2417;background:#15110b;color:#CBBE9E;font-size:14px;line-height:1;flex:0 0 auto}
 .chv-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 12px 20px;-webkit-overflow-scrolling:touch}
 .chv-hero{display:block;width:100%;padding:0;border:1px solid #3b3122;border-radius:18px;overflow:hidden;background:#0d0b07;position:relative;font-family:inherit;text-align:start;box-shadow:0 10px 30px rgba(0,0,0,.6)}
-.chv-hth{display:block;position:relative;aspect-ratio:16/9;background:#0a0805 center/cover no-repeat;overflow:hidden}
-.chv-hth:before{content:'';position:absolute;inset:-15%;background:inherit;background-size:cover;background-position:center;filter:blur(24px) brightness(.4) saturate(1.15);transform:scale(1.12)}
-.chv-hth img{position:relative;width:100%;height:100%;object-fit:contain;display:block}
-.chv-grad{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(0,0,0,.32),rgba(0,0,0,.02) 62%)}
+.chv-hth{display:block;position:relative;aspect-ratio:16/9;background:#040302;overflow:hidden}
+
+.chv-hth img{position:relative;width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 6px 18px rgba(0,0,0,.55))}
+.chv-grad{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(0,0,0,.28),rgba(0,0,0,.02) 65%)}
 .chv-badge{position:absolute;top:10px;inset-inline-start:10px;background:linear-gradient(180deg,#E5484D,#B3262B);color:#fff;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;box-shadow:0 4px 12px rgba(229,72,77,.45)}
 .chv-bigplay{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:50px;height:50px;border-radius:50%;background:rgba(10,8,5,.5);border:1.5px solid rgba(240,223,182,.85);color:#F7E9BC;display:flex;align-items:center;justify-content:center;font-size:19px;padding-inline-start:3px}
 .chv-htx{display:block;padding:11px 13px 12px;background:linear-gradient(180deg,#0e0c08,#0a0805)}
@@ -39,9 +39,10 @@ body.chon #sheet,body.chon #hud,body.chon #chips,body.chon #modelabel{display:no
 .chv-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .chv-card{display:block;padding:0;border:1px solid #241d13;border-radius:14px;overflow:hidden;background:#0c0a07;text-align:start;font-family:inherit;animation:chIn .35s both}
 @keyframes chIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.chv-th{display:block;position:relative;aspect-ratio:16/9;background:#0a0805 center/cover no-repeat;overflow:hidden}
-.chv-th:before{content:'';position:absolute;inset:-15%;background:inherit;background-size:cover;background-position:center;filter:blur(16px) brightness(.48);transform:scale(1.1)}
+.chv-th{display:block;position:relative;aspect-ratio:16/9;background:#040302;overflow:hidden}
+
 .chv-th img{position:relative;width:100%;height:100%;object-fit:contain;display:block}
+
 .chv-pl{position:absolute;right:6px;bottom:6px;width:22px;height:22px;border-radius:50%;background:rgba(8,6,4,.72);color:#F0DFB6;font-style:normal;font-size:9px;display:flex;align-items:center;justify-content:center;padding-inline-start:1px;border:1px solid rgba(240,223,182,.4)}
 .chv-ct{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding:7px 8px 2px;font-size:11.5px;line-height:1.45;color:#EFE3C6;height:3.4em}
 .chv-cm{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:5px 8px 8px;flex-wrap:wrap}
