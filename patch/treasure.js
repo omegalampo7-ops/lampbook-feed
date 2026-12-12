@@ -9,6 +9,14 @@
   function saveAch() { try { localStorage.setItem('lbach', JSON.stringify(achState)); } catch (e) {} }
   function achCount() { var n = 0; for (var k in achState) if (achState[k]) n++; return n; }
 
+  // أيقونة لكل نوع كنز — الشمعة تفضل للشمعة بس
+  var TICON = {
+    candle: '\uD83D\uDD6F', ice: '\u2744', wave: '\u2248', drop: '\u25CD',
+    volcano: '\u25B2', glacier: '\u2744', crater: '\u25CE', storm: '\u273A',
+    aurora: '\u2726', mountain: '\u26F0', fish: '\uD83D\uDC1F', sun: '\u2600'
+  };
+  function treIcon(t) { return (t && TICON[t.icon]) || '\u2726'; }
+
   // كنز بيظهر بس لو ليه فيديو منشور فعلاً على القناة (مش مجرد id في البيانات)
   function treVisible(t) {
     if (!t || !t.videoId) return false;
@@ -40,8 +48,21 @@
     return softTex;
   }
 
-  function makeCandle(r) {
+  var ICOL = { candle: 0xffd27a, ice: 0x9fd8ff, wave: 0x4fa8d8, drop: 0x6fc0e0, volcano: 0xff7a3c,
+    glacier: 0xbfe4ff, crater: 0xd8d0c0, storm: 0xe2a05a, aurora: 0x7ff0c0, mountain: 0xd8c9a8,
+    fish: 0x7fd8d0, sun: 0xffd27a };
+  function makeCandle(r, ic) {
     var g = new THREE.Group();
+    if (ic && ic !== 'candle') {           // مش شمعة: هالة بلون الأيقونة بس، من غير شمع
+      var gl2 = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: softGlow(), color: ICOL[ic] || 0xffd27a, transparent: true, opacity: 0.85,
+        depthWrite: false, blending: THREE.AdditiveBlending
+      }));
+      gl2.scale.set(r * 0.045, r * 0.045, 1);
+      g.add(gl2);
+      g.userData.glow = gl2;
+      return g;
+    }
     var h = r * 0.05;
     var wax = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.012, r * 0.014, h, 12),
       new THREE.MeshStandardMaterial({ color: 0xf3e6c8, roughness: 0.9, emissive: 0x2a2216 }));
@@ -75,7 +96,7 @@
       if (!mesh) return;
       for (var k = 0; k < beacons.length; k++) if (beacons[k].id === t.id && beacons[k].mesh === mesh) return;
       var r = bodyRadius(b);
-      var g = makeCandle(r);
+      var g = makeCandle(r, t.icon);
       g.userData.treasure = t.id;
       var p = latLon(r * 1.01, t.lat, t.lon);
       g.position.copy(p);
@@ -124,11 +145,26 @@
     if (v.z > 1 || v.z < -1) { pinEl.style.display = 'none'; pinTre = null; return; }
     var w = stage.clientWidth, h = stage.clientHeight;
     pinEl.style.display = 'flex';
-    pinEl.style.left = Math.round((v.x * 0.5 + 0.5) * w) + 'px';
-    pinEl.style.top = Math.round((-v.y * 0.5 + 0.5) * h) + 'px';
+    var px = (v.x * 0.5 + 0.5) * w, py = (-v.y * 0.5 + 0.5) * h;
+    // خلّي العلامة جوه قرص الكوكب على الشاشة، وبعدين جوه حدود المسرح
+    var bw = worldPos(focusId);
+    var dcam = Math.max(1e-6, camera.position.distanceTo(bw));
+    var vfov = camera.fov * Math.PI / 180;
+    var discR = (bc.r / (dcam * Math.tan(vfov / 2))) * (h / 2);
+    var ctr = bw.clone().project(camera);
+    var ccx = (ctr.x * 0.5 + 0.5) * w, ccy = (-ctr.y * 0.5 + 0.5) * h;
+    var dx = px - ccx, dy = py - ccy, dd = Math.hypot(dx, dy), lim = discR * 0.78;
+    if (dd > lim && dd > 0.001) { px = ccx + dx / dd * lim; py = ccy + dy / dd * lim; }
+    var lw = pinEl.offsetWidth || 180, lh = pinEl.offsetHeight || 34;
+    px = Math.max(lw * 0.55, Math.min(w - lw * 0.55, px));
+    py = Math.max(lh * 0.7, Math.min(h - lh * 0.7, py));
+    pinEl.style.left = Math.round(px) + 'px';
+    pinEl.style.top = Math.round(py) + 'px';
     if (pinTre !== t) {
       pinTre = t;
       tEl('tpin-tx').textContent = t ? t.title : '';
+      var ring = pinEl.querySelector('.tpin-ring');
+      if (ring) ring.textContent = treIcon(t);
       pinEl.classList.toggle('done', !!(t && achState[t.achievement.id]));
     }
     // حجم العلامة ثابت على الشاشة تقريبًا: بتكبر مع بُعد الكاميرا
@@ -138,6 +174,8 @@
 
   function openTreasure(t) {
     if (!treVisible(t)) return;
+    var icEl = document.querySelector('#tcard .tc-ic');
+    if (icEl) icEl.textContent = treIcon(t);
     if (!t) return;
     curTre = t;
     var done = !!achState[t.achievement.id];
@@ -207,12 +245,12 @@
     if (!box || !TRE) return;
     var vis = visibleTreasures(), got = 0;
     vis.forEach(function (t) { if (achState[t.achievement.id]) got++; });
-    tEl('cab-sub').textContent = ar(got) + ' من ' + ar(vis.length);
+    tEl('cab-sub').textContent = ar(got) + ' / ' + ar(vis.length);
     var h = '';
     vis.forEach(function (t) {
       var done = !!achState[t.achievement.id];
       h += '<button class="cab-card' + (done ? ' on' : '') + '" data-tre="' + esc(t.id) + '">';
-      h += '<span class="cab-med">' + (done ? '🕯' : '🔒') + '</span>';
+      h += '<span class="cab-med">' + (done ? treIcon(t) : '\uD83D\uDD12') + '</span>';
       h += '<span class="cab-tx"><b>' + esc(done ? t.achievement.title : 'حاجة مستخبية') + '</b>';
       h += '<i>' + esc(done ? t.achievement.desc : 'فيه حاجة مستنية على ' + bodyName(t.body) + ' — دوّر عليها') + '</i></span>';
       h += '</button>';
