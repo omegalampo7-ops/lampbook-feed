@@ -9,6 +9,18 @@
   function saveAch() { try { localStorage.setItem('lbach', JSON.stringify(achState)); } catch (e) {} }
   function achCount() { var n = 0; for (var k in achState) if (achState[k]) n++; return n; }
 
+  // كنز بيظهر بس لو ليه فيديو منشور فعلاً على القناة (مش مجرد id في البيانات)
+  function treVisible(t) {
+    if (!t || !t.videoId) return false;
+    return !!videoById(t.videoId);
+  }
+  function visibleTreasures() {
+    var out = [];
+    if (!TRE || !TRE.treasures) return out;
+    for (var i = 0; i < TRE.treasures.length; i++) if (treVisible(TRE.treasures[i])) out.push(TRE.treasures[i]);
+    return out;
+  }
+
   function latLon(r, lat, lon) {
     var phi = (90 - lat) * Math.PI / 180, th = lon * Math.PI / 180;
     return new THREE.Vector3(r * Math.sin(phi) * Math.cos(th), r * Math.cos(phi), r * Math.sin(phi) * Math.sin(th));
@@ -55,7 +67,7 @@
 
   function syncBeacons() {
     if (!TRE || !TRE.treasures) return;
-    TRE.treasures.forEach(function (t) {
+    visibleTreasures().forEach(function (t) {
       var pv = pivots[t.body], b = byId[t.body];
       if (!pv || !b) return;
       var mesh = null;
@@ -125,6 +137,7 @@
   }
 
   function openTreasure(t) {
+    if (!treVisible(t)) return;
     if (!t) return;
     curTre = t;
     var done = !!achState[t.achievement.id];
@@ -192,10 +205,11 @@
   function renderCab() {
     var box = tEl('cab-body');
     if (!box || !TRE) return;
-    var got = achCount(), total = TRE.treasures.length;
-    tEl('cab-sub').textContent = ar(got) + ' من ' + ar(total);
+    var vis = visibleTreasures(), got = 0;
+    vis.forEach(function (t) { if (achState[t.achievement.id]) got++; });
+    tEl('cab-sub').textContent = ar(got) + ' من ' + ar(vis.length);
     var h = '';
-    TRE.treasures.forEach(function (t) {
+    vis.forEach(function (t) {
       var done = !!achState[t.achievement.id];
       h += '<button class="cab-card' + (done ? ' on' : '') + '" data-tre="' + esc(t.id) + '">';
       h += '<span class="cab-med">' + (done ? '🕯' : '🔒') + '</span>';

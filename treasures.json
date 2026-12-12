@@ -25,7 +25,8 @@
       ],
       "videoId": "M11RcyMeX2s",
       "quote": "على القمر لا يوجد هواء: غلافه الجوي رقيق جدًا وشبه فراغ، والشمعة تحتاج أكسجين لتحترق.",
-      "bound_at": "2026-12-12T04:52:49+00:00"
+      "bound_at": "2026-12-12T04:52:49+00:00",
+      "quote_source": "description"
     },
     {
       "id": "europa-ocean",
@@ -53,7 +54,6 @@
       "videoId": "Q7V__LGJ3zA",
       "quote": "سطح أوروبا، قمر المشتري الجليدي، بيولّد حوالي ألف طن أوكسجين",
       "quote_source": "description",
-      "live": true,
       "bound_at": null
     },
     {
@@ -81,7 +81,6 @@
       "videoId": "WwBK6ie6Hok",
       "quote": "على عمق ٤ كيلومترات في المحيط الهادئ، غرف مقفلة قاست الأكسجين",
       "quote_source": "description",
-      "live": true,
       "bound_at": null
     },
     {
@@ -110,7 +109,6 @@
       "videoId": "_4CJSdkm8YE",
       "quote": "على تيتان، قمر زحل، البحيرات ليست ماء: إنها ميثان وإيثان سائل",
       "quote_source": "description",
-      "live": true,
       "bound_at": null
     },
     {
@@ -137,9 +135,8 @@
         "تفيشتار"
       ],
       "videoId": null,
-      "quote": null,
-      "quote_source": "voiceover-pending",
-      "live": false,
+      "quote": "على آيو، أقرب أقمار المشتري الكبيرة، حوالي ٤٠٠ بركان نشط، أكثر من أي جسم آخر في المجموعة الشمسية. نافورة واحدة من بركان تفيشتار طلعت ٣٠٠ كم فوق السطح.",
+      "quote_source": "voiceover",
       "bound_at": null
     },
     {
@@ -165,9 +162,8 @@
         "القلب"
       ],
       "videoId": null,
-      "quote": null,
-      "quote_source": "voiceover-pending",
-      "live": false,
+      "quote": "على بلوتو، السائل يصعد لا ينزل. الشق يحتاج ٢٥ مترًا مكعبًا في الثانية، والجليد ينتج مترًا واحدًا.",
+      "quote_source": "voiceover",
       "bound_at": null
     },
     {
@@ -195,7 +191,6 @@
       "videoId": "F_4apzu10aI",
       "quote": null,
       "quote_source": "voiceover-pending",
-      "live": false,
       "bound_at": null
     },
     {
@@ -223,7 +218,6 @@
       "videoId": null,
       "quote": null,
       "quote_source": "voiceover-pending",
-      "live": false,
       "bound_at": null
     },
     {
@@ -248,9 +242,8 @@
         "الشفق القطبي"
       ],
       "videoId": null,
-      "quote": null,
-      "quote_source": "voiceover-pending",
-      "live": false,
+      "quote": "في نوفمبر ٢٠٢٥، وصلت عاصفة جيومغناطيسية إلى الدرجة الرابعة من خمسة. الشمس قذفت سحابة من البلازما، فاهتز المجال المغناطيسي للأرض، ونزل الشفق إلى سماء مناطق لا تراه عادة.",
+      "quote_source": "voiceover",
       "bound_at": null
     },
     {
@@ -278,7 +271,6 @@
       "videoId": null,
       "quote": null,
       "quote_source": "voiceover-pending",
-      "live": false,
       "bound_at": null
     },
     {
@@ -304,9 +296,62 @@
         "المحيط"
       ],
       "videoId": null,
-      "quote": null,
-      "quote_source": "voiceover-pending",
-      "live": false,
+      "quote": "كل ليلة، تغادر مليارات الكائنات الظلام إلى السطح لتأكل حتى الفجر، ثم تعود إلى العمق. الكربون الذي تنقله يغوص إلى القاع، فيخزن المحيط كربونًا أكثر.",
+      "quote_source": "voiceover",
+      "bound_at": null
+    },
+    {
+      "id": "mars-aurora",
+      "title": "شفق المريخ",
+      "icon": "aurora",
+      "body": "mars",
+      "lat": -60.0,
+      "lon": 0.0,
+      "place": "سماء المريخ الجنوبية — شفق قطبي من عاصفة شمسية",
+      "place_source": {
+        "name": "Wikipedia — Atmosphere of Mars (aurora; MAVEN 2017 solar storm)",
+        "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Mars"
+      },
+      "achievement": {
+        "id": "ach-mars-aurora",
+        "title": "شفق المريخ",
+        "desc": "شفت شفق المريخ بعد عاصفة شمسية — أقوى ٢٥ مرة من أي شفق اتسجل قبله."
+      },
+      "match": [
+        "شفق المريخ",
+        "المريخ",
+        "الشفق"
+      ],
+      "videoId": null,
+      "quote": "في سبتمبر ألفين وسبعة عشر، ضربت عاصفة شمسية المريخ. صار الشفق القطبي فوق الكوكب أكثر من خمسة وعشرين ضعفًا لألمع شفق رصد قبله.",
+      "quote_source": "voiceover",
+      "bound_at": null
+    },
+    {
+      "id": "sun-spots",
+      "title": "بقعة شمسية",
+      "icon": "sun",
+      "body": "sun",
+      "lat": 15.0,
+      "lon": 0.0,
+      "place": "سطح الشمس — منطقة أبرد بسبب مجال مغناطيسي",
+      "place_source": {
+        "name": "Wikipedia — Sunspot",
+        "url": "https://en.wikipedia.org/wiki/Sunspot"
+      },
+      "achievement": {
+        "id": "ach-sun-spots",
+        "title": "بقعة شمسية",
+        "desc": "قربت من بقعة شمسية — مش حفرة، دي منطقة أبرد في سطح الشمس."
+      },
+      "match": [
+        "البقع الشمسية",
+        "بقعة شمسية",
+        "الشمس"
+      ],
+      "videoId": "K5N9CrBa1pc",
+      "quote": "البقع الشمسية ليست حفرًا، بل مناطق أبرد في سطح الشمس، سببها مجالات مغناطيسية تمنع الحرارة من الصعود.",
+      "quote_source": "voiceover",
       "bound_at": null
     }
   ]
