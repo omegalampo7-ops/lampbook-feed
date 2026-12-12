@@ -285,7 +285,8 @@
 
   // ٩٠ ثانية → ١:٣٠ بأرقام عربية-هندية
   function mmss(sec) {
-    var s2 = Math.max(0, Math.round(sec));
+    // العرض ياخد أرضية الرقم زيّ اللينك بالظبط: 4.5 ثانية تظهر ٠:٠٤ وتفتح على t=4
+    var s2 = Math.max(0, Math.floor(sec));
     var m = Math.floor(s2 / 60), r = s2 % 60;
     return ar(m) + ':' + (r < 10 ? '٠' : '') + ar(r);
   }
@@ -362,7 +363,7 @@
     play: function (id, at) {
       if (!id) return;
       var v = videoById(id);
-      var base = 'https://www.youtube.com/watch?v=' + id + (at != null ? ('&t=' + Math.round(at)) : '');
+      var base = 'https://www.youtube.com/watch?v=' + id + (at != null ? ('&t=' + Math.floor(at)) : '');
       if (v) { var vv = {}; for (var k in v) vv[k] = v[k]; vv.url = base; playVideo(vv); }
       else playVideo({ id: id, title: 'LampBook', url: base });
     }
