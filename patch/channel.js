@@ -246,8 +246,11 @@
 
   function playVideo(v) {
     if (!v) return;
+    // لو الرابط فيه لحظة محددة (&t=)، المشغل يبدأ منها بدل أول الفيديو
+    var at = null, mt = /[?&]t=(\d+)/.exec(String(v.url || ''));
+    if (mt) at = mt[1];
     el('pl-frame').src = 'https://www.youtube.com/embed/' + encodeURIComponent(v.id) +
-      '?autoplay=1&rel=0&playsinline=1&modestbranding=1';
+      '?autoplay=1&rel=0&playsinline=1&modestbranding=1' + (at ? ('&start=' + at) : '');
     el('pl-title').textContent = v.title;
     el('pl-ext').href = v.url;
     document.body.classList.add('plon');

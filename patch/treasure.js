@@ -193,6 +193,8 @@
     claim.classList.toggle('done', done);
     var play = tEl('tc-play');
     play.style.display = t.videoId ? '' : 'none';
+    // الزرار نفسه يقول اللحظة، مش رقم لوحده في سطر خافت
+    if (play) play.textContent = (t.videoId && t.t != null) ? ('▶ الفيديو من ' + mmss(t.t)) : '▶ الفيديو';
     var tm = tEl('tc-time');
     if (tm) {
       if (t.t != null) { tm.textContent = 'اللحظة في الفيديو: ' + mmss(t.t); tm.style.display = ''; }
