@@ -8,6 +8,8 @@ cp -r assets dist
 LB_SRC="$PWD/assets" LB_ROOT="$PWD/dist" python3 patch/apply.py
 python3 patch/arabic_digits.py dist/js/content.js dist/js/app.js
 cp patch/topics.js dist/js/topics.js
+# فيد القناة: نحدّثه من RSS الأول (لو الشبكة مش متاحة نكمّل باللي عندنا)
+python3 tools/update_feed.py || echo "feed: تحديث الـRSS ما اشتغلش — هنبني بالـfeed.json الحالي"
 python3 - <<'PYF'
 import json
 d = json.load(open('feed.json', encoding='utf-8'))
