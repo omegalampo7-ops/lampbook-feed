@@ -252,18 +252,44 @@
   }
   function closeVideo() { document.body.classList.remove('vfocus'); openChannel(); }
 
+  // المشغّل جوه الـWebView ممكن يفضل إطار أسود (يوتيوب مش بيشتغل جوه التطبيق على ناس كتير).
+  // فمفيش سكوت: الزرار فوق الإطار من أول لحظة، ولو مفيش تشغيل في ٤ ثواني البانل بياخد مكان الإطار.
+  var plTimer = null, plAlive = false;
+  function plAliveNow() {
+    plAlive = true;
+    document.body.classList.remove('plfail');
+  }
+  window.addEventListener('message', function (e) {
+    var o = String(e.origin || '');
+    if (o.indexOf('youtube.com') < 0 && o.indexOf('youtube-nocookie.com') < 0) return;
+    var d = e.data;
+    if (typeof d === 'string') { try { d = JSON.parse(d); } catch (err) { return; } }
+    if (!d || !d.event) return;
+    // info 1 = بيشتغل، 3 = بيحمّل؛ الاتنين معناهم إن المشغّل عايش وبيحاول يشغّل
+    if (d.event === 'onStateChange' && (d.info === 1 || d.info === 3)) plAliveNow();
+  });
   function playVideo(v) {
     if (!v) return;
     // لو الرابط فيه لحظة محددة (&t=)، المشغل يبدأ منها بدل أول الفيديو
     var at = null, mt = /[?&]t=(\d+)/.exec(String(v.url || ''));
     if (mt) at = mt[1];
     el('pl-frame').src = 'https://www.youtube.com/embed/' + encodeURIComponent(v.id) +
-      '?autoplay=1&rel=0&playsinline=1&modestbranding=1' + (at ? ('&start=' + at) : '');
+      '?autoplay=1&rel=0&playsinline=1&modestbranding=1&enablejsapi=1' + (at ? ('&start=' + at) : '');
     el('pl-title').textContent = v.title;
     el('pl-ext').href = v.url;
+    var t1 = el('pl-ext-top'); if (t1) t1.href = v.url;
+    var t2 = el('pl-ext-fail'); if (t2) t2.href = v.url;
+    document.body.classList.remove('plfail');
+    plAlive = false;
+    if (plTimer) clearTimeout(plTimer);
+    plTimer = setTimeout(function () {
+      if (!plAlive && document.body.classList.contains('plon')) document.body.classList.add('plfail');
+    }, 4000);
     document.body.classList.add('plon');
   }
   function closePlayer() {
+    if (plTimer) clearTimeout(plTimer);
+    document.body.classList.remove('plfail');
     el('pl-frame').src = 'about:blank';
     document.body.classList.remove('plon');
   }

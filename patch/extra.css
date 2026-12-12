@@ -135,3 +135,17 @@ body.cabopen #cab .chv-body{overflow-y:auto;max-height:calc(74vh - 84px);padding
 #hint{bottom:10px}
 
 .tc-time{align-self:flex-start;display:inline-block;font-size:10.5px;font-weight:700;color:#E7CB84;background:rgba(217,180,74,.10);border:1px solid #4a3d26;border-radius:8px;padding:3px 8px;margin:0 2px 5px}
+
+/* المشغّل: زرار «افتح على يوتيوب» فوق الإطار دايمًا، وبانل واضح لو الإطار مابلعبش في ٤ ثواني */
+.pl-box .pl-over{position:absolute;top:8px;left:8px;z-index:3;padding:7px 11px;border-radius:9px;
+  background:rgba(18,14,7,.86);color:#E8C766;font-size:11px;font-weight:700;text-decoration:none;
+  border:1px solid rgba(232,199,102,.5)}
+.pl-fail{display:none}
+body.plfail .pl-box{aspect-ratio:auto;min-height:170px;padding:18px 14px;display:flex;align-items:center;justify-content:center}
+body.plfail .pl-box iframe{display:none}
+body.plfail .pl-box .pl-over{display:none}
+body.plfail .pl-fail{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.pl-fail b{font-size:13px;color:#EFE6D2}
+.pl-fail span{font-size:11.5px;color:#8C8069;line-height:1.6;max-width:290px}
+.pl-big{display:inline-block;padding:10px 16px;border-radius:11px;
+  background:linear-gradient(180deg,#E8C766,#C9A438);color:#1a1408;font-weight:700;font-size:12.5px;text-decoration:none}

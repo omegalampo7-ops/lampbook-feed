@@ -136,7 +136,9 @@ overlays = '''<section id="tcard" aria-label="كنز">
 
 <div id="player" aria-label="مشاهدة">
   <div class="pl-head"><span id="pl-title"></span><button id="pl-close" type="button" aria-label="إغلاق">✕</button></div>
-  <div class="pl-box"><iframe id="pl-frame" src="about:blank" title="YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen frameborder="0"></iframe></div>
+  <div class="pl-box"><iframe id="pl-frame" src="about:blank" title="YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen frameborder="0"></iframe>
+    <a id="pl-ext-top" class="pl-over" href="#" target="_blank" rel="noopener">افتح على يوتيوب</a>
+    <div class="pl-fail"><b>الفيديو مش بيلعب جوه التطبيق</b><span>افتحه على يوتيوب وشوفه من اللحظة اللي على الكارت.</span><a id="pl-ext-fail" class="pl-big" href="#" target="_blank" rel="noopener">افتح على يوتيوب</a></div></div>
   <div class="pl-foot">
     <a id="pl-ext" href="#" target="_blank" rel="noopener">افتح على يوتيوب</a>
     <span class="pl-note">لو الفيديو مش بيلعب جوه التطبيق، افتحه على يوتيوب.</span>
