@@ -48,7 +48,7 @@
     var s = v && v.source;
     if (!s) return 'المصدر في الوصف';
     if (s.name) return s.name;
-    if (s.url) return s.url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+    if (s.url) { var m = /^https?:\/\/([^\/]+)/.exec(s.url); return m ? m[1].replace(/^www\./, '') : s.url; }
     return 'المصدر في الوصف';
   }
   function chipHtml(v) {
@@ -237,7 +237,13 @@
     if (v.source && safeLink(v.source.url)) { src.href = v.source.url; src.style.display = ''; }
     else { src.style.display = 'none'; }
     var fb = el('vc-facts');
-    fb.style.display = v.topic && v.topic.kind === 'body' ? '' : 'none';
+    var kd = v.topic && v.topic.kind;
+    fb.style.display = v.topic ? '' : 'none';
+    fb.textContent = kd === 'body' ? 'تفاصيل الجسم'
+      : kd === 'galaxy' ? 'شوف المجرّة'
+      : kd === 'solar' ? 'النظام الشمسي'
+      : kd === 'missions' ? 'المهمّات'
+      : 'شوف المكان';
     focusTopic(v.topic);
     try { localStorage.setItem('lbseen', v.id); } catch (e) {}
     var dot = el('chb-dot'); if (dot) dot.style.display = 'none';
