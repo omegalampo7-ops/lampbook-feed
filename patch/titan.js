@@ -71,7 +71,7 @@
     'void main(){',
     '  vec3 V = normalize(cameraPosition - vW);',
     '  float fres = pow(1.0 - clamp(abs(V.y), 0.0, 1.0), 3.0);',
-    '  vec3 col = mix(uDeep, uSky, clamp(fres * 0.40, 0.0, 0.50));',
+    '  vec3 col = mix(uDeep, uSky, clamp(fres * 0.30, 0.0, 0.42));',
     '  float a1 = vP.x * 0.92 + vP.z * 0.39;',
     '  float a2 = vP.x * -0.47 + vP.z * 0.88;',
     '  float rip2 = sin(a1 * 5.3 + uT * 1.9) * 0.5 + sin(a2 * 3.1 - uT * 1.3) * 0.35',
@@ -82,8 +82,8 @@
     '  float r = length(vUv - uSplash) * 34.0;',
     '  float ring = sin(r * 3.4 - uT * 7.0) * exp(-r * 0.22) * exp(-uT * 0.30);',
     '  col += vec3(1.0, 0.74, 0.42) * ring * 0.16;',
-    '  float spec = pow(max(0.0, 1.0 - abs(vUv.x - 0.5) * 2.6), 16.0) * 0.55;',
-    '  col += uSun * spec;',
+    '  float spec = pow(max(0.0, 1.0 - abs(vUv.x - 0.5) * 7.0), 42.0) * 0.42;',
+    '  col += uSun * spec * 0.8;',
     '  gl_FragColor = vec4(col, 1.0);',
     '}'
   ].join('\n');
@@ -163,7 +163,7 @@
     var wm = new T.ShaderMaterial({
       uniforms: {
         uT: { value: 0 },
-        uSky: { value: new T.Color(0x2a1206) },
+        uSky: { value: new T.Color(0x140a04) },
         uDeep: { value: new T.Color(0x050403) },
         uSun: { value: new T.Color(0xffc27a) },
         uSplash: { value: new T.Vector2(0.5, 0.46) }
