@@ -1,0 +1,29 @@
+// أرقام اللوحة أكبر من النص حواليها: الفاصلة العربية ٫ صغيرة، فبتضيع لو الرقم بنفس حجم الشرح.
+(function () {
+  var CSS = '#bmeta .nm,#facts .nm{font-size:1.22em;font-weight:700;color:#DCC79A;letter-spacing:.2px;white-space:nowrap}';
+  function style() {
+    if (document.getElementById('nm-style')) return;
+    var s = document.createElement('style'); s.id = 'nm-style'; s.textContent = CSS;
+    (document.head || document.documentElement).appendChild(s);
+  }
+  function wrap(el) {
+    if (!el) return;
+    if (el.querySelector('.nm')) return;
+    var h = el.innerHTML;
+    if (!/[٠-٩]/.test(h)) return;
+    var n = h.replace(/([٠-٩][٠-٩٫٬]*)/g, '<span class="nm">$1</span>');
+    if (n !== h) el.innerHTML = n;
+  }
+  function boot() {
+    style();
+    ['bmeta', 'facts'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el || !window.MutationObserver) return;
+      var mo = new MutationObserver(function () { mo.disconnect(); wrap(el); mo.observe(el, { childList: true, subtree: true }); });
+      mo.observe(el, { childList: true, subtree: true });
+      wrap(el);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
