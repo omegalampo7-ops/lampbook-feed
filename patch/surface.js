@@ -158,7 +158,7 @@
       '<button class="sf-x" id="sf-x" type="button" aria-label="رجوع للفضاء">↩</button></div>' +
       '<div class="sf-bot">' +
       '<div class="sf-row"><div class="sf-scale"><i></i><span id="sf-len">—</span></div>' +
-      '<button class="sf-jump" id="sf-jump" type="button">⤓ للمليمتر</button></div>' +
+      '<button class="sf-jump" id="sf-jump" type="button">⤓ أقصى تقريب</button></div>' +
       '<div class="sf-note">التفاصيل اللي تحت الكيلومتر <b>مولّدة</b> على الجهاز — مفيش صور حقيقية بالمقياس ده. الأرقام في المقياس حقيقية.</div>' +
       '<div class="sf-hint">اسحب بإصبعين للتكبير والتصغير · ↩ ترجع للفضاء</div>' +
       '</div>';
@@ -225,7 +225,7 @@
     ov.style.opacity = '0';
     ov.classList.remove('on');
     dirty = true;
-    elName.innerHTML = 'سطح ' + bodyName + '<i>وضع السطح — تكبير لحد المليمتر</i>';
+    elName.innerHTML = 'سطح ' + bodyName + '<i>وضع السطح — أقصى تقريب</i>';
   }
 
   function close() {

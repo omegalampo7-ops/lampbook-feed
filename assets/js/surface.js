@@ -16,7 +16,7 @@
     venus: 'sand', mars: 'sand', io: 'sand', titan: 'sand',
     earth: 'water', europa: 'ice', ganymede: 'ice', triton: 'ice', pluto: 'ice'
   };
-  var WMIN = 0.02, WMAX = 60000, ENTER_M = 200000, EXIT_W = 150000;
+  var WMIN = 0.001, WMAX = 60000, ENTER_M = 200000, EXIT_W = 150000;
 
   var ov, cv, gl, prog, U = {}, elName, elScale, btnBack;
   var on = false, blending = false, blendT0 = 0, W = 20000, Wt = 20000, jumping = false, lastT = 0;
@@ -158,7 +158,7 @@
       '<button class="sf-x" id="sf-x" type="button" aria-label="رجوع للفضاء">↩</button></div>' +
       '<div class="sf-bot">' +
       '<div class="sf-row"><div class="sf-scale"><i></i><span id="sf-len">—</span></div>' +
-      '<button class="sf-jump" id="sf-jump" type="button">⤓ للمليمتر</button></div>' +
+      '<button class="sf-jump" id="sf-jump" type="button">⤓ أقصى تقريب</button></div>' +
       '<div class="sf-note">التفاصيل اللي تحت الكيلومتر <b>مولّدة</b> على الجهاز — مفيش صور حقيقية بالمقياس ده. الأرقام في المقياس حقيقية.</div>' +
       '<div class="sf-hint">اسحب بإصبعين للتكبير والتصغير · ↩ ترجع للفضاء</div>' +
       '</div>';
@@ -225,7 +225,7 @@
     ov.style.opacity = '0';
     ov.classList.remove('on');
     dirty = true;
-    elName.innerHTML = 'سطح ' + bodyName + '<i>وضع السطح — تكبير لحد المليمتر</i>';
+    elName.innerHTML = 'سطح ' + bodyName + '<i>وضع السطح — أقصى تقريب</i>';
   }
 
   function close() {
@@ -288,6 +288,7 @@
 
   window.lbSurface = {
     tick: function (o) {
+      if (window.__surfLock) { if (!on && o) open(o); return; }   // قفل تشخيصي للقياس بس
       if (!o) { if (on) close(); return; }
       if (!on) { if (o.altM <= ENTER_M && o.altM >= 0) open(o); return; }
       bodyName = o.name || bodyName;
