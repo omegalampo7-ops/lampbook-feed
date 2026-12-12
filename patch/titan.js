@@ -71,7 +71,7 @@
     'void main(){',
     '  vec3 V = normalize(cameraPosition - vW);',
     '  float fres = pow(1.0 - clamp(abs(V.y), 0.0, 1.0), 3.0);',
-    '  vec3 col = mix(uDeep, uSky, clamp(fres * 0.40, 0.0, 0.50));',
+    '  vec3 col = mix(uDeep, uSky, clamp(fres * 0.30, 0.0, 0.42));',
     '  float a1 = vP.x * 0.92 + vP.z * 0.39;',
     '  float a2 = vP.x * -0.47 + vP.z * 0.88;',
     '  float rip2 = sin(a1 * 5.3 + uT * 1.9) * 0.5 + sin(a2 * 3.1 - uT * 1.3) * 0.35',
@@ -82,8 +82,8 @@
     '  float r = length(vUv - uSplash) * 34.0;',
     '  float ring = sin(r * 3.4 - uT * 7.0) * exp(-r * 0.22) * exp(-uT * 0.30);',
     '  col += vec3(1.0, 0.74, 0.42) * ring * 0.16;',
-    '  float spec = pow(max(0.0, 1.0 - abs(vUv.x - 0.5) * 2.6), 16.0) * 0.55;',
-    '  col += uSun * spec;',
+    '  float spec = pow(max(0.0, 1.0 - abs(vUv.x - 0.5) * 7.0), 42.0) * 0.42;',
+    '  col += uSun * spec * 0.8;',
     '  gl_FragColor = vec4(col, 1.0);',
     '}'
   ].join('\n');
@@ -129,91 +129,67 @@
         '}'
       ].join('\n')
     });
-    sc.add(new T.Mesh(skyGeo, skyMat));
+    // الفضاء أسود زي الفيديو
 
     sc.add(new T.HemisphereLight(0xffc98a, 0x241408, 1.15));
     var sun = new T.DirectionalLight(0xffb066, 1.5);
     sun.position.set(-14, 5, -16);
     sc.add(sun);
 
-    var g = new T.PlaneGeometry(70, 70, 130, 130);
-    g.rotateX(-Math.PI / 2);
-    var pos = g.attributes.position, col = [];
-    for (var i = 0; i < pos.count; i++) {
-      var x = pos.getX(i), z = pos.getZ(i);
-      var d = Math.sqrt(x * x + z * z);
-      var wob = (fbm(x * 0.33 + 5.1, z * 0.33 + 2.3) - 0.5) * 2.2;
-      d = Math.max(0, d + wob);
-      var edge = Math.max(0, d - 5.2);
-      var hgt = Math.pow(edge, 1.35) * 0.16 + (fbm(x * 0.28, z * 0.28) - 0.5) * Math.min(2.4, edge * 0.5);
-      var basin = 1.0 - Math.min(1, Math.max(0, (d - 3.4) / 2.2));
-      hgt -= 1.15 * basin * basin;
-      hgt -= 0.10 * Math.exp(-Math.pow((d - 5.6) / 0.9, 2));
-      pos.setY(i, hgt);
-      var n = fbm(x * 1.7, z * 1.7);
-      var t = Math.min(1, edge / 9);
-      col.push(0.36 + 0.30 * n - 0.10 * t, 0.26 + 0.22 * n - 0.08 * t, 0.16 + 0.13 * n - 0.05 * t);
+    /* ===== تيتان زي الفيديو: كورة بضباب برتقالي بتدور ===== */
+    var GLOBE_FRAG = [
+      'precision highp float;',
+      'varying vec3 vN; varying vec3 vP; varying vec3 vV;',
+      'uniform float uT;',
+      'void main(){',
+      '  vec3 N = normalize(vN);',
+      '  vec3 V = normalize(vV);',
+      '  vec3 L = normalize(vec3(-0.55, 0.18, 0.82));',            // الشمس من قدّام شوية
+      '  float lam = clamp(dot(N, L), 0.0, 1.0);',
+      '  float fres = pow(1.0 - clamp(dot(N, V), 0.0, 1.0), 2.6);',  // حافة الضباب
+      '  float band = 0.5 + 0.5 * sin(vP.y * 5.0 + vP.x * 1.7);',     // تدرّجات خفيفة
+      '  vec3 surf = mix(vec3(0.42, 0.26, 0.10), vec3(0.62, 0.42, 0.18), band * 0.35);',
+      '  vec3 haze = vec3(0.98, 0.80, 0.42);',                        // ضباب تيتان البرتقالي
+      '  vec3 col = mix(surf * (0.30 + 0.85 * lam), haze, clamp(fres * 1.25 + 0.18, 0.0, 0.92));',
+      '  col += haze * pow(clamp(dot(N, V), 0.0, 1.0), 1.6) * 0.10;',
+      '  float edge = smoothstep(0.0, 0.08, dot(N, V));',
+      '  gl_FragColor = vec4(col * edge, 1.0);',
+      '}'
+    ].join('\n');
+    var GLOBE_VERT = [
+      'varying vec3 vN; varying vec3 vP; varying vec3 vV;',
+      'void main(){',
+      '  vN = normalize(normalMatrix * normal);',
+      '  vP = position;',
+      '  vec4 mv = modelViewMatrix * vec4(position, 1.0);',
+      '  vV = -mv.xyz;',
+      '  gl_Position = projectionMatrix * mv;',
+      '}'
+    ].join('\n');
+    var gs = new T.SphereGeometry(1.0, 96, 64);
+    var gm = new T.ShaderMaterial({ uniforms: { uT: { value: 0 } }, vertexShader: GLOBE_VERT, fragmentShader: GLOBE_FRAG });
+    var globe = new T.Mesh(gs, gm);
+    sc.add(globe);
+    st.globe = globe;
+    var sp2 = new T.BufferGeometry(), pp = [];
+    for (var si = 0; si < 700; si++) {
+      var th2 = fbm(si * 0.71, 1.3) * 6.2832, ph2 = Math.acos(1 - 2 * fbm(si * 1.9, 4.1));
+      var rr3 = 30 + fbm(si * 2.3, 7.7) * 25;
+      pp.push(Math.sin(ph2) * Math.cos(th2) * rr3, Math.cos(ph2) * rr3, Math.sin(ph2) * Math.sin(th2) * rr3);
     }
-    g.setAttribute('color', new T.Float32BufferAttribute(col, 3));
-    g.computeVertexNormals();
-    sc.add(new T.Mesh(g, new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, metalness: 0.02 })));
+    sp2.setAttribute('position', new T.Float32BufferAttribute(pp, 3));
+    sc.add(new T.Points(sp2, new T.PointsMaterial({ color: 0xf7e6c0, size: 0.22, sizeAttenuation: true, transparent: true, opacity: 0.9 })));
 
-    var wg = new T.PlaneGeometry(80, 80, 110, 110);
-    wg.rotateX(-Math.PI / 2);
-    var wm = new T.ShaderMaterial({
-      uniforms: {
-        uT: { value: 0 },
-        uSky: { value: new T.Color(0x2a1206) },
-        uDeep: { value: new T.Color(0x050403) },
-        uSun: { value: new T.Color(0xffc27a) },
-        uSplash: { value: new T.Vector2(0.5, 0.46) }
-      },
-      vertexShader: WATERV, fragmentShader: WATERF
-    });
-    var water = new T.Mesh(wg, wm);
-    water.position.y = -0.05;
-    sc.add(water);
-    st.water = water;
-
-    var sg = new T.IcosahedronGeometry(0.30, 3);
-    var sp = sg.attributes.position;
-    for (var j = 0; j < sp.count; j++) {
-      var vx = sp.getX(j), vy = sp.getY(j), vz = sp.getZ(j);
-      var f = 0.78 + 0.42 * fbm(vx * 2.6 + 3.1, vz * 2.6 + vy * 1.7);
-      sp.setXYZ(j, vx * f, vy * f * 0.85, vz * f);
+    // نجوم
+    var sg2 = new T.BufferGeometry();
+    var pts = [];
+    for (var si = 0; si < 900; si++) {
+      var th = fbm(si * 0.7, 1.3) * Math.PI * 2, ph = Math.acos(1 - 2 * fbm(si * 1.9, 4.1));
+      var rr2 = 40 + fbm(si * 2.3, 7.7) * 20;
+      pts.push(Math.sin(ph) * Math.cos(th) * rr2, Math.cos(ph) * rr2, Math.sin(ph) * Math.sin(th) * rr2);
     }
-    sg.computeVertexNormals();
-    var stone = new T.Mesh(sg, new T.MeshStandardMaterial({ color: 0x6b5a48, roughness: 0.9, metalness: 0.05 }));
-    stone.position.set(0.15, 1.85, 2.2);
-    sc.add(stone);
-    st.stone = stone;
-
-    for (var q2 = 0; q2 < 5; q2++) {
-      var ang = -1.15 + q2 * 0.55 + (fbm(q2 * 3.1, 7.7) - 0.5) * 0.3;
-      var dist = 7.4 + fbm(q2 * 1.7, 3.3) * 2.6;
-      var sz = 0.35 + fbm(q2 * 2.3, 9.1) * 0.75;
-      var rgm = new T.IcosahedronGeometry(sz, 1);
-      var rp = rgm.attributes.position;
-      for (var r2 = 0; r2 < rp.count; r2++) {
-        var rx = rp.getX(r2), ry = rp.getY(r2), rz = rp.getZ(r2);
-        var ff = 0.7 + 0.6 * fbm(rx * 3.0 + q2, rz * 3.0 + ry);
-        rp.setXYZ(r2, rx * ff, ry * ff * 0.7, rz * ff);
-      }
-      rgm.computeVertexNormals();
-      var rock = new T.Mesh(rgm, new T.MeshStandardMaterial({ color: 0x4a3a28, roughness: 0.95, metalness: 0.02 }));
-      rock.position.set(Math.cos(ang) * dist, 0.05, Math.sin(ang) * dist - 1.0);
-      rock.rotation.set(fbm(q2, 1) * 1.2, fbm(q2, 2) * 3.1, fbm(q2, 3) * 0.9);
-      sc.add(rock);
-    }
-
-    var rg = new T.RingGeometry(0.1, 0.16, 64);
-    rg.rotateX(-Math.PI / 2);
-    st.rings = [];
-    for (var k = 0; k < 3; k++) {
-      var rr = new T.Mesh(rg, new T.MeshBasicMaterial({ color: 0xffcf92, transparent: true, opacity: 0, side: T.DoubleSide, depthWrite: false }));
-      rr.position.y = -0.02; rr.scale.setScalar(0.2);
-      sc.add(rr); st.rings.push(rr);
-    }
+    sg2.setAttribute('position', new T.Float32BufferAttribute(pts, 3));
+    sc.add(new T.Points(sg2, new T.PointsMaterial({ color: 0xf6e2b8, size: 0.16, sizeAttenuation: true, transparent: true, opacity: 0.85 })));
   }
 
   function frame(now) {
@@ -224,33 +200,18 @@
   }
 
   function render(t) {
-    var w = st.water;
-    if (!w) return;
-    w.material.uniforms.uT.value = t;
-    st.cam.position.x = Math.sin(t * 0.10) * 0.45;
-    st.cam.position.y = 1.15 + Math.sin(t * 0.17) * 0.05;
-    st.cam.lookAt(0, -0.10 + Math.sin(t * 0.13) * 0.02, -2.4);
-
-    var fall = 1.35, sink = 3.6, s = st.stone;
-    if (t < fall) {
-      var k = t / fall;
-      s.position.y = 1.85 - 1.85 * k * k;
-      s.rotation.x = k * 2.2; s.rotation.z = k * 1.4;
-      s.visible = true;
-      st.rings.forEach(function (r) { r.material.opacity = 0; });
-    } else {
-      s.visible = t < sink;
-      if (t < sink) { var k2 = (t - fall) / (sink - fall); s.position.y = -0.05 - k2 * 1.6; }
-      var sp2 = t - fall;
-      st.rings.forEach(function (r, i) {
-        var tt = sp2 - i * 0.42;
-        if (tt < 0) { r.material.opacity = 0; return; }
-        r.scale.setScalar(0.2 + tt * 1.5);
-        r.material.opacity = Math.max(0, 0.55 - tt * 0.42);
-      });
-      if (t > sink + 3.2) st.t0 = performance.now() - fall * 1000;
-    }
+    if (!st.globe) return;
+    st.globe.rotation.y = t * 0.12;
+    st.cam.position.set(0, 0, 5.15);
+    st.cam.lookAt(0, 0, 0);
     st.r.render(st.sc, st.cam);
+  }
+
+  function frame(now) {
+    if (!st.open) return;
+    var t = st.fixed != null ? st.fixed : (now - st.t0) / 1000;
+    render(t);
+    st.raf = requestAnimationFrame(frame);
   }
 
   function buildDom() {
