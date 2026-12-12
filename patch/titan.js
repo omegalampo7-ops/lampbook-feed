@@ -174,85 +174,120 @@
   };
 
 
-  /* ===== أوروبا: جدار جليد بصدع أسود (فريم Q7V__LGJ3zA @0:01) ===== */
+  /* ===== أوروبا: سهل جليد واسع، شق عميق متعرّج شاقّه، والكاميرا عالية بميل ~٤٠° (فريم Q7V__LGJ3zA) ===== */
   MODELS.europa = {
     title: 'أوروبا', sub: 'صدع في جليد الماء — الأوكسجين بيطلع من تفكيكه',
     build: function (sc, st) {
-      sc.fog = null;
-      if (st.hemi) { st.hemi.color.setHex(0xcfe8ff); st.hemi.groundColor.setHex(0x061018); st.hemi.intensity = 0.75; }
-      if (st.sun) { st.sun.color.setHex(0xffffff); st.sun.intensity = 2.6; st.sun.position.set(3, 9, 6); }
-      var cv2 = document.createElement('canvas'); cv2.width = cv2.height = 512;
-      var g = cv2.getContext('2d');
-      var seed = 99; function rnd() { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
-      g.fillStyle = '#a9d8ec'; g.fillRect(0, 0, 512, 512);
+      sc.fog = new T.Fog(0xc3dcea, 24, 68);
+      if (st.hemi) { st.hemi.color.setHex(0xd6ecfa); st.hemi.groundColor.setHex(0x0a1822); st.hemi.intensity = 0.5; }
+      if (st.sun) { st.sun.color.setHex(0xfff8ec); st.sun.intensity = 2.3; st.sun.position.set(-9, 8, -12); }
+      var seed = 7; function rnd() { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
+      // نسيج السهل: جليد أبيض بتشققات رفيعة
+      var cA = document.createElement('canvas'); cA.width = cA.height = 512;
+      var ga = cA.getContext('2d');
+      ga.fillStyle = '#dceff8'; ga.fillRect(0, 0, 512, 512);
       var i, x, y, rr, grd;
-      for (i = 0; i < 160; i++) {
-        x = rnd() * 512; y = rnd() * 512; rr = 20 + rnd() * 120;
-        grd = g.createRadialGradient(x, y, rr * 0.1, x, y, rr);
-        grd.addColorStop(0, rnd() > 0.5 ? 'rgba(236,250,255,0.55)' : 'rgba(120,178,206,0.45)');
-        grd.addColorStop(1, 'rgba(160,205,226,0)');
-        g.fillStyle = grd; g.beginPath(); g.arc(x, y, rr, 0, 6.2832); g.fill();
+      for (i = 0; i < 260; i++) {
+        x = rnd() * 512; y = rnd() * 512; rr = 14 + rnd() * 90;
+        grd = ga.createRadialGradient(x, y, rr * 0.1, x, y, rr);
+        grd.addColorStop(0, rnd() > 0.4 ? 'rgba(255,255,255,0.85)' : 'rgba(150,196,220,0.55)');
+        grd.addColorStop(1, 'rgba(200,228,240,0)');
+        ga.fillStyle = grd; ga.beginPath(); ga.arc(x, y, rr, 0, 6.2832); ga.fill();
       }
-      for (i = 0; i < 90; i++) {
+      for (i = 0; i < 190; i++) {
         x = rnd() * 512; y = rnd() * 512;
-        g.strokeStyle = rnd() > 0.6 ? 'rgba(250,255,255,0.75)' : 'rgba(96,150,180,0.65)';
-        g.lineWidth = 0.5 + rnd() * 1.1;
-        g.beginPath(); g.moveTo(x, y);
+        ga.strokeStyle = rnd() > 0.45 ? 'rgba(255,255,255,0.9)' : 'rgba(120,168,196,0.6)';
+        ga.lineWidth = 0.5 + rnd() * 1.6;
+        ga.beginPath(); ga.moveTo(x, y);
         var px = x, py = y;
-        for (var k = 0; k < 5; k++) { px += (rnd() - 0.5) * 90; py += (rnd() - 0.5) * 90; g.lineTo(px, py); }
-        g.stroke();
+        for (var k = 0; k < 5; k++) { px += (rnd() - 0.5) * 80; py += (rnd() - 0.5) * 80; ga.lineTo(px, py); }
+        ga.stroke();
       }
-      var tex = new T.CanvasTexture(cv2);
-      var grad = g.createLinearGradient(0, 0, 0, 512);
-      grad.addColorStop(0, 'rgba(255,255,255,0.55)');
-      grad.addColorStop(0.45, 'rgba(255,255,255,0.10)');
-      grad.addColorStop(1, 'rgba(10,40,60,0.45)');
-      g.fillStyle = grad; g.fillRect(0, 0, 512, 512);
-      var iceMat = new T.MeshStandardMaterial({ map: tex, color: 0xdcefff, roughness: 0.45, metalness: 0.05 });
-      var chasm = new T.Mesh(new T.BoxGeometry(3.2, 9, 1.2),
-        new T.MeshBasicMaterial({ color: 0x02070c }));
-      chasm.position.set(0, 0, -0.9); sc.add(chasm);
-      var SEED = 7;
-      function rr2() { SEED = (SEED * 1103515245 + 12345) & 0x7fffffff; return SEED / 0x7fffffff; }
-      var jagL = [], jagR = [], kk;
-      for (kk = 0; kk <= 26; kk++) { jagL.push(0.26 + rr2() * 0.42); jagR.push(0.26 + rr2() * 0.42); }
-      function buildSide(side, jag) {
-        var W = 4.8, TOP = 3.4, BOT = -3.4, sh = new T.Shape();
-        sh.moveTo(side * W, BOT);
-        for (var k = 0; k <= 26; k++) {
-          var y = BOT + (TOP - BOT) * k / 26;
-          sh.lineTo(side * jag[k], y);
+      var texA = new T.CanvasTexture(cA);
+      texA.wrapS = texA.wrapT = T.RepeatWrapping;
+      var plainMat = new T.MeshStandardMaterial({ map: texA, color: 0xe9f5fc, roughness: 0.62, metalness: 0.02, side: T.DoubleSide });
+      // نسيج الحيطة: فاتح فوق وغامق تحت
+      var cB = document.createElement('canvas'); cB.width = 8; cB.height = 128;
+      var gb = cB.getContext('2d');
+      var lg = gb.createLinearGradient(0, 0, 0, 128);
+      lg.addColorStop(0, '#ffffff'); lg.addColorStop(0.16, '#cfeaf9');
+      lg.addColorStop(0.55, '#4d87a8'); lg.addColorStop(1, '#08131c');
+      gb.fillStyle = lg; gb.fillRect(0, 0, 8, 128);
+      var texB = new T.CanvasTexture(cB);
+      var wallMat = new T.MeshStandardMaterial({ map: texB, color: 0xffffff, roughness: 0.8, metalness: 0.0, side: T.DoubleSide });
+      // مسار الشق
+      var N = 104, Z0 = 9.5, DZ = 0.5, DEP = 2.4, E = [];
+      for (i = 0; i <= N; i++) {
+        var z = Z0 - i * DZ;
+        var xc = Math.sin(i * 0.055) * 1.5 + Math.sin(i * 0.23) * 0.4 + Math.sin(i * 0.71) * 0.14;
+        var hw = (1.0 + Math.sin(i * 0.47) * 0.22 + Math.sin(i * 1.31) * 0.1) * (0.42 + 0.58 * Math.min(1, i / 10));
+        E.push({ z: z, xl: xc - hw, xr: xc + hw, xlb: xc - hw + 0.4, xrb: xc + hw - 0.4 });
+      }
+      // السهل الشمال واليمين كشرايط بتوصل لحواف الشق
+      function ribbon(xFrom, xTo, fromLeft) {
+        var pp = [], ii = [], uv = [];
+        for (var m = 0; m <= N; m++) {
+          var q = E[m], xa = fromLeft ? xFrom : q.xr, xb = fromLeft ? q.xl : xTo;
+          if (!fromLeft) { xa = q.xr; xb = xTo; }
+          pp.push(xa, 0, q.z, xb, 0, q.z);
+          uv.push(xa / 6, q.z / 6, xb / 6, q.z / 6);
+          if (m > 0) { var b = (m - 1) * 2; ii.push(b, b + 2, b + 1, b + 1, b + 2, b + 3); }
         }
-        sh.lineTo(side * W, TOP);
-        sh.closePath();
-        var geo = new T.ExtrudeGeometry(sh, { depth: 1.9, bevelEnabled: false });
-        var m = new T.Mesh(geo, iceMat);
-        m.position.set(0, 0, -0.95);
-        sc.add(m);
+        var gg = new T.BufferGeometry();
+        gg.setAttribute('position', new T.Float32BufferAttribute(pp, 3));
+        gg.setAttribute('uv', new T.Float32BufferAttribute(uv, 2));
+        gg.setIndex(ii); gg.computeVertexNormals();
+        return new T.Mesh(gg, plainMat);
       }
-      buildSide(-1, jagL); buildSide(1, jagR);
-      for (var q = 0; q < 22; q++) {
-        var b = new T.Mesh(new T.BoxGeometry(0.35 + Math.random() * 0.9, 0.25 + Math.random() * 0.55, 1.2),
-          new T.MeshStandardMaterial({ color: 0xf2fbff, roughness: 0.45 }));
-        var side = q % 2 ? 1 : -1;
-        b.position.set(side * (0.6 + Math.random() * 2.0), 2.55 + Math.random() * 0.4, 0.3 - Math.random() * 0.8);
-        b.rotation.set(Math.random() * 0.5, Math.random() * 0.7, (Math.random() - 0.5) * 0.6);
-        sc.add(b);
+      sc.add(ribbon(-45, 0, true));
+      sc.add(ribbon(0, 45, false));
+      // الحيطة الشمال
+      function wall(leftSide) {
+        var pp = [], ii = [], uv = [];
+        for (var m = 0; m <= N; m++) {
+          var q = E[m];
+          var xt = leftSide ? q.xl : q.xr, xb2 = leftSide ? q.xlb : q.xrb;
+          pp.push(xt, 0, q.z, xb2, -DEP, q.z);
+          uv.push(0, 1, 1, 0);
+          if (m > 0) { var b = (m - 1) * 2; ii.push(b, b + 2, b + 1, b + 1, b + 2, b + 3); }
+        }
+        var gg = new T.BufferGeometry();
+        gg.setAttribute('position', new T.Float32BufferAttribute(pp, 3));
+        gg.setAttribute('uv', new T.Float32BufferAttribute(uv, 2));
+        gg.setIndex(ii); gg.computeVertexNormals();
+        return new T.Mesh(gg, wallMat);
       }
-      var sc2 = document.createElement('canvas'); sc2.width = sc2.height = 128;
-      var sx2 = sc2.getContext('2d');
-      var sg2 = sx2.createRadialGradient(64, 64, 2, 64, 64, 63);
-      sg2.addColorStop(0, 'rgba(255,255,255,1)');
-      sg2.addColorStop(0.25, 'rgba(226,244,255,0.75)');
-      sg2.addColorStop(1, 'rgba(180,220,255,0)');
-      sx2.fillStyle = sg2; sx2.fillRect(0, 0, 128, 128);
-      var sunSp = new T.Sprite(new T.SpriteMaterial({ map: new T.CanvasTexture(sc2), transparent: true, blending: T.AdditiveBlending, depthWrite: false }));
-      sunSp.scale.set(3.6, 3.6, 1); sunSp.position.set(1.9, 3.1, -2.4); sc.add(sunSp);
-      stars(sc);
+      sc.add(wall(true)); sc.add(wall(false));
+      // قاع الشق أسود
+      var fp = [], fi = [];
+      for (i = 0; i <= N; i++) {
+        var q3 = E[i];
+        fp.push(q3.xlb, -DEP, q3.z, q3.xrb, -DEP, q3.z);
+        if (i > 0) { var b3 = (i - 1) * 2; fi.push(b3, b3 + 2, b3 + 1, b3 + 1, b3 + 2, b3 + 3); }
+      }
+      var rp = [], ri = [];
+      for (i = 0; i <= N; i++) {
+        var q4 = E[i];
+        rp.push(q4.xl - 0.16, 0.03, q4.z, q4.xl, 0.03, q4.z);
+        rp.push(q4.xr, 0.03, q4.z, q4.xr + 0.16, 0.03, q4.z);
+        if (i > 0) {
+          var b5 = (i - 1) * 4;
+          ri.push(b5, b5 + 4, b5 + 1, b5 + 1, b5 + 4, b5 + 5);
+          ri.push(b5 + 2, b5 + 6, b5 + 3, b5 + 3, b5 + 6, b5 + 7);
+        }
+      }
+      var rg = new T.BufferGeometry();
+      rg.setAttribute('position', new T.Float32BufferAttribute(rp, 3));
+      rg.setIndex(ri); rg.computeVertexNormals();
+      sc.add(new T.Mesh(rg, new T.MeshBasicMaterial({ color: 0xffffff, side: T.DoubleSide, transparent: true, opacity: 0.9 })));
+      var fg = new T.BufferGeometry();
+      fg.setAttribute('position', new T.Float32BufferAttribute(fp, 3));
+      fg.setIndex(fi); fg.computeVertexNormals();
+      sc.add(new T.Mesh(fg, new T.MeshBasicMaterial({ color: 0x02060a, side: T.DoubleSide })));
     },
     tick: function (t, st) {
-      st.cam.position.set(0, 1.5, 8.6);
-      st.cam.lookAt(0, 0.25, 0);
+      st.cam.position.set(0.5, 11.0, 10.0);
+      st.cam.lookAt(0, -1.0, -8.0);
     }
   };
 

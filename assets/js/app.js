@@ -2484,8 +2484,11 @@
 
   function playVideo(v) {
     if (!v) return;
+    // لو الرابط فيه لحظة محددة (&t=)، المشغل يبدأ منها بدل أول الفيديو
+    var at = null, mt = /[?&]t=(\d+)/.exec(String(v.url || ''));
+    if (mt) at = mt[1];
     el('pl-frame').src = 'https://www.youtube.com/embed/' + encodeURIComponent(v.id) +
-      '?autoplay=1&rel=0&playsinline=1&modestbranding=1';
+      '?autoplay=1&rel=0&playsinline=1&modestbranding=1' + (at ? ('&start=' + at) : '');
     el('pl-title').textContent = v.title;
     el('pl-ext').href = v.url;
     document.body.classList.add('plon');
@@ -2775,6 +2778,8 @@
     claim.classList.toggle('done', done);
     var play = tEl('tc-play');
     play.style.display = t.videoId ? '' : 'none';
+    // الزرار نفسه يقول اللحظة، مش رقم لوحده في سطر خافت
+    if (play) play.textContent = (t.videoId && t.t != null) ? ('▶ الفيديو من ' + mmss(t.t)) : '▶ الفيديو';
     var tm = tEl('tc-time');
     if (tm) {
       if (t.t != null) { tm.textContent = 'اللحظة في الفيديو: ' + mmss(t.t); tm.style.display = ''; }
@@ -3560,19 +3565,271 @@
     'void main(){',
     '  vec3 V = normalize(cameraPosition - vW);',
     '  float fres = pow(1.0 - clamp(abs(V.y), 0.0, 1.0), 3.0);',
-    '  vec3 col = mix(uDeep, uSky, clamp(fres * 0.62, 0.0, 0.72));',
-    '  float rip2 = sin(vP.x * 7.0 + uT * 2.1) * cos(vP.z * 6.0 - uT * 1.7);',
+    '  vec3 col = mix(uDeep, uSky, clamp(fres * 0.30, 0.0, 0.42));',
+    '  float a1 = vP.x * 0.92 + vP.z * 0.39;',
+    '  float a2 = vP.x * -0.47 + vP.z * 0.88;',
+    '  float rip2 = sin(a1 * 5.3 + uT * 1.9) * 0.5 + sin(a2 * 3.1 - uT * 1.3) * 0.35',
+    '             + sin((a1 + a2) * 8.7 + uT * 2.7) * 0.15;',
     '  float slope = rip2 * 0.5;',
-    '  float glint = pow(max(0.0, slope), 3.0) * 0.5;',
-    '  col += vec3(1.0, 0.80, 0.55) * glint;',
+    '  float glint = pow(max(0.0, slope), 3.0) * 0.22;',
+    '  col += vec3(1.0, 0.86, 0.62) * glint;',
     '  float r = length(vUv - uSplash) * 34.0;',
     '  float ring = sin(r * 3.4 - uT * 7.0) * exp(-r * 0.22) * exp(-uT * 0.30);',
     '  col += vec3(1.0, 0.74, 0.42) * ring * 0.16;',
-    '  float spec = pow(max(0.0, 1.0 - abs(vUv.x - 0.5) * 2.6), 16.0) * 0.55;',
-    '  col += uSun * spec;',
+    '  float spec = pow(max(0.0, 1.0 - abs(vUv.x - 0.5) * 7.0), 42.0) * 0.42;',
+    '  col += uSun * spec * 0.8;',
     '  gl_FragColor = vec4(col, 1.0);',
     '}'
   ].join('\n');
+
+
+  function stars(sc) {
+    var g = new T.BufferGeometry(), a = [];
+    for (var i = 0; i < 700; i++) {
+      var th = fbm(i * 0.7, 1.3) * 6.2832, ph = Math.acos(1 - 2 * fbm(i * 1.9, 4.1));
+      var r = 26 + fbm(i * 2.3, 7.7) * 22;
+      a.push(Math.sin(ph) * Math.cos(th) * r, Math.cos(ph) * r, Math.sin(ph) * Math.sin(th) * r);
+    }
+    g.setAttribute('position', new T.Float32BufferAttribute(a, 3));
+    sc.add(new T.Points(g, new T.PointsMaterial({ color: 0xf3e4c4, size: 0.13, sizeAttenuation: true, transparent: true, opacity: 0.85 })));
+  }
+
+  var MODELS = {};
+
+  MODELS.titan = { title: 'بحر كراكن', sub: 'حجر في بحيرة ميثان على تيتان' };
+
+  /* ===== عطارد: كورة رمادية بفوهات (فريم الفيديو F_4apzu10aI @0:07) ===== */
+
+  /* ===== الشمعة على القمر: شمعة ودخان في فضاء + الأرض (فريم M11RcyMeX2s @0:08) ===== */
+  MODELS.candle = {
+    title: 'الشمعة على القمر', sub: 'لهب صغير ودخان يتصاعد — مفيش هواء يحترق',
+    build: function (sc, st) {
+      sc.fog = null;
+      if (st.hemi) { st.hemi.color.setHex(0x2a3444); st.hemi.groundColor.setHex(0x0a0a0c); st.hemi.intensity = 0.45; }
+      if (st.sun) { st.sun.color.setHex(0xbcc8dc); st.sun.intensity = 0.55; st.sun.position.set(-4, 6, 5); }
+      var ground = new T.Mesh(new T.PlaneGeometry(30, 30),
+        new T.MeshStandardMaterial({ color: 0x2b2b2e, roughness: 1, metalness: 0 }));
+      ground.rotation.x = -Math.PI / 2; ground.position.y = -1.25; sc.add(ground);
+      sc.add(new T.AmbientLight(0xffffff, 1.05));
+      var body = new T.Mesh(new T.CylinderGeometry(0.44, 0.44, 2.1, 48, 1, false),
+        new T.MeshStandardMaterial({ color: 0xf6ecd6, roughness: 0.9, metalness: 0 }));
+      body.position.y = -0.2; sc.add(body);
+      var wick = new T.Mesh(new T.CylinderGeometry(0.022, 0.022, 0.16, 8),
+        new T.MeshStandardMaterial({ color: 0x2a2118, roughness: 1 }));
+      wick.position.y = 0.92; sc.add(wick);
+      var flame = new T.Mesh(new T.ConeGeometry(0.075, 0.26, 16),
+        new T.MeshBasicMaterial({ color: 0xff8a1e }));
+      flame.position.y = 1.10; sc.add(flame);
+      var fglow = new T.Mesh(new T.SphereGeometry(0.13, 16, 12),
+        new T.MeshBasicMaterial({ color: 0xff8a24, transparent: true, opacity: 0.16 }));
+      fglow.position.y = 1.10; sc.add(fglow);
+      var pl = new T.PointLight(0xff9a3c, 2.2, 9, 2); pl.position.set(0, 1.05, 0.25); sc.add(pl);
+      st.flame = flame; st.fglow = fglow; st.pl = pl;
+      // دخان
+      var N = 120, pos = new Float32Array(N * 3), seed = [];
+      for (var i = 0; i < N; i++) { seed.push([Math.random(), Math.random(), Math.random()]); pos[i * 3] = 0; pos[i * 3 + 1] = 1.1; pos[i * 3 + 2] = 0; }
+      var sg = new T.BufferGeometry(); sg.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
+      var smc = document.createElement('canvas'); smc.width = smc.height = 64;
+      var smx = smc.getContext('2d');
+      var smg = smx.createRadialGradient(32, 32, 1, 32, 32, 31);
+      smg.addColorStop(0, 'rgba(210,210,210,0.95)');
+      smg.addColorStop(0.55, 'rgba(170,170,170,0.45)');
+      smg.addColorStop(1, 'rgba(150,150,150,0)');
+      smx.fillStyle = smg; smx.fillRect(0, 0, 64, 64);
+      var smt = new T.CanvasTexture(smc);
+      var smoke = new T.Points(sg, new T.PointsMaterial({ map: smt, color: 0xb8b8b8, size: 0.42, sizeAttenuation: true, transparent: true, opacity: 0.34, depthWrite: false }));
+      sc.add(smoke); st.smoke = smoke; st.smokeSeed = seed;
+      var earth = new T.Mesh(new T.SphereGeometry(0.5, 40, 28),
+        new T.MeshStandardMaterial({ color: 0x2f6bb0, emissive: 0x14375e, emissiveIntensity: 0.9, roughness: 1 }));
+      earth.position.set(2.6, 2.7, -12.0); sc.add(earth); st.earth = earth;
+      stars(sc);
+    },
+    tick: function (t, st) {
+      var f = 1 + Math.sin(t * 9.1) * 0.06 + Math.sin(t * 17.3) * 0.03;
+      if (st.flame) { st.flame.scale.set(f, f, f); }
+      if (st.fglow) { st.fglow.scale.setScalar(1 + Math.sin(t * 7.7) * 0.08); }
+      if (st.pl) { st.pl.intensity = 2.1 + Math.sin(t * 11.3) * 0.35; }
+      if (st.smoke) {
+        var a = st.smoke.geometry.attributes.position, arr = a.array, N = arr.length / 3;
+        for (var i = 0; i < N; i++) {
+          var sd = st.smokeSeed[i];
+          var life = (t * 0.22 + sd[0]) % 1;
+          arr[i * 3] = Math.sin(life * 6.0 + sd[1] * 6.28) * 0.16 * life + (sd[1] - 0.5) * 0.05;
+          arr[i * 3 + 1] = 1.14 + life * 2.5;
+          arr[i * 3 + 2] = Math.cos(life * 5.0 + sd[2] * 6.28) * 0.14 * life;
+        }
+        a.needsUpdate = true;
+        st.smoke.material.opacity = 0.45;
+      }
+      if (st.earth) st.earth.rotation.y = t * 0.05;
+      st.cam.position.set(0, 0.05, 4.6);
+      st.cam.lookAt(0, 0.35, 0);
+    }
+  };
+
+
+  /* ===== أوروبا: سهل جليد واسع، شق عميق متعرّج شاقّه، والكاميرا عالية بميل ~٤٠° (فريم Q7V__LGJ3zA) ===== */
+  MODELS.europa = {
+    title: 'أوروبا', sub: 'صدع في جليد الماء — الأوكسجين بيطلع من تفكيكه',
+    build: function (sc, st) {
+      sc.fog = new T.Fog(0xc3dcea, 24, 68);
+      if (st.hemi) { st.hemi.color.setHex(0xd6ecfa); st.hemi.groundColor.setHex(0x0a1822); st.hemi.intensity = 0.5; }
+      if (st.sun) { st.sun.color.setHex(0xfff8ec); st.sun.intensity = 2.3; st.sun.position.set(-9, 8, -12); }
+      var seed = 7; function rnd() { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
+      // نسيج السهل: جليد أبيض بتشققات رفيعة
+      var cA = document.createElement('canvas'); cA.width = cA.height = 512;
+      var ga = cA.getContext('2d');
+      ga.fillStyle = '#dceff8'; ga.fillRect(0, 0, 512, 512);
+      var i, x, y, rr, grd;
+      for (i = 0; i < 260; i++) {
+        x = rnd() * 512; y = rnd() * 512; rr = 14 + rnd() * 90;
+        grd = ga.createRadialGradient(x, y, rr * 0.1, x, y, rr);
+        grd.addColorStop(0, rnd() > 0.4 ? 'rgba(255,255,255,0.85)' : 'rgba(150,196,220,0.55)');
+        grd.addColorStop(1, 'rgba(200,228,240,0)');
+        ga.fillStyle = grd; ga.beginPath(); ga.arc(x, y, rr, 0, 6.2832); ga.fill();
+      }
+      for (i = 0; i < 190; i++) {
+        x = rnd() * 512; y = rnd() * 512;
+        ga.strokeStyle = rnd() > 0.45 ? 'rgba(255,255,255,0.9)' : 'rgba(120,168,196,0.6)';
+        ga.lineWidth = 0.5 + rnd() * 1.6;
+        ga.beginPath(); ga.moveTo(x, y);
+        var px = x, py = y;
+        for (var k = 0; k < 5; k++) { px += (rnd() - 0.5) * 80; py += (rnd() - 0.5) * 80; ga.lineTo(px, py); }
+        ga.stroke();
+      }
+      var texA = new T.CanvasTexture(cA);
+      texA.wrapS = texA.wrapT = T.RepeatWrapping;
+      var plainMat = new T.MeshStandardMaterial({ map: texA, color: 0xe9f5fc, roughness: 0.62, metalness: 0.02, side: T.DoubleSide });
+      // نسيج الحيطة: فاتح فوق وغامق تحت
+      var cB = document.createElement('canvas'); cB.width = 8; cB.height = 128;
+      var gb = cB.getContext('2d');
+      var lg = gb.createLinearGradient(0, 0, 0, 128);
+      lg.addColorStop(0, '#ffffff'); lg.addColorStop(0.16, '#cfeaf9');
+      lg.addColorStop(0.55, '#4d87a8'); lg.addColorStop(1, '#08131c');
+      gb.fillStyle = lg; gb.fillRect(0, 0, 8, 128);
+      var texB = new T.CanvasTexture(cB);
+      var wallMat = new T.MeshStandardMaterial({ map: texB, color: 0xffffff, roughness: 0.8, metalness: 0.0, side: T.DoubleSide });
+      // مسار الشق
+      var N = 104, Z0 = 9.5, DZ = 0.5, DEP = 2.4, E = [];
+      for (i = 0; i <= N; i++) {
+        var z = Z0 - i * DZ;
+        var xc = Math.sin(i * 0.055) * 1.5 + Math.sin(i * 0.23) * 0.4 + Math.sin(i * 0.71) * 0.14;
+        var hw = (1.0 + Math.sin(i * 0.47) * 0.22 + Math.sin(i * 1.31) * 0.1) * (0.42 + 0.58 * Math.min(1, i / 10));
+        E.push({ z: z, xl: xc - hw, xr: xc + hw, xlb: xc - hw + 0.4, xrb: xc + hw - 0.4 });
+      }
+      // السهل الشمال واليمين كشرايط بتوصل لحواف الشق
+      function ribbon(xFrom, xTo, fromLeft) {
+        var pp = [], ii = [], uv = [];
+        for (var m = 0; m <= N; m++) {
+          var q = E[m], xa = fromLeft ? xFrom : q.xr, xb = fromLeft ? q.xl : xTo;
+          if (!fromLeft) { xa = q.xr; xb = xTo; }
+          pp.push(xa, 0, q.z, xb, 0, q.z);
+          uv.push(xa / 6, q.z / 6, xb / 6, q.z / 6);
+          if (m > 0) { var b = (m - 1) * 2; ii.push(b, b + 2, b + 1, b + 1, b + 2, b + 3); }
+        }
+        var gg = new T.BufferGeometry();
+        gg.setAttribute('position', new T.Float32BufferAttribute(pp, 3));
+        gg.setAttribute('uv', new T.Float32BufferAttribute(uv, 2));
+        gg.setIndex(ii); gg.computeVertexNormals();
+        return new T.Mesh(gg, plainMat);
+      }
+      sc.add(ribbon(-45, 0, true));
+      sc.add(ribbon(0, 45, false));
+      // الحيطة الشمال
+      function wall(leftSide) {
+        var pp = [], ii = [], uv = [];
+        for (var m = 0; m <= N; m++) {
+          var q = E[m];
+          var xt = leftSide ? q.xl : q.xr, xb2 = leftSide ? q.xlb : q.xrb;
+          pp.push(xt, 0, q.z, xb2, -DEP, q.z);
+          uv.push(0, 1, 1, 0);
+          if (m > 0) { var b = (m - 1) * 2; ii.push(b, b + 2, b + 1, b + 1, b + 2, b + 3); }
+        }
+        var gg = new T.BufferGeometry();
+        gg.setAttribute('position', new T.Float32BufferAttribute(pp, 3));
+        gg.setAttribute('uv', new T.Float32BufferAttribute(uv, 2));
+        gg.setIndex(ii); gg.computeVertexNormals();
+        return new T.Mesh(gg, wallMat);
+      }
+      sc.add(wall(true)); sc.add(wall(false));
+      // قاع الشق أسود
+      var fp = [], fi = [];
+      for (i = 0; i <= N; i++) {
+        var q3 = E[i];
+        fp.push(q3.xlb, -DEP, q3.z, q3.xrb, -DEP, q3.z);
+        if (i > 0) { var b3 = (i - 1) * 2; fi.push(b3, b3 + 2, b3 + 1, b3 + 1, b3 + 2, b3 + 3); }
+      }
+      var rp = [], ri = [];
+      for (i = 0; i <= N; i++) {
+        var q4 = E[i];
+        rp.push(q4.xl - 0.16, 0.03, q4.z, q4.xl, 0.03, q4.z);
+        rp.push(q4.xr, 0.03, q4.z, q4.xr + 0.16, 0.03, q4.z);
+        if (i > 0) {
+          var b5 = (i - 1) * 4;
+          ri.push(b5, b5 + 4, b5 + 1, b5 + 1, b5 + 4, b5 + 5);
+          ri.push(b5 + 2, b5 + 6, b5 + 3, b5 + 3, b5 + 6, b5 + 7);
+        }
+      }
+      var rg = new T.BufferGeometry();
+      rg.setAttribute('position', new T.Float32BufferAttribute(rp, 3));
+      rg.setIndex(ri); rg.computeVertexNormals();
+      sc.add(new T.Mesh(rg, new T.MeshBasicMaterial({ color: 0xffffff, side: T.DoubleSide, transparent: true, opacity: 0.9 })));
+      var fg = new T.BufferGeometry();
+      fg.setAttribute('position', new T.Float32BufferAttribute(fp, 3));
+      fg.setIndex(fi); fg.computeVertexNormals();
+      sc.add(new T.Mesh(fg, new T.MeshBasicMaterial({ color: 0x02060a, side: T.DoubleSide })));
+    },
+    tick: function (t, st) {
+      st.cam.position.set(0.5, 11.0, 10.0);
+      st.cam.lookAt(0, -1.0, -8.0);
+    }
+  };
+
+  MODELS.mercury = {
+    title: 'كالوريس على عطارد', sub: 'فوهات القطبين — نهار ٤٣٠ درجة وليل ١٨٠ تحت الصفر',
+    build: function (sc, st) {
+      sc.fog = null;
+      if (st.hemi) { st.hemi.color.setHex(0xc8d0da); st.hemi.groundColor.setHex(0x101014); st.hemi.intensity = 0.18; }
+      if (st.sun) { st.sun.color.setHex(0xffffff); st.sun.intensity = 1.6; st.sun.position.set(-8, 2.0, 5); }
+      var cv2 = document.createElement('canvas'); cv2.width = 1024; cv2.height = 512;
+      var g = cv2.getContext('2d');
+      var seed = 1337; function rnd() { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
+      g.fillStyle = '#4f4f4a'; g.fillRect(0, 0, 1024, 512);
+      var i, x, y, rr, grd, dark;
+      for (i = 0; i < 60; i++) {
+        x = rnd() * 1024; y = rnd() * 512; rr = 30 + rnd() * 120;
+        dark = rnd() > 0.5;
+        grd = g.createRadialGradient(x, y, rr * 0.1, x, y, rr);
+        grd.addColorStop(0, dark ? 'rgba(44,44,42,0.45)' : 'rgba(128,128,120,0.28)');
+        grd.addColorStop(1, 'rgba(100,100,96,0)');
+        g.fillStyle = grd; g.beginPath(); g.arc(x, y, rr, 0, 6.2832); g.fill();
+      }
+      for (i = 0; i < 520; i++) {
+        x = rnd() * 1024; y = rnd() * 512;
+        rr = 4 + Math.pow(rnd(), 2.4) * 46;
+        grd = g.createRadialGradient(x, y, rr * 0.05, x, y, rr);
+        grd.addColorStop(0, 'rgba(38,38,36,0.62)');
+        grd.addColorStop(0.62, 'rgba(76,76,72,0.42)');
+        grd.addColorStop(0.92, 'rgba(148,148,140,0.26)');
+        grd.addColorStop(1, 'rgba(120,120,114,0)');
+        g.fillStyle = grd; g.beginPath(); g.arc(x, y, rr, 0, 6.2832); g.fill();
+      }
+      for (i = 0; i < 3200; i++) {
+        x = rnd() * 1024; y = rnd() * 512; rr = 0.6 + rnd() * 3;
+        g.beginPath(); g.arc(x, y, rr, 0, 6.2832); g.fillStyle = 'rgba(56,56,53,0.5)'; g.fill();
+      }
+      var tex = new T.CanvasTexture(cv2);
+      var globe = new T.Mesh(new T.SphereGeometry(1, 96, 64),
+        new T.MeshStandardMaterial({ map: tex, roughness: 1, metalness: 0, color: 0x8e8e8a }));
+      sc.add(globe); st.globe = globe;
+      stars(sc);
+    },
+    tick: function (t, st) {
+      st.globe.rotation.y = t * 0.09;
+      st.cam.position.set(0, 0, 4.1);
+      st.cam.lookAt(0, 0, 0);
+    }
+  };
 
   function build() {
     var cv = document.getElementById('ttcv');
@@ -3586,8 +3843,8 @@
     st.sc = sc;
 
     var cam = new T.PerspectiveCamera(52, cv.clientWidth / cv.clientHeight, 0.1, 400);
-    cam.position.set(0, 2.35, 8.8);
-    cam.lookAt(0, 0.05, -1.2);
+    cam.position.set(0, 1.15, 7.4);
+    cam.lookAt(0, -0.18, -2.4);
     st.cam = cam;
 
     var skyGeo = new T.SphereGeometry(120, 24, 16);
@@ -3615,86 +3872,85 @@
         '}'
       ].join('\n')
     });
-    sc.add(new T.Mesh(skyGeo, skyMat));
+    // الفضاء أسود زي الفيديو
 
-    sc.add(new T.HemisphereLight(0xffc98a, 0x241408, 1.15));
+    st.hemi = new T.HemisphereLight(0xffc98a, 0x241408, 1.15);
+    sc.add(st.hemi);
     var sun = new T.DirectionalLight(0xffb066, 1.5);
     sun.position.set(-14, 5, -16);
     sc.add(sun);
+    st.sun = sun;
 
-    var g = new T.PlaneGeometry(70, 70, 130, 130);
-    g.rotateX(-Math.PI / 2);
-    var pos = g.attributes.position, col = [];
-    for (var i = 0; i < pos.count; i++) {
-      var x = pos.getX(i), z = pos.getZ(i);
-      var d = Math.sqrt(x * x + z * z);
-      var edge = Math.max(0, d - 6.0);
-      var hgt = Math.pow(edge, 1.35) * 0.16 + (fbm(x * 0.28, z * 0.28) - 0.5) * Math.min(2.4, edge * 0.5);
-      hgt -= 0.25 * Math.exp(-Math.pow((d - 6.2) / 1.2, 2));
-      pos.setY(i, hgt);
-      var n = fbm(x * 1.7, z * 1.7);
-      var t = Math.min(1, edge / 9);
-      col.push(0.36 + 0.30 * n - 0.10 * t, 0.26 + 0.22 * n - 0.08 * t, 0.16 + 0.13 * n - 0.05 * t);
+    if ((st.model || 'titan') === 'titan') {
+    /* ===== تيتان زي الفيديو: كورة بضباب برتقالي بتدور ===== */
+    var GLOBE_FRAG = [
+      'precision highp float;',
+      'varying vec3 vN; varying vec3 vP; varying vec3 vV;',
+      'uniform float uT;',
+      'void main(){',
+      '  vec3 N = normalize(vN);',
+      '  vec3 V = normalize(vV);',
+      '  vec3 L = normalize(vec3(-0.55, 0.18, 0.82));',            // الشمس من قدّام شوية
+      '  float lam = clamp(dot(N, L), 0.0, 1.0);',
+      '  float fres = pow(1.0 - clamp(dot(N, V), 0.0, 1.0), 2.6);',  // حافة الضباب
+      '  float band = 0.5 + 0.5 * sin(vP.y * 5.0 + vP.x * 1.7);',     // تدرّجات خفيفة
+      '  vec3 surf = mix(vec3(0.86, 0.70, 0.34), vec3(0.97, 0.87, 0.55), band * 0.28);',
+      '  vec3 haze = vec3(1.0, 0.90, 0.62);',                         // ضباب تيتان الفاتح
+      '  vec3 col = mix(surf * (0.55 + 0.70 * lam), haze, clamp(fres * 0.95 + 0.10, 0.0, 0.85));',
+      '  col += haze * pow(clamp(dot(N, V), 0.0, 1.0), 1.4) * 0.12;',
+      '  float a = smoothstep(0.0, 0.34, dot(N, V));',                 // الحافة بتدوب في السواد
+      '  gl_FragColor = vec4(col, a);',
+      '}'
+    ].join('\n');
+    var GLOBE_VERT = [
+      'varying vec3 vN; varying vec3 vP; varying vec3 vV;',
+      'void main(){',
+      '  vN = normalize(normalMatrix * normal);',
+      '  vP = position;',
+      '  vec4 mv = modelViewMatrix * vec4(position, 1.0);',
+      '  vV = -mv.xyz;',
+      '  gl_Position = projectionMatrix * mv;',
+      '}'
+    ].join('\n');
+    var gs = new T.SphereGeometry(1.0, 96, 64);
+    var gm = new T.ShaderMaterial({ uniforms: { uT: { value: 0 } }, vertexShader: GLOBE_VERT, fragmentShader: GLOBE_FRAG, transparent: true, depthWrite: false });
+    var globe = new T.Mesh(gs, gm);
+    // هالة واسعة بتدوب في السواد
+    var gc = document.createElement('canvas'); gc.width = gc.height = 256;
+    var gx = gc.getContext('2d');
+    var gr = gx.createRadialGradient(128, 128, 40, 128, 128, 128);
+    gr.addColorStop(0.00, 'rgba(255,226,150,0.55)');
+    gr.addColorStop(0.45, 'rgba(255,196,96,0.26)');
+    gr.addColorStop(0.75, 'rgba(255,170,60,0.09)');
+    gr.addColorStop(1.00, 'rgba(255,160,50,0.0)');
+    gx.fillStyle = gr; gx.fillRect(0, 0, 256, 256);
+    var gt = new T.CanvasTexture(gc);
+    var glow = new T.Sprite(new T.SpriteMaterial({ map: gt, transparent: true, blending: T.AdditiveBlending, depthWrite: false, depthTest: false }));
+    glow.scale.set(3.9, 3.9, 1); glow.position.set(0, 0, -0.6);
+    sc.add(glow);
+    sc.add(globe);
+    st.globe = globe;
+    var sp2 = new T.BufferGeometry(), pp = [];
+    for (var si = 0; si < 700; si++) {
+      var th2 = fbm(si * 0.71, 1.3) * 6.2832, ph2 = Math.acos(1 - 2 * fbm(si * 1.9, 4.1));
+      var rr3 = 30 + fbm(si * 2.3, 7.7) * 25;
+      pp.push(Math.sin(ph2) * Math.cos(th2) * rr3, Math.cos(ph2) * rr3, Math.sin(ph2) * Math.sin(th2) * rr3);
     }
-    g.setAttribute('color', new T.Float32BufferAttribute(col, 3));
-    g.computeVertexNormals();
-    sc.add(new T.Mesh(g, new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, metalness: 0.02 })));
+    sp2.setAttribute('position', new T.Float32BufferAttribute(pp, 3));
+    sc.add(new T.Points(sp2, new T.PointsMaterial({ color: 0xf7e6c0, size: 0.22, sizeAttenuation: true, transparent: true, opacity: 0.9 })));
 
-    var wg = new T.PlaneGeometry(40, 40, 110, 110);
-    wg.rotateX(-Math.PI / 2);
-    var wm = new T.ShaderMaterial({
-      uniforms: {
-        uT: { value: 0 },
-        uSky: { value: new T.Color(0xd08a3a) },
-        uDeep: { value: new T.Color(0x0b0805) },
-        uSun: { value: new T.Color(0xffc27a) },
-        uSplash: { value: new T.Vector2(0.5, 0.46) }
-      },
-      vertexShader: WATERV, fragmentShader: WATERF
-    });
-    var water = new T.Mesh(wg, wm);
-    water.position.y = -0.05;
-    sc.add(water);
-    st.water = water;
-
-    var sg = new T.IcosahedronGeometry(0.30, 3);
-    var sp = sg.attributes.position;
-    for (var j = 0; j < sp.count; j++) {
-      var vx = sp.getX(j), vy = sp.getY(j), vz = sp.getZ(j);
-      var f = 0.78 + 0.42 * fbm(vx * 2.6 + 3.1, vz * 2.6 + vy * 1.7);
-      sp.setXYZ(j, vx * f, vy * f * 0.85, vz * f);
+    // نجوم
+    var sg2 = new T.BufferGeometry();
+    var pts = [];
+    for (var si = 0; si < 900; si++) {
+      var th = fbm(si * 0.7, 1.3) * Math.PI * 2, ph = Math.acos(1 - 2 * fbm(si * 1.9, 4.1));
+      var rr2 = 40 + fbm(si * 2.3, 7.7) * 20;
+      pts.push(Math.sin(ph) * Math.cos(th) * rr2, Math.cos(ph) * rr2, Math.sin(ph) * Math.sin(th) * rr2);
     }
-    sg.computeVertexNormals();
-    var stone = new T.Mesh(sg, new T.MeshStandardMaterial({ color: 0x6b5a48, roughness: 0.9, metalness: 0.05 }));
-    stone.position.set(0.2, 3.1, -0.4);
-    sc.add(stone);
-    st.stone = stone;
-
-    for (var q2 = 0; q2 < 5; q2++) {
-      var ang = -1.15 + q2 * 0.55 + (fbm(q2 * 3.1, 7.7) - 0.5) * 0.3;
-      var dist = 7.4 + fbm(q2 * 1.7, 3.3) * 2.6;
-      var sz = 0.35 + fbm(q2 * 2.3, 9.1) * 0.75;
-      var rgm = new T.IcosahedronGeometry(sz, 1);
-      var rp = rgm.attributes.position;
-      for (var r2 = 0; r2 < rp.count; r2++) {
-        var rx = rp.getX(r2), ry = rp.getY(r2), rz = rp.getZ(r2);
-        var ff = 0.7 + 0.6 * fbm(rx * 3.0 + q2, rz * 3.0 + ry);
-        rp.setXYZ(r2, rx * ff, ry * ff * 0.7, rz * ff);
-      }
-      rgm.computeVertexNormals();
-      var rock = new T.Mesh(rgm, new T.MeshStandardMaterial({ color: 0x4a3a28, roughness: 0.95, metalness: 0.02 }));
-      rock.position.set(Math.cos(ang) * dist, 0.05, Math.sin(ang) * dist - 1.0);
-      rock.rotation.set(fbm(q2, 1) * 1.2, fbm(q2, 2) * 3.1, fbm(q2, 3) * 0.9);
-      sc.add(rock);
-    }
-
-    var rg = new T.RingGeometry(0.1, 0.16, 64);
-    rg.rotateX(-Math.PI / 2);
-    st.rings = [];
-    for (var k = 0; k < 3; k++) {
-      var rr = new T.Mesh(rg, new T.MeshBasicMaterial({ color: 0xffcf92, transparent: true, opacity: 0, side: T.DoubleSide, depthWrite: false }));
-      rr.position.y = -0.02; rr.scale.setScalar(0.2);
-      sc.add(rr); st.rings.push(rr);
+    sg2.setAttribute('position', new T.Float32BufferAttribute(pts, 3));
+    sc.add(new T.Points(sg2, new T.PointsMaterial({ color: 0xf6e2b8, size: 0.16, sizeAttenuation: true, transparent: true, opacity: 0.85 })));
+    } else if (MODELS[st.model]) {
+      MODELS[st.model].build(sc, st);
     }
   }
 
@@ -3706,32 +3962,9 @@
   }
 
   function render(t) {
-    var w = st.water;
-    if (!w) return;
-    w.material.uniforms.uT.value = t;
-    st.cam.position.x = Math.sin(t * 0.10) * 0.7;
-    st.cam.position.y = 2.35 + Math.sin(t * 0.17) * 0.07;
-    st.cam.lookAt(0, 0.05 + Math.sin(t * 0.13) * 0.03, -1.2);
-
-    var fall = 1.35, sink = 3.6, s = st.stone;
-    if (t < fall) {
-      var k = t / fall;
-      s.position.y = 3.1 - 3.1 * k * k;
-      s.rotation.x = k * 2.2; s.rotation.z = k * 1.4;
-      s.visible = true;
-      st.rings.forEach(function (r) { r.material.opacity = 0; });
-    } else {
-      s.visible = t < sink;
-      if (t < sink) { var k2 = (t - fall) / (sink - fall); s.position.y = -0.05 - k2 * 1.6; }
-      var sp2 = t - fall;
-      st.rings.forEach(function (r, i) {
-        var tt = sp2 - i * 0.42;
-        if (tt < 0) { r.material.opacity = 0; return; }
-        r.scale.setScalar(0.2 + tt * 1.5);
-        r.material.opacity = Math.max(0, 0.55 - tt * 0.42);
-      });
-      if (t > sink + 3.2) st.t0 = performance.now() - fall * 1000;
-    }
+    if (!st.sc || !st.r) return;
+    var d = MODELS[st.model || 'titan'];
+    if (d && d.tick) d.tick(t, st);
     st.r.render(st.sc, st.cam);
   }
 
@@ -3743,7 +3976,7 @@
     d.setAttribute('aria-label', 'موديل بحر كراكن');
     d.innerHTML = '<canvas id="ttcv"></canvas>'
       + '<div class="tt-load" id="tt-load">بجهّز الموديل…</div>'
-      + '<div class="tt-top"><div class="tt-ttl"><b>بحر كراكن</b>حجر في بحيرة ميثان على تيتان</div>'
+      + '<div class="tt-top"><div class="tt-ttl"><b id="tt-h">موديل</b><span id="tt-sub"></span></div>'
       + '<button class="tt-x" id="tt-x" type="button" aria-label="إغلاق">\u2715</button></div>'
       + '<div class="tt-tag">موديل ثلاثي الأبعاد \u00b7 جيومتري</div>'
       + '<div class="tt-bot"><div class="tt-cap" id="tt-cap"></div>'
@@ -3774,7 +4007,12 @@
 
   function open(tre) {
     st.tre = tre;
+    st.model = (tre && tre.model) || 'titan';
     buildDom();
+    var hd = document.getElementById('tt-h'), sb = document.getElementById('tt-sub');
+    var df = MODELS[st.model] || MODELS.titan || {};
+    if (hd) hd.textContent = df.title || 'موديل';
+    if (sb) sb.textContent = df.sub || '';
     document.body.classList.add('ttopen');
     st.open = true;
     var cap = document.getElementById('tt-cap');
@@ -3804,6 +4042,7 @@
   }
 
   window.open_titan = open;
+  ['mercury', 'candle', 'europa', 'spots', 'oxygen'].forEach(function (m) { window['open_' + m] = open; });
   window.closeTitan = close;
   window.__ttSetTime = function (t) { st.fixed = t; render(t); };
 

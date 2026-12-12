@@ -350,4 +350,4 @@ body.cabopen #cab .chv-body{overflow-y:auto;max-height:calc(74vh - 84px);padding
 #chbtn{bottom:46px}
 #hint{bottom:10px}
 
-.tc-time{font-size:10.5px;color:#8E7C57;margin:-2px 2px 4px}
+.tc-time{align-self:flex-start;display:inline-block;font-size:10.5px;font-weight:700;color:#E7CB84;background:rgba(217,180,74,.10);border:1px solid #4a3d26;border-radius:8px;padding:3px 8px;margin:0 2px 5px}

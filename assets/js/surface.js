@@ -16,17 +16,19 @@
     venus: 'sand', mars: 'sand', io: 'sand', titan: 'sand',
     earth: 'water', europa: 'ice', ganymede: 'ice', triton: 'ice', pluto: 'ice'
   };
-  var WMIN = 0.001, WMAX = 60000, ENTER_M = 200000, EXIT_W = 150000;
+  var WMIN = 0.06, WMAX = 60000, ENTER_M = 200000, EXIT_W = 150000;
 
   var ov, cv, gl, prog, U = {}, elName, elScale, btnBack;
+  var mark = [0, 0, 0];
+  var perf = false, lastMs = 0;
   var on = false, blending = false, blendT0 = 0, W = 20000, Wt = 20000, jumping = false, lastT = 0;
   var kind = 'rock', bodyName = '', dirty = true, lastDraw = 0, frames = 0, CW = 1, CH = 1;
 
   var VERT = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
   var FRAG = [
     'precision highp float;',
-    'uniform vec2 uRes;uniform float uW;uniform float uT;uniform int uKind;',
-    'uniform vec3 uBase;uniform vec3 uDark;uniform vec3 uLight;',
+    'uniform vec2 uRes;uniform float uW;uniform float uMpp;uniform vec2 uCam;uniform float uT;uniform int uKind;',
+    'uniform vec3 uBase;uniform vec3 uDark;uniform vec3 uLight;uniform vec2 uMark;uniform float uMarkR;',
     'float h21(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
     'vec2 h22(vec2 p){return fract(sin(vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3))))*43758.5453);}',
     'float h31(vec3 p){p=fract(p*0.3183099+vec3(0.11,0.23,0.37));p*=17.0;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}',
@@ -35,71 +37,77 @@
     ' float e=h31(i+vec3(0,0,1)),g=h31(i+vec3(1,0,1)),k=h31(i+vec3(0,1,1)),l=h31(i+vec3(1,1,1));',
     ' return mix(mix(mix(a,b,f.x),mix(c,d,f.x),f.y),mix(mix(e,g,f.x),mix(k,l,f.x),f.y),f.z);}',
     'float fbm(vec3 p){float v=0.0,a=0.55;for(int i=0;i<3;i++){v+=a*vn(p);p*=2.13;a*=0.5;}return v;}',
-    // Worley: خلايا وحواف — دي اللي بتطلّع شكل الحصى
-    'float worley(vec2 p){vec2 n=floor(p),f=fract(p);float d=1e9;',
-    ' for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 g=vec2(float(i),float(j));vec2 o=h22(n+g);vec2 r=g+o-f;d=min(d,dot(r,r));}',
-    ' return sqrt(d);}',
-    // حصاة: F1 بس، والارتفاع بيتخلط بنعومة بين الخلايا — مفيش خطوط حواف
+    // حصاة: خلية واحدة مركزها عشوائي، بشكل وحجم مختلفين — ارتفاع بيتخلط بنعومة، مفيش خطوط حواف
     'float grain(vec2 p){vec2 n=floor(p),f=fract(p);float acc=0.0,ws=0.0;',
     ' for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){',
     '  vec2 g=vec2(float(i),float(j));vec2 c0=n+g;vec2 o=h22(c0);vec2 r=g+o-f;',
-    '  float a=h21(c0+17.1)*6.2831;',                       // زاوية عشوائية لكل حصاة
+    '  float a=h21(c0+17.1)*6.2831;',
     '  float ca=cos(a),sa=sin(a);',
     '  vec2 rr=vec2(r.x*ca-r.y*sa,r.x*sa+r.y*ca);',
-    '  rr.x*=0.62+0.85*h21(c0+41.1);',                      // مش دواير: كل حصاة بشكل مختلف
-    '  float sc=0.50+1.00*h21(c0+29.3);',                   // حجم مختلف لكل حصاة (±)
+    '  rr.x*=0.62+0.85*h21(c0+41.1);',
+    '  float sc=0.50+1.00*h21(c0+29.3);',
     '  float d=length(rr)/sc;',
     '  float w=exp(-12.0*d*d);',
     '  acc+=w*(1.0-d*0.85)*(0.30+h21(c0+5.0));',
     '  ws+=w;}',
     ' return acc/max(ws,1e-4);}',
-    // فوهات: مركز جوّا الخلية (شبه-Poisson) + قاع مقعّر + حافة مرتفعة
-    'float craters(vec2 p){vec2 n=floor(p),f=fract(p);float h=0.0;',
+    // فوهة: قاع مقعّر وحافة مرتفعة، مركزها جوّا الخلية
+    'float crat(vec2 p){vec2 n=floor(p),f=fract(p);float h=0.0;',
     ' for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){',
     '  vec2 g=vec2(float(i),float(j));vec2 c0=n+g;',
-    '  float skip=h21(c0+19.7);',
-    '  if(skip>0.72) continue;',                       // مش كل خلية فيها فوهة
+    '  if(h21(c0+19.7)>0.60) continue;',
     '  vec2 o=h22(c0+7.3);',
-    '  float rad=0.10+pow(h21(c0+3.1),2.0)*0.42;',      // أحجام متباينة: كتير صغير وشوية كبير
-    '  float ero=h21(c0+41.3);',                        // تآكل: 0 جديد بحواف حادة، 1 قديم متهالك
+    '  float rad=0.16+pow(h21(c0+3.1),2.0)*0.34;',
+    '  float ero=h21(c0+41.3);',
     '  vec2 c=g+vec2(0.15)+o*0.70;',
     '  float d=length(f-c)/rad;',
     '  float bowl=(d<1.0)?((d*d-1.0)*(0.85-0.42*ero)):0.0;',
-    '  float rw=0.055+0.17*ero;',                       // الحافة القديمة أعرض وأقل
+    '  float rw=0.055+0.17*ero;',
     '  float rim=exp(-pow((d-0.98)/rw,2.0))*(0.22-0.13*ero);',
     '  h+=bowl+rim;}',
     ' return h;}',
-    'float H(vec2 q){',
-    ' float depth=clamp(log2(20000.0/max(uW,0.001))/6.0,0.0,1.0);',   // 0 = من المدار، 1 = عند المليمتر
-    ' float big=fbm(vec3(q*0.45,uW*0.0007+3.1));',
-    ' float cr=craters(q*0.30)*(1.0-depth*0.92);',
-    ' float fine=fbm(vec3(q*6.2,uW*0.0031+7.7))*0.022;',           // نتوءات ميكروسكوبية فوق كل حاجة
-    ' float rough=fbm(vec3(q*0.42,11.3));',                          // بقع: تراب ناعم جانب صخر
-    ' float rock=smoothstep(0.34,0.72,rough);',                       // 0 = تراب، 1 = صخر
-    ' float c3=grain(q*1.00+vec2(3.1,7.7))*0.090*smoothstep(0.70,0.93,rough)*(1.0-0.45*depth);', // جلاميد
-    ' float c1=grain(q*2.50+vec2(11.3,5.1))*0.068*rock*(1.0-0.55*depth);',                        // صخور
-    ' float c2=grain(q*6.00+vec2(2.7,13.9))*0.036*smoothstep(0.22,0.62,rough)*(1.0-0.70*depth);',  // حصى
-    ' float g1=grain(q*0.50)*0.20*depth;',                            // حصى كبير
-    ' float g2=grain(q*1.35)*0.13*depth;',                           // حصى وسط
-    ' float g3=grain(q*3.30)*0.07*depth;',                           // رمل ناعم
-    ' float mid=(1.0-worley(q*1.1))*0.035*depth;',
-    ' return big*0.22+cr*0.95+fine+c1+c2+c3+g1+g2+g3+mid;}',
+    /* ===== كل التفاصيل مثبتة على الأرض، مش على الشاشة =====
+       العالم بالمتر (w). أحجام الطبقات على سلّم ٣× بالظبط: ٣^٤، ٣^٣، ... متر.
+       يعني أي تفصيلة عندها إحداثي أرضي ثابت، ولما تقرّب بتكبر على الشاشة زي أي حاجة حقيقية.
+       الطبقة الأصغر بتظهر بقوة صفر لما تبقى ٤ بكسل، وتقوى لحد ما تبقى ١٢ بكسل — فتظهر تدريجياً. */
+    'float H(vec2 w,float W){',
+    ' float h=fbm(vec3(w/1400.0,1.7))*1400.0*0.018;',
+    ' h+=fbm(vec3(w/90.0,4.3))*90.0*0.030;',
+    ' float s=0.004;',
+    ' for(int k=0;k<10;k++){',
+    '  float v=smoothstep(W/60.0,W/16.0,s)*(1.0-smoothstep(W*0.40,W*1.1,s));',
+    '  if(v>0.02){',
+    '   float amp=0.10*(1.0+0.45*smoothstep(W*0.25,W*1.0,s));',
+    '   h+=grain(w/s+vec2(float(k)*7.31,float(k)*3.17))*s*amp*v;',
+    '   if(k>=6)h+=crat(w/(s*3.0)+vec2(float(k)*2.1,1.7))*s*0.20*v;',
+    '  }',
+    '  s*=3.0;}',
+    ' return h;}',
     'void main(){',
-    ' vec2 uv=(gl_FragCoord.xy-0.5*uRes)/uRes.y;',
-    ' vec2 q=uv*13.0;',
-    ' float e=0.045;',
-    ' float h0=H(q),hx=H(q+vec2(e,0.0)),hy=H(q+vec2(0.0,e));',
-    ' vec3 nrm=normalize(vec3((h0-hx)/e,(h0-hy)/e,0.42));',
+    ' vec2 w=(gl_FragCoord.xy-0.5*uRes)*uMpp+uCam;',
+    ' float eps=2.0*uMpp;',
+    ' float h0=H(w,uW),hx=H(w+vec2(eps,0.0),uW),hy=H(w+vec2(0.0,eps),uW);',
+    ' float slope=1.9;',
+    ' vec3 nrm=normalize(vec3(slope*(h0-hx)/eps,slope*(h0-hy)/eps,1.0));',
     ' vec3 L=normalize(vec3(-0.88,0.20,0.40));',
     ' float lit=clamp(dot(nrm,L),0.0,1.0);',
-    ' float ao=clamp(0.78+h0*0.55,0.0,1.0);',
-    ' float v=clamp(lit*0.68*ao+0.21,0.0,1.0);',
+    ' float rough=fbm(vec3(w/45.0,5.3));',                     // بقع تراب/صخر، مثبتة على الأرض
+    ' float reg=fbm(vec3(w/620.0,9.1));',
+    ' float ao=clamp(0.80+(reg-0.5)*0.34+h0*0.05,0.0,1.0);',
+    ' float v=clamp(lit*0.72*ao+0.20,0.0,1.0);',
     ' vec3 col=mix(uDark,uBase,smoothstep(0.02,0.62,v));',
-    ' col=mix(col,uLight,smoothstep(0.68,1.02,v));',
+    ' col=mix(col,uLight,smoothstep(0.66,1.02,v));',
+    ' col*=mix(0.86,1.10,smoothstep(0.34,0.72,rough));',
     ' if(uKind==2){',
-    '  float rip=sin((uv.y*6.0+fbm(vec3(q*0.4,uT*0.25))*5.0)*6.2831+uT*0.8);',
+    '  float rip=sin((w.x*1.7+w.y*0.9)+fbm(vec3(w/26.0,uT*0.25))*5.0+uT*0.8);',
     '  col+=0.05*rip*vec3(0.65,0.85,1.0);',
     ' }',
+    ' if(uMarkR>0.0){',                     // علامة اختبار: دايرة بإحداثي أرضي ثابت
+    '  float dm=length(w-uMark);',
+    '  if(dm<uMarkR) col=mix(col,vec3(0.98,0.80,0.18),0.42);',
+    '  else if(dm<uMarkR*1.18) col=vec3(0.03,0.03,0.03);',
+    ' }',
+    ' vec2 uv=(gl_FragCoord.xy-0.5*uRes)/uRes.y;',
     ' float vig=smoothstep(1.18,0.28,length(uv*vec2(0.62,1.0)));',
     ' col*=mix(0.62,1.0,vig);',
     ' gl_FragColor=vec4(col,1.0);',
@@ -126,7 +134,7 @@
     var loc = gl.getAttribLocation(prog, 'a');
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    ['uRes', 'uW', 'uT', 'uKind', 'uBase', 'uDark', 'uLight'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+    ['uRes', 'uW', 'uMpp', 'uCam', 'uT', 'uKind', 'uBase', 'uDark', 'uLight', 'uMark', 'uMarkR'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
     return true;
   }
 
@@ -184,14 +192,15 @@
     ov.addEventListener('wheel', function (e) {
       e.preventDefault(); e.stopPropagation();
       jumping = false;
-      zoom(Math.pow(0.72, e.deltaY > 0 ? 1 : -1));
+      zoom(Math.pow(0.72, e.deltaY > 0 ? -1 : 1));
     }, { passive: false });
     var pd = 0;
     ov.addEventListener('touchmove', function (e) {
       if (e.touches.length === 2) {
         e.preventDefault(); e.stopPropagation();
         var d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
-        if (pd) { jumping = false; zoom(d / pd); }
+        // بصّبعين: كل ما تفتحهم أكتر تقرّب — zoom بيضرب العرض في f، فالمطلوب pd/d مش d/pd
+        if (pd) { jumping = false; zoom(pd / d); }
         pd = d;
       }
     }, { passive: false });
@@ -250,12 +259,18 @@
     gl.useProgram(prog);
     gl.uniform2f(U.uRes, cv.width, cv.height);
     gl.uniform1f(U.uW, W);
+    gl.uniform1f(U.uMpp, W / Math.max(1, CW));
+    gl.uniform2f(U.uCam, 0, 0);
+    gl.uniform2f(U.uMark, mark[0], mark[1]);
+    gl.uniform1f(U.uMarkR, mark[2]);
     gl.uniform1f(U.uT, now / 1000);
     gl.uniform1i(U.uKind, kind === 'water' ? 2 : 0);
     gl.uniform3fv(U.uBase, pal[0]);
     gl.uniform3fv(U.uDark, pal[1]);
     gl.uniform3fv(U.uLight, pal[2]);
+    var t0 = perf ? performance.now() : 0;
     gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (perf) { gl.finish(); lastMs = performance.now() - t0; }
     elScale.textContent = fmt(W * (64 / CW));
   }
 
@@ -295,6 +310,9 @@
     },
     isOn: function () { return on; },
     jump: function () { jumping = true; Wt = WMIN; },
+    perf: function (v) { perf = !!v; },
+    lastMs: function () { return lastMs; },
+    mark: function (x, y, r) { mark = [x, y, r]; dirty = true; },
     setW: function (m) { W = Wt = Math.max(WMIN, Math.min(WMAX, m)); jumping = false; dirty = true; },
     state: function () { return { on: on, blending: blending, W: W, opacity: ov ? ov.style.opacity : null, kind: kind, gl: !!gl, frames: frames }; },
     close: close
