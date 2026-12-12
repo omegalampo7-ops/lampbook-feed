@@ -1,4 +1,4 @@
-import io, os, sys
+import io, os, shutil, sys
 
 ROOT = os.environ.get('LB_ROOT', '/tmp/build/assets')
 
@@ -148,6 +148,10 @@ bmeta = '<div id="bmeta"></div>'
 h = once(h, 'id="bvideo"', bmeta, bmeta + '\n  <div id="bvideo" class="bvideo" hidden></div>',
          'index.html: صف فيديو الجسم')
 
+h = once(h, 'js/titan.js', '<script src="js/app.js"></script>',
+         '<script src="js/numbers_ui.js"></script>\n<script src="js/bh.js"></script>\n<script src="js/titan.js"></script>\n<script src="js/app.js"></script>',
+         'index.html: سكربتات الموديلات (numbers_ui/bh/titan) قبل app.js')
+
 h = once(h, 'js/feed.js', '<script src="js/app.js"></script>',
          '<script src="js/feed.js"></script>\n<script src="js/topics.js"></script>\n<script src="js/treasures.js"></script>\n<script src="js/apps.js"></script>\n<script src="js/surface.js"></script>\n<script src="js/app.js"></script>',
          'index.html: سكربتات js')
@@ -188,6 +192,16 @@ elif old_other in js:
 else:
     raise PatchError('app.js: مش لاقي روابط القناة الأخرى (%r).' % old_other[:70])
 
+
+# ---------- ملفات الموديلات: تتنسخ كملفات مستقلة في js/ ----------
+MODEL_FILES = ['numbers_ui.js', 'bh.js', 'titan.js']
+for mf in MODEL_FILES:
+    src_p = '/tmp/build/patch/' + mf
+    if not os.path.exists(src_p):
+        raise PatchError('apply.py: مش لاقي %s — ملف الموديل ناقص.' % src_p)
+    shutil.copyfile(src_p, os.path.join(ROOT, 'js', mf))
+    if not os.path.exists(os.path.join(ROOT, 'js', mf)):
+        raise PatchError('apply.py: فشل نسخ %s إلى %s.' % (mf, ROOT))
 
 # ---------- 2.9: وضع السطح + التكبير للمليمتر ----------
 sf_js = open('/tmp/build/patch/surface.js', encoding='utf-8').read()
@@ -299,13 +313,29 @@ js = sub_once(js, old_bt2, new_bt2, 'app.js: نداء polarSmooth')
 boot_anchor = "  if (document.readyState === 'complete') boot();"
 tr_js = open('/tmp/build/patch/treasure.js', encoding='utf-8').read()
 ap_js = open('/tmp/build/patch/apps.js', encoding='utf-8').read()
-inject = ch_js.rstrip() + "\n\n" + tr_js.rstrip() + "\n\n" + ap_js.rstrip() + "\n\n" + boot_anchor
-if ap_js.rstrip() in js:
-    pass  # اتحقن قبل كده
-elif boot_anchor in js:
-    js = js.replace(boot_anchor, inject, 1)
-else:
-    raise PatchError('app.js: مش لاقي نقطة التشغيل (boot) في %s.' % ROOT)
+missing = [blk.rstrip() for blk in (ch_js, tr_js, ap_js) if blk.rstrip() not in js]
+if missing:
+    if boot_anchor not in js:
+        raise PatchError('app.js: مش لاقي نقطة التشغيل (boot) في %s — الحقن مش هيحصل.' % ROOT)
+    js = js.replace(boot_anchor, '\n\n'.join(missing) + "\n\n" + boot_anchor, 1)
+    print('injected into app.js: %d block(s)' % len(missing))
 open(p, 'w', encoding='utf-8').write(js)
 
 print('patched: %s (%d extra video links)' % (ROOT, n))
+
+# ---------- تأكيد إن الناتج فيه كل حاجة (بدل ما البناء يعدّي وهو مش بيعمل حاجة) ----------
+h_out = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+js_out = open(os.path.join(ROOT, 'js', 'app.js'), encoding='utf-8').read()
+checks = [
+    ('وسم js/titan.js', 'js/titan.js' in h_out),
+    ('وسم js/bh.js', 'js/bh.js' in h_out),
+    ('وسم js/numbers_ui.js', 'js/numbers_ui.js' in h_out),
+    ('وسم js/surface.js', 'js/surface.js' in h_out),
+    ('openModelFor في app.js', 'openModelFor' in js_out),
+    ('موديلات في js/titan.js', 'window.open_titan' in open(os.path.join(ROOT, 'js', 'titan.js'), encoding='utf-8').read()),
+    ('موديل الثقب الأسود في js/bh.js', 'window.open_bh' in open(os.path.join(ROOT, 'js', 'bh.js'), encoding='utf-8').read()),
+]
+bad = [name for name, ok in checks if not ok]
+if bad:
+    raise PatchError('الناتج ناقص: ' + '، '.join(bad) + ' — البناء اتمنع.')
+print('checks ok: ' + '، '.join(n for n, _ in checks))
