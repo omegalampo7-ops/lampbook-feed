@@ -30,8 +30,8 @@
 
   function makeCandle(r) {
     var g = new THREE.Group();
-    var h = r * 0.14;
-    var wax = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.03, r * 0.034, h, 14),
+    var h = r * 0.05;
+    var wax = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.012, r * 0.014, h, 12),
       new THREE.MeshStandardMaterial({ color: 0xf3e6c8, roughness: 0.9, emissive: 0x2a2216 }));
     wax.position.y = h / 2;
     g.add(wax);
@@ -39,14 +39,14 @@
       map: softGlow(), color: 0xffb347, transparent: true, opacity: 0.95,
       depthWrite: false, blending: THREE.AdditiveBlending
     }));
-    flame.scale.set(r * 0.05, r * 0.05, 1);
+    flame.scale.set(r * 0.02, r * 0.02, 1);
     flame.position.y = h * 1.06;
     g.add(flame);
     var glow = new THREE.Sprite(new THREE.SpriteMaterial({
       map: softGlow(), color: 0xffd27a, transparent: true, opacity: 0.55,
       depthWrite: false, blending: THREE.AdditiveBlending
     }));
-    glow.scale.set(r * 0.14, r * 0.14, 1);
+    glow.scale.set(r * 0.05, r * 0.05, 1);
     glow.position.y = h * 0.92;
     g.add(glow);
     g.userData.flame = flame; g.userData.glow = glow;
@@ -121,7 +121,7 @@
     }
     // حجم العلامة ثابت على الشاشة تقريبًا: بتكبر مع بُعد الكاميرا
     var k2 = Math.max(0.8, Math.min(7, dist / Math.max(1e-9, bc.r)));
-    bc.group.scale.setScalar(k2 * 0.34);
+    bc.group.scale.setScalar(k2 * 0.5);
   }
 
   function openTreasure(t) {
