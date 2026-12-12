@@ -4,9 +4,23 @@
   "name": "LampBook",
   "url": "https://www.youtube.com/@LampBookOfficial"
  },
- "updated": "2026-12-12T13:58:24+00:00",
- "count": 17,
+ "updated": "2026-12-12T14:51:31+00:00",
+ "count": 18,
  "videos": [
+  {
+   "id": "l8zkXXw56cI",
+   "title": "عطارد أكبر من القمر، ونهاره ٤٣٠ درجة",
+   "published": "2026-12-12T14:09:32+00:00",
+   "url": "https://www.youtube.com/watch?v=l8zkXXw56cI",
+   "thumb": "https://i.ytimg.com/vi/l8zkXXw56cI/hqdefault.jpg",
+   "summary": "على عطارد، الكوكب الأقرب إلى الشمس، نصف قطره ٢٤٤٠ كيلومترًا — أكبر من القمر بأربعين في المئة، وأقل من ثلث الأرض. وفي النهار تبلغ حرارة سطحه ٤٣٠ درجة مئوية، وفي الليل تنزل إلى ١٨٠ تحت الصفر. وفي فوهات …",
+   "desc": "على عطارد، الكوكب الأقرب إلى الشمس، نصف قطره ٢٤٤٠ كيلومترًا — أكبر من القمر بأربعين في المئة، وأقل من ثلث الأرض. وفي النهار تبلغ حرارة سطحه ٤٣٠ درجة مئوية، وفي الليل تنزل إلى ١٨٠ تحت الصفر. وفي فوهات القطبين، حيث لا تصل الشمس، قد يكون جليد ماء.\n\nالأرقام ومصدرها، كلها من ناسا:\n٢٤٤٠ كم نصف قطر عطارد — https://science.nasa.gov/mercury/facts/\n١٧٤٠ كم نصف قطر القمر — https://science.nasa.gov/moon/facts/\n٤٣٠ درجة نهارًا و١٨٠ تحت الصفر ليلًا — https://science.nasa.gov/mercury/facts/\nجليد ماء محتمل في فوهات القطبين — نفس الصفحة. ناسا تقول «may have»، ولهذا نستعمل «قد».\n\nالصور:\nNASA/JHUAPL/Carnegie — خريطة عطارد بالألوان المحسّنة PIA17386 (الألوان محسّنة، ليست ما تراه العين): https://science.nasa.gov/photojournal/enhanced-color-mercury-map/\nNASA/JPL/USGS — الأرض والقمر من مركبة جاليليو PIA00342: https://science.nasa.gov/photojournal/the-earth-and-moon/\nNASA SVS — Mercury's Ice Lockers: https://svs.gsfc.nasa.gov/11184\n\nالصوت مولّد بالذكاء الاصطناعي.\n\nجرّب لامبو بوك — كوكبك في جيبك: https://omegalampo.itch.io/lampbook",
+   "source": {
+    "name": "",
+    "url": ""
+   },
+   "topic": null
+  },
   {
    "id": "NHK7f1Yj_pA",
    "title": "بقعة شمسية واحدة تسع ١٠ كرات أرضية",
@@ -14,7 +28,7 @@
    "url": "https://www.youtube.com/watch?v=NHK7f1Yj_pA",
    "thumb": "https://i.ytimg.com/vi/NHK7f1Yj_pA/hqdefault.jpg",
    "summary": "بقعة شمسية واحدة قطرها نحو 129,000 كيلومتر، أي ما يعادل عشر كرات أرضية، بحسب ناسا: https://www.nasa.gov/image-article/largest-sunspot-of-solar-cycle/",
-   "desc": "بقعة شمسية واحدة قطرها نحو 129,000 كيلومتر، أي ما يعادل عشر كرات أرضية، بحسب ناسا: https://www.nasa.gov/image-article/largest-sunspot-of-solar-cycle/\n\nNASA — Largest Sunspot of the Solar Cycle: https://www.nasa.gov/image-article/largest-sunspot-of-solar-cycle/\nNASA — Sunspots: https://science.nasa.gov/sun/sunspots/\n\nImagery: NASA SVS / Solar Dynamics Observatory (AIA 171, 211 Å) and NASA/ESA SOHO (visible light).\n\nالصور من مرصد ديناميكا الشمس، وهي بيانات شمسية حقيقية وليست صورا فوتوغرافية بالمعنى العادي.\nالصوت: Gemini TTS Charon. الصور والمونتاج بأدوات آلية، والنص مكتوب ومراجع يدويا.\n\nجرّب لامبو بوك — كوكبك في جيبك: https://omegalampo.itch.io/lampbook",
+   "desc": "بقعة شمسية واحدة قطرها نحو 129,000 كيلومتر، أي ما يعادل عشر كرات أرضية، بحسب ناسا: https://www.nasa.gov/image-article/largest-sunspot-of-solar-cycle/\n\nNASA — Largest Sunspot of the Solar Cycle: https://www.nasa.gov/image-article/largest-sunspot-of-solar-cycle/\nNASA — Sunspots: https://science.nasa.gov/sun/sunspots/\n\nImagery: NASA SVS / Solar Dynamics Observatory (AIA 171, 211 Å) and NASA/ESA SOHO (visible light).\n\nالصور من مرصد ديناميكا الشمس، وهي بيانات شمسية حقيقية وليست صورا فوتوغرافية بالمعنى العادي.\nالصوت مولّد بالذكاء الاصطناعي. الصور والمونتاج بأدوات آلية، والنص مكتوب ومراجع يدويا.\n\nجرّب لامبو بوك — كوكبك في جيبك: https://omegalampo.itch.io/lampbook",
    "source": {
     "name": "",
     "url": ""

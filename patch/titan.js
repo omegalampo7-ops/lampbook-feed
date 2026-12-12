@@ -455,11 +455,17 @@
   };
 
   MODELS.mercury = {
-    title: 'كالوريس على عطارد', sub: 'فوهات القطبين — نهار ٤٣٠ درجة وليل ١٨٠ تحت الصفر',
+    title: 'فوهات القطبين', sub: 'على عطارد — نهار ٤٣٠ درجة وليل ١٨٠ تحت الصفر',
     build: function (sc, st) {
       sc.fog = null;
-      if (st.hemi) { st.hemi.color.setHex(0xc8d0da); st.hemi.groundColor.setHex(0x101014); st.hemi.intensity = 0.18; }
-      if (st.sun) { st.sun.color.setHex(0xffffff); st.sun.intensity = 1.6; st.sun.position.set(-8, 2.0, 5); }
+      if (st.hemi) { st.hemi.color.setHex(0xc8d0da); st.hemi.groundColor.setHex(0x1a1a1e); st.hemi.intensity = 0.62; }
+      if (st.sun) { st.sun.color.setHex(0xffffff); st.sun.intensity = 1.15; st.sun.position.set(-6, 3.0, 8); }
+      // ضوء تعبئة من ناحية الكاميرا عشان الكوكب يبان مضيء بالكامل زي الفريم
+      if (!st._fill) {
+        st._fill = new T.DirectionalLight(0xffffff, 0.55);
+        st._fill.position.set(4, 2, 9);
+        sc.add(st._fill);
+      }
       var cv2 = document.createElement('canvas'); cv2.width = 1024; cv2.height = 512;
       var g = cv2.getContext('2d');
       var seed = 1337; function rnd() { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
@@ -486,6 +492,15 @@
       for (i = 0; i < 3200; i++) {
         x = rnd() * 1024; y = rnd() * 512; rr = 0.6 + rnd() * 3;
         g.beginPath(); g.arc(x, y, rr, 0, 6.2832); g.fillStyle = 'rgba(56,56,53,0.5)'; g.fill();
+      }
+      // ألوان محسّنة (زي خريطة ناسا في الفيديو — مش ألوان العين)
+      for (i = 0; i < 90; i++) {
+        x = rnd() * 1024; y = rnd() * 512; rr = 40 + rnd() * 150;
+        var blue = rnd() > 0.45;
+        grd = g.createRadialGradient(x, y, rr * 0.05, x, y, rr);
+        grd.addColorStop(0, blue ? 'rgba(64,84,150,0.20)' : 'rgba(196,158,96,0.20)');
+        grd.addColorStop(1, 'rgba(120,120,120,0)');
+        g.fillStyle = grd; g.beginPath(); g.arc(x, y, rr, 0, 6.2832); g.fill();
       }
       var tex = new T.CanvasTexture(cv2);
       var globe = new T.Mesh(new T.SphereGeometry(1, 96, 64),
