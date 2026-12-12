@@ -210,10 +210,36 @@
   }
   function moonDist() { return mode === 'real' ? Math.max(dispDist(0.00257), dispRadius(6371) * 2.6) : 0.30; }
 
+  // قطب الكرة: كل خطوط الطول بتتقابل في نقطة، فالتكستشر بيعمل نجمة إشعاعية.
+  // بنسدّ القبعة القطبية بلون الصف اللي عندها بدل الخطوط المتجمّعة.
+  function polarFix(img, url) {
+    if (/stars|sun\.webp/i.test(url || '')) return img;
+    try {
+      var w = img.width, h = img.height;
+      if (!w || !h || Math.abs(w / h - 2) > 0.25) return img;
+      // لو الكانفس متلوّث (getImageData بيرمي) منعملش حاجة — أحسن من إن التكستشر يقع
+      var tst = document.createElement('canvas'); tst.width = 1; tst.height = 1;
+      var tg = tst.getContext('2d'); tg.drawImage(img, 0, 0, 1, 1); tg.getImageData(0, 0, 1, 1);
+      var c = document.createElement('canvas'); c.width = w; c.height = h;
+      var g = c.getContext('2d'); g.drawImage(img, 0, 0);
+      var band = Math.max(4, Math.round(h * 0.13));
+      for (var side = 0; side < 2; side++) {
+        var sy = side ? (h - 1 - band) : band;
+        for (var k = 0; k < band; k++) {
+          var y = side ? (h - 1 - k) : k;
+          g.globalAlpha = Math.min(1, 1 - (k / band) * 0.9);
+          g.drawImage(img, 0, sy, w, 1, 0, y, w, 1);
+        }
+      }
+      g.globalAlpha = 1;
+      return c;
+    } catch (e) { return img; }
+  }
+
   function loadTex(url, cb) {
     var img = new Image();
     img.onload = function () {
-      var t = new THREE.Texture(img);
+      var t = new THREE.Texture(polarFix(img, url));
       if (THREE.SRGBColorSpace) t.colorSpace = THREE.SRGBColorSpace;
       t.anisotropy = (renderer && renderer.capabilities) ? renderer.capabilities.getMaxAnisotropy() : 4;
       t.needsUpdate = true;
@@ -1024,7 +1050,7 @@
     factsEl.innerHTML = '';
     var li = document.createElement('li');
     var p2 = document.createElement('p');
-    p2.textContent = 'السدم الأربعة جوه مجرتنا على بعد آلاف السنين الضوئية. القوس أ* هو الثقب الأسود في مركز مجرتنا على ٢٦٬٩٩٦ سنة ضوئية. M87* في مجرة مسييه ٨٧ على ٥٣٫٥ مليون. الكوازار 3C 273 على ٢٫٤٤ مليار. الكرة الخفيفة حوالين كل حاجة هي حافة الكون المرئي على ٤٦٬٥٠٠ مليون سنة ضوئية. قرّب براحتك، الزوم بيشتغل على كل المقاييس.';
+    p2.textContent = 'السدم الأربعة جوه مجرتنا على بعد آلاف السنين الضوئية. القوس أ* هو الثقب الأسود في مركز مجرتنا على ٢٦٬٩٩٦ سنة ضوئية. M٨٧* في مجرة مسييه ٨٧ على ٥٣٫٥ مليون. الكوازار ٣C ٢٧٣ على ٢٫٤٤ مليار. الكرة الخفيفة حوالين كل حاجة هي حافة الكون المرئي على ٤٦٬٥٠٠ مليون سنة ضوئية. قرّب براحتك، الزوم بيشتغل على كل المقاييس.';
     li.appendChild(p2);
     var a2 = document.createElement('a');
     a2.textContent = 'المصادر: ' + D.deepsky_src.s + ' · ' + D.cmb.s;
@@ -1137,7 +1163,7 @@
     buildStarLabels();
     if (glow) glow.scale.set(0.12, 0.12, 1);
     bname.textContent = 'خريطة الكون';
-    bmeta.innerHTML = '<div>' + ar(D.stars.length) + ' نجم وجسم قريب داخل 20 سنة ضوئية</div><div>المسافة بالمقياس: كل وحدة = سنة ضوئية</div>';
+    bmeta.innerHTML = '<div>' + ar(D.stars.length) + ' نجم وجسم قريب داخل ٢٠ سنة ضوئية</div><div>المسافة بالمقياس: كل وحدة = سنة ضوئية</div>';
     factsEl.innerHTML = '';
     var li0 = document.createElement('li');
     var p0 = document.createElement('p');
@@ -1190,7 +1216,7 @@
     factsEl.innerHTML = '';
     var li = document.createElement('li');
     var p2 = document.createElement('p');
-    p2.textContent = ar('أقرب ' + D.stars.length + ' جسم معروف داخل 20 سنة ضوئية، وموضعه هنا محسوب من الإحداثيات والمسافة الحقيقية.');
+    p2.textContent = ar('أقرب ' + D.stars.length + ' جسم معروف داخل ٢٠ سنة ضوئية، وموضعه هنا محسوب من الإحداثيات والمسافة الحقيقية.');
     li.appendChild(p2);
     if (!((D.starnames || {})[st.n] || [''])[0]) {
       var p3 = document.createElement('p');
@@ -1771,7 +1797,7 @@
       return;
     }
     if (mode === 'cosmos') {
-      modeLabel.textContent = 'المستوى: الجوار — كل وحدة = سنة ضوئية · ' + ar(D.stars.length) + ' جسم داخل 20 سنة ضوئية، في مواضعها الحقيقية. دوس على أي نجمة.';
+      modeLabel.textContent = 'المستوى: الجوار — كل وحدة = سنة ضوئية · ' + ar(D.stars.length) + ' جسم داخل ٢٠ سنة ضوئية، في مواضعها الحقيقية. دوس على أي نجمة.';
       return;
     }
     modeLabel.textContent = mode === 'real'
@@ -1824,7 +1850,7 @@
     }
     if (b.parent) meta.push('مدار ' + b.name + ' مرسوم مكبّر للعرض — المسافة الحقيقية ' +
       ar(Math.round(b.a * 149597870.7).toLocaleString('en-US')) + ' كم من ' + (byId[b.parent] ? byId[b.parent].name : ''));
-    meta.push('الزاوية = 360° × الزمن ÷ زمن الدورة');
+    meta.push('الزاوية = ٣٦٠° × الزمن ÷ زمن الدورة');
     bmeta.innerHTML = meta.map(function (x) { return '<div>' + x + '</div>'; }).join('');
     factsEl.innerHTML = '';
     b.facts.forEach(function (f) {
