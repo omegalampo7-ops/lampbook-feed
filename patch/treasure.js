@@ -13,7 +13,8 @@
   var TICON = {
     candle: '\uD83D\uDD6F', ice: '\u2744', wave: '\u2248', drop: '\u25CD',
     volcano: '\u25B2', glacier: '\u2744', crater: '\u25CE', storm: '\u273A',
-    aurora: '\u2726', mountain: '\u26F0', fish: '\uD83D\uDC1F', sun: '\u2600'
+    aurora: '\u2726', mountain: '\u26F0', fish: '\uD83D\uDC1F', sun: '\u2600',
+    hole: '\u273A'
   };
   function treIcon(t) { return (t && TICON[t.icon]) || '\u2726'; }
 
@@ -89,6 +90,7 @@
   function syncBeacons() {
     if (!TRE || !TRE.treasures) return;
     visibleTreasures().forEach(function (t) {
+      if (!t.body) return;                 // كنز موديل مستقل: مش على جسم
       var pv = pivots[t.body], b = byId[t.body];
       if (!pv || !b) return;
       var mesh = null;
@@ -189,6 +191,11 @@
     claim.classList.toggle('done', done);
     var play = tEl('tc-play');
     play.style.display = t.videoId ? '' : 'none';
+    var md = tEl('tc-model');
+    if (md) {
+      if (t.model) { md.style.display = ''; md.onclick = function () { if (window.openBH) window.openBH(curTre); }; }
+      else md.style.display = 'none';
+    }
     var src = tEl('tc-src');
     if (t.place_source && /^https:\/\//.test(t.place_source.url)) { src.href = t.place_source.url; src.style.display = ''; }
     else src.style.display = 'none';
@@ -252,8 +259,9 @@
       var done = !!achState[t.achievement.id];
       h += '<button class="cab-card' + (done ? ' on' : '') + '" data-tre="' + esc(t.id) + '">';
       h += '<span class="cab-med">' + (done ? treIcon(t) : '\uD83D\uDD12') + '</span>';
-      h += '<span class="cab-tx"><b>' + esc(done ? t.achievement.title : 'كنز مستخبي على ' + bodyName(t.body)) + '</b>';
-      var sub = done ? t.achievement.desc : (t.riddle || ('فيه حاجة مستنية على ' + bodyName(t.body) + ' — دوّر عليها'));
+      var where = t.where || ('على ' + bodyName(t.body));
+      h += '<span class="cab-tx"><b>' + esc(done ? t.achievement.title : (t.model ? ('موديل: ' + t.title) : ('كنز مستخبي ' + where))) + '</b>';
+      var sub = done ? t.achievement.desc : (t.riddle || ('فيه حاجة مستنية ' + where + ' — دوّر عليها'));
       h += '<i>' + esc(sub) + '</i></span>';
       h += '</button>';
     });
@@ -309,9 +317,26 @@
     if (!b) return;
     var id = b.getAttribute('data-tre');
     for (var i = 0; i < (TRE ? TRE.treasures.length : 0); i++) {
-      if (TRE.treasures[i].id === id) { closeCab(); travelTo(TRE.treasures[i].body); setTimeout(function () { openTreasure(TRE.treasures[i]); }, 900); }
+      if (TRE.treasures[i].id !== id) continue;
+      var tt = TRE.treasures[i];
+      closeCab();
+      if (tt.model) { openTreasure(tt); setTimeout(function () { if (window.openBH) window.openBH(tt); }, 260); }
+      else { travelTo(tt.body); setTimeout(function () { openTreasure(tt); }, 900); }
     }
   });
+
+  window.LBTR = {
+    setCur: function (t) { curTre = t; },
+    claim: claimTreasure,
+    ach: function () { return achState; },
+    renderCab: renderCab,
+    open: openTreasure,
+    play: function (id) {
+      if (!id) return;
+      var v = videoById(id);
+      playVideo(v || { id: id, title: 'LampBook', url: 'https://www.youtube.com/watch?v=' + id });
+    }
+  };
 
   loadTreasures();
   updateAchBtn();
