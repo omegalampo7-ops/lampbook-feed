@@ -123,12 +123,15 @@
       var wick = new T.Mesh(new T.CylinderGeometry(0.022, 0.022, 0.16, 8),
         new T.MeshStandardMaterial({ color: 0x2a2118, roughness: 1 }));
       wick.position.y = 0.92; sc.add(wick);
-      var flame = new T.Mesh(new T.ConeGeometry(0.075, 0.26, 16),
+      var flame = new T.Mesh(new T.SphereGeometry(0.058, 18, 14),
         new T.MeshBasicMaterial({ color: 0xff8a1e }));
-      flame.position.y = 1.10; sc.add(flame);
-      var fglow = new T.Mesh(new T.SphereGeometry(0.13, 16, 12),
-        new T.MeshBasicMaterial({ color: 0xff8a24, transparent: true, opacity: 0.16 }));
-      fglow.position.y = 1.10; sc.add(fglow);
+      flame.position.y = 1.03; flame.scale.set(1, 1.32, 1); sc.add(flame);
+      var fcore = new T.Mesh(new T.SphereGeometry(0.032, 14, 10),
+        new T.MeshBasicMaterial({ color: 0xffe6a8 }));
+      fcore.position.y = 1.02; fcore.scale.set(1, 1.35, 1); sc.add(fcore); st.fcore = fcore;
+      var fglow = new T.Mesh(new T.SphereGeometry(0.105, 16, 12),
+        new T.MeshBasicMaterial({ color: 0xff8a24, transparent: true, opacity: 0.14 }));
+      fglow.position.y = 1.03; sc.add(fglow);
       var pl = new T.PointLight(0xff9a3c, 2.2, 9, 2); pl.position.set(0, 1.05, 0.25); sc.add(pl);
       st.flame = flame; st.fglow = fglow; st.pl = pl;
       // دخان
@@ -143,17 +146,18 @@
       smg.addColorStop(1, 'rgba(150,150,150,0)');
       smx.fillStyle = smg; smx.fillRect(0, 0, 64, 64);
       var smt = new T.CanvasTexture(smc);
-      var smoke = new T.Points(sg, new T.PointsMaterial({ map: smt, color: 0xb8b8b8, size: 0.42, sizeAttenuation: true, transparent: true, opacity: 0.34, depthWrite: false }));
+      var smoke = new T.Points(sg, new T.PointsMaterial({ map: smt, color: 0xb8b8b8, size: 0.20, sizeAttenuation: true, transparent: true, opacity: 0.22, depthWrite: false }));
       sc.add(smoke); st.smoke = smoke; st.smokeSeed = seed;
-      var earth = new T.Mesh(new T.SphereGeometry(0.5, 40, 28),
+      var earth = new T.Mesh(new T.SphereGeometry(0.42, 40, 28),
         new T.MeshStandardMaterial({ color: 0x2f6bb0, emissive: 0x14375e, emissiveIntensity: 0.9, roughness: 1 }));
-      earth.position.set(2.6, 2.7, -12.0); sc.add(earth); st.earth = earth;
+      earth.position.set(3.3, 2.2, -13.5); sc.add(earth); st.earth = earth;
       stars(sc);
     },
     tick: function (t, st) {
       var f = 1 + Math.sin(t * 9.1) * 0.06 + Math.sin(t * 17.3) * 0.03;
-      if (st.flame) { st.flame.scale.set(f, f, f); }
-      if (st.fglow) { st.fglow.scale.setScalar(1 + Math.sin(t * 7.7) * 0.08); }
+      if (st.flame) { st.flame.scale.set(f, f * 1.32, f); }
+      if (st.fcore) { st.fcore.scale.set(f, f * 1.35, f); }
+      if (st.fglow) { st.fglow.scale.setScalar(1 + Math.sin(t * 7.7) * 0.06); }
       if (st.pl) { st.pl.intensity = 2.1 + Math.sin(t * 11.3) * 0.35; }
       if (st.smoke) {
         var a = st.smoke.geometry.attributes.position, arr = a.array, N = arr.length / 3;
@@ -165,11 +169,11 @@
           arr[i * 3 + 2] = Math.cos(life * 5.0 + sd[2] * 6.28) * 0.14 * life;
         }
         a.needsUpdate = true;
-        st.smoke.material.opacity = 0.45;
+        st.smoke.material.opacity = 0.24;
       }
       if (st.earth) st.earth.rotation.y = t * 0.05;
-      st.cam.position.set(0, 0.05, 4.6);
-      st.cam.lookAt(0, 0.35, 0);
+      st.cam.position.set(0, 0.05, 5.4);
+      st.cam.lookAt(0, 0.55, 0);
     }
   };
 
@@ -247,94 +251,89 @@
     }
   };
 
-  /* ===== الأوكسجين في قاع المحيط: قنديل مضيء فوق قاع بعقيدات معدنية (فريم WwBK6ie6Hok @0:25) ===== */
+  /* ===== الأوكسجين في قاع المحيط: قبة قنديل مضيئة فوق قاع بعقيدات معدنية (فريم WwBK6ie6Hok @0:25) ===== */
   MODELS.oxygen = {
     title: 'أوكسجين من القاع', sub: 'عقيدات معدنية على القاع بتطلّع أوكسجين في الضلمة',
     build: function (sc, st) {
-      sc.fog = new T.Fog(0x03101f, 6, 22);
-      if (st.hemi) { st.hemi.color.setHex(0x3d82bd); st.hemi.groundColor.setHex(0x0a2030); st.hemi.intensity = 0.9; }
-      if (st.sun) { st.sun.color.setHex(0x3f7fb8); st.sun.intensity = 0.5; st.sun.position.set(-3, 7, 4); }
+      sc.fog = new T.Fog(0x03101f, 8, 26);
+      if (st.hemi) { st.hemi.color.setHex(0x2f6f9e); st.hemi.groundColor.setHex(0x081a26); st.hemi.intensity = 0.55; }
+      if (st.sun) { st.sun.color.setHex(0x3f7fb8); st.sun.intensity = 0.35; st.sun.position.set(-3, 7, 4); }
       var seed = 33; function rnd() { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
-      // القاع
-      var floorL = new T.PointLight(0x9fd4ff, 1.6, 9); floorL.position.set(0, -1.2, 1.5); sc.add(floorL);
-      var floorMat = new T.MeshStandardMaterial({ color: 0x16323f, roughness: 0.95, metalness: 0.1 });
-      var fl = new T.Mesh(new T.PlaneGeometry(40, 40), floorMat);
+      // القاع والعقيدات
+      var floorMat = new T.MeshStandardMaterial({ color: 0x14303d, roughness: 0.95, metalness: 0.1 });
+      var fl = new T.Mesh(new T.PlaneGeometry(44, 44), floorMat);
       fl.rotation.x = -Math.PI / 2; fl.position.y = -2.6; sc.add(fl);
-      // عقيدات معدنية على القاع
-      var nodMat = new T.MeshStandardMaterial({ color: 0x23272c, roughness: 0.35, metalness: 0.85 });
+      var nodMat = new T.MeshStandardMaterial({ color: 0x2a2f36, roughness: 0.35, metalness: 0.9 });
       var nodGeo = new T.SphereGeometry(0.075, 8, 6);
       var i, x, z;
-      for (i = 0; i < 130; i++) {
-        x = (rnd() - 0.5) * 16; z = (rnd() - 0.5) * 16;
+      for (i = 0; i < 150; i++) {
+        x = (rnd() - 0.5) * 17; z = (rnd() - 0.5) * 17;
         var n = new T.Mesh(nodGeo, nodMat);
-        n.position.set(x, -2.6 + 0.06 * rnd(), z);
+        n.position.set(x, -2.6 + 0.055 * rnd(), z);
         var ss = 0.6 + rnd() * 0.9; n.scale.set(ss, ss * 0.72, ss);
         sc.add(n);
       }
-      // القنديل: جرس شفاف مضيء
+      var BX = -0.30, BY = 0.80, BR = 1.30;
+      // القبة: نص كورة مفتوحة من تحت
       var bellMat = new T.MeshPhongMaterial({
-        color: 0xbfe4ff, emissive: 0x4fa8e8, emissiveIntensity: 0.60,
-        transparent: true, opacity: 0.26, shininess: 90, side: T.DoubleSide, depthWrite: false
+        color: 0xd2ecff, emissive: 0x74c4f6, emissiveIntensity: 0.95,
+        transparent: true, opacity: 0.30, shininess: 90, side: T.DoubleSide, depthWrite: false
       });
-      var bell = new T.Mesh(new T.SphereGeometry(1.35, 32, 20, 0, Math.PI * 2, 0, Math.PI * 0.52), bellMat);
-      bell.position.set(-0.35, 0.80, 0); bell.scale.set(1, 0.62, 1); sc.add(bell);
-      // حلقات جوه الجرس
-      var ringMat = new T.MeshBasicMaterial({ color: 0x9fd8ff, transparent: true, opacity: 0.22, side: T.DoubleSide });
-      var k, rk = new T.Mesh(new T.TorusGeometry(1.05, 0.018, 6, 30), ringMat);
-      rk.rotation.x = Math.PI / 2; rk.position.set(-0.35, 0.66, 0); sc.add(rk);
-      var rayMat = new T.LineBasicMaterial({ color: 0xa8dcff, transparent: true, opacity: 0.30 });
-      for (k = 0; k < 10; k++) {
-        var ra = (k / 10) * Math.PI * 2;
-        var rpts = [new T.Vector3(-0.35, 1.30, 0), new T.Vector3(-0.35 + Math.cos(ra) * 1.15, 0.68, Math.sin(ra) * 1.15)];
-        sc.add(new T.Line(new T.BufferGeometry().setFromPoints(rpts), rayMat));
-      }
-      // هالة ضوء حوالين الجرس
+      var bell = new T.Mesh(new T.SphereGeometry(BR, 36, 22, 0, Math.PI * 2, 0, Math.PI * 0.5), bellMat);
+      bell.position.set(BX, BY, 0); bell.scale.set(1, 0.92, 1); sc.add(bell);
+      // حرف القبة: حلقة رفيعة
+      var rimMat = new T.MeshBasicMaterial({ color: 0xcdeeff, transparent: true, opacity: 0.45, side: T.DoubleSide });
+      var rim = new T.Mesh(new T.TorusGeometry(BR, 0.022, 8, 48), rimMat);
+      rim.rotation.x = Math.PI / 2; rim.position.set(BX, BY, 0); sc.add(rim);
+      // ضوء من جوه القبة
+      var inLight = new T.PointLight(0xa8e0ff, 2.6, 8.5, 2);
+      inLight.position.set(BX, BY - 0.18, 0); sc.add(inLight);
       var gc = document.createElement('canvas'); gc.width = gc.height = 128;
       var gx = gc.getContext('2d');
       var gg = gx.createRadialGradient(64, 64, 3, 64, 64, 63);
-      gg.addColorStop(0, 'rgba(150,215,255,0.85)');
-      gg.addColorStop(0.45, 'rgba(80,160,230,0.30)');
+      gg.addColorStop(0, 'rgba(175,225,255,0.9)');
+      gg.addColorStop(0.45, 'rgba(90,175,235,0.28)');
       gg.addColorStop(1, 'rgba(40,90,150,0)');
       gx.fillStyle = gg; gx.fillRect(0, 0, 128, 128);
       var halo = new T.Sprite(new T.SpriteMaterial({ map: new T.CanvasTexture(gc), transparent: true, blending: T.AdditiveBlending, depthWrite: false }));
-      halo.scale.set(5.5, 5.5, 1); halo.position.set(-0.35, 0.85, -0.2); sc.add(halo);
-      // لوامس طويلة متعرّجة
-      var tenMat = new T.LineBasicMaterial({ color: 0xd8eeff, transparent: true, opacity: 0.45 });
-      for (i = 0; i < 26; i++) {
-        var ang = (i / 26) * Math.PI * 2;
-        var rad = 0.95 + rnd() * 0.35;
+      halo.scale.set(4.2, 4.2, 1); halo.position.set(BX, BY + 0.15, -0.2); sc.add(halo);
+      // لوامس من حرف القبة: تطلع لبرّه شوية وبعدين تنزل
+      var tenMat = new T.LineBasicMaterial({ color: 0xd8eeff, transparent: true, opacity: 0.48 });
+      var k;
+      for (i = 0; i < 24; i++) {
+        var ang = (i / 24) * Math.PI * 2 + rnd() * 0.12;
+        var len = 2.3 + rnd() * 1.4;
+        var out = 0.30 + rnd() * 0.35;
         var pts = [];
-        var len = 1.9 + rnd() * 2.1;
-        for (k = 0; k <= 12; k++) {
-          var f = k / 12;
-          var sway = Math.sin(f * 3.4 + i * 1.7) * 0.55 * f + Math.sin(f * 7.1 + i) * 0.12 * f;
+        for (k = 0; k <= 14; k++) {
+          var f = k / 14;
+          var rad = BR + (0.35 + out) * Math.sin(Math.min(1, f * 2.2) * Math.PI * 0.55) - 0.18 * f;
+          var sway = Math.sin(f * 3.1 + i * 1.6) * 0.16 * f;
           pts.push(new T.Vector3(
-            -0.35 + Math.cos(ang) * (rad + sway * 0.6),
-            0.62 - f * len,
-            Math.sin(ang) * (rad + sway * 0.6)
+            BX + Math.cos(ang) * (rad + sway),
+            BY - Math.pow(f, 1.12) * len,
+            Math.sin(ang) * (rad + sway)
           ));
         }
-        var tg = new T.BufferGeometry().setFromPoints(pts);
-        sc.add(new T.Line(tg, tenMat));
+        sc.add(new T.Line(new T.BufferGeometry().setFromPoints(pts), tenMat));
       }
-      // جزيئات في الميّة
+      // جزيئات
       var pp = [];
-      for (i = 0; i < 240; i++) {
-        pp.push((rnd() - 0.5) * 18, (rnd() - 0.2) * 12, (rnd() - 0.5) * 16);
-      }
+      for (i = 0; i < 240; i++) pp.push((rnd() - 0.5) * 18, (rnd() - 0.2) * 12, (rnd() - 0.5) * 16);
       var pg = new T.BufferGeometry();
       pg.setAttribute('position', new T.Float32BufferAttribute(pp, 3));
-      sc.add(new T.Points(pg, new T.PointsMaterial({ color: 0x9fd0ee, size: 0.05, transparent: true, opacity: 0.55 })));
+      sc.add(new T.Points(pg, new T.PointsMaterial({ color: 0x9fd0ee, size: 0.05, transparent: true, opacity: 0.5 })));
       st.oxyBell = bell; st.oxyHalo = halo;
     },
     tick: function (t, st) {
+      var bob = Math.sin(t * 0.9) * 0.09;
       if (st.oxyBell) {
-        st.oxyBell.position.y = 0.85 + Math.sin(t * 0.9) * 0.10;
-        st.oxyBell.scale.set(1 + Math.sin(t * 1.7) * 0.04, 1 - Math.sin(t * 1.7) * 0.06, 1 + Math.sin(t * 1.7) * 0.04);
+        st.oxyBell.position.y = 0.80 + bob;
+        st.oxyBell.scale.set(1 + Math.sin(t * 1.6) * 0.035, 0.92 - Math.sin(t * 1.6) * 0.05, 1 + Math.sin(t * 1.6) * 0.035);
       }
-      if (st.oxyHalo) st.oxyHalo.position.y = 0.85 + Math.sin(t * 0.9) * 0.10;
-      st.cam.position.set(0.2, 0.2, 5.4);
-      st.cam.lookAt(-0.2, -0.1, 0);
+      if (st.oxyHalo) st.oxyHalo.position.y = 0.95 + bob;
+      st.cam.position.set(0.2, 0.30, 6.5);
+      st.cam.lookAt(-0.2, -0.35, 0);
     }
   };
 
