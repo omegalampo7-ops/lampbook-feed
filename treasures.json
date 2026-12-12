@@ -3,37 +3,6 @@
  "note": "كنوز التطبيق: كل حاجة اتكلمنا عنها في فيديو وبتتحط في مكانها الحقيقي. الإحداثيات حقيقية ومصدرها مكتوب معاها. الكنز المخفي (live=false) مبيظهرش في التطبيق غير لما الفيديو بتاعه ينشر — الربط بـvideoId مش بالعنوان.",
  "treasures": [
   {
-   "id": "bh-lens",
-   "title": "أفق الحدث",
-   "icon": "hole",
-   "body": null,
-   "lat": null,
-   "lon": null,
-   "where": "في أعماق الكون",
-   "model": "bh",
-   "place": "ثقب أسود فائق الكتلة — محاكاة ناسا (SVS 14619)",
-   "place_source": {
-    "name": "NASA SVS — Black Hole Accretion Disk Visualization (14619)",
-    "url": "https://svs.gsfc.nasa.gov/14619/"
-   },
-   "achievement": {
-    "id": "ach-bh-lens",
-    "title": "أفق الحدث",
-    "desc": "شفت الضوء اللي بيلف حوالين الثقب — الحلقة اللي مش حلقة."
-   },
-   "match": [
-    "ثقب",
-    "أسود",
-    "جاذبية"
-   ],
-   "videoId": "9TSBMaDim6A",
-   "quote": "وتلك الحلقة ليست حلقة: إنها ضوء كل ما وراءه، ملتوي حوله",
-   "quote_source": "description",
-   "bound_at": null,
-   "riddle": "مفيش حاجة بتخرج منه، ولا حتى الضوء — ومع كده شكله حلقة من نور",
-   "t": null
-  },
-  {
    "id": "candle-moon",
    "title": "شمعة على القمر",
    "icon": "candle",
