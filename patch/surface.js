@@ -59,9 +59,9 @@
     '  float ero=h21(c0+41.3);',                        // تآكل: 0 جديد بحواف حادة، 1 قديم متهالك
     '  vec2 c=g+vec2(0.15)+o*0.70;',
     '  float d=length(f-c)/rad;',
-    '  float bowl=(d<1.0)?((d*d-1.0)*(0.70-0.35*ero)):0.0;',
-    '  float rw=0.09+0.16*ero;',                        // الحافة القديمة أعرض وأقل
-    '  float rim=exp(-pow((d-0.96)/rw,2.0))*(0.16-0.10*ero);',
+    '  float bowl=(d<1.0)?((d*d-1.0)*(0.85-0.42*ero)):0.0;',
+    '  float rw=0.055+0.17*ero;',                       // الحافة القديمة أعرض وأقل
+    '  float rim=exp(-pow((d-0.98)/rw,2.0))*(0.22-0.13*ero);',
     '  h+=bowl+rim;}',
     ' return h;}',
     'float H(vec2 q){',
@@ -69,23 +69,26 @@
     ' float big=fbm(vec3(q*0.45,uW*0.0007+3.1));',
     ' float cr=craters(q*0.30)*(1.0-depth*0.92);',
     ' float fine=fbm(vec3(q*6.2,uW*0.0031+7.7))*0.022;',           // نتوءات ميكروسكوبية فوق كل حاجة
+    ' float rough=fbm(vec3(q*0.65,11.3));',
+    ' float c1=grain(q*1.9)*0.062*(0.25+1.35*rough)*(1.0-0.55*depth);',                  // صخور تبان من بعيد
+    ' float c2=grain(q*4.6)*0.034*(0.30+1.25*rough)*(1.0-0.70*depth);',                  // حصى متوسط من بعيد
     ' float g1=grain(q*0.50)*0.20*depth;',                            // حصى كبير
     ' float g2=grain(q*1.35)*0.13*depth;',                           // حصى وسط
     ' float g3=grain(q*3.30)*0.07*depth;',                           // رمل ناعم
     ' float mid=(1.0-worley(q*1.1))*0.035*depth;',
-    ' return big*0.22+cr*0.95+fine+g1+g2+g3+mid;}',
+    ' return big*0.22+cr*0.95+fine+c1+c2+g1+g2+g3+mid;}',
     'void main(){',
     ' vec2 uv=(gl_FragCoord.xy-0.5*uRes)/uRes.y;',
     ' vec2 q=uv*13.0;',
     ' float e=0.045;',
     ' float h0=H(q),hx=H(q+vec2(e,0.0)),hy=H(q+vec2(0.0,e));',
-    ' vec3 nrm=normalize(vec3((h0-hx)/e,(h0-hy)/e,0.62));',
-    ' vec3 L=normalize(vec3(-0.80,0.36,0.48));',
+    ' vec3 nrm=normalize(vec3((h0-hx)/e,(h0-hy)/e,0.42));',
+    ' vec3 L=normalize(vec3(-0.88,0.20,0.40));',
     ' float lit=clamp(dot(nrm,L),0.0,1.0);',
-    ' float ao=clamp(0.70+h0*0.75,0.0,1.0);',
-    ' float v=clamp(lit*0.62*ao+0.24,0.0,1.0);',
+    ' float ao=clamp(0.78+h0*0.55,0.0,1.0);',
+    ' float v=clamp(lit*0.68*ao+0.21,0.0,1.0);',
     ' vec3 col=mix(uDark,uBase,smoothstep(0.02,0.62,v));',
-    ' col=mix(col,uLight,smoothstep(0.58,1.0,v));',
+    ' col=mix(col,uLight,smoothstep(0.68,1.02,v));',
     ' if(uKind==2){',
     '  float rip=sin((uv.y*6.0+fbm(vec3(q*0.4,uT*0.25))*5.0)*6.2831+uT*0.8);',
     '  col+=0.05*rip*vec3(0.65,0.85,1.0);',

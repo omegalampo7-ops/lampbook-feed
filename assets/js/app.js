@@ -2723,6 +2723,7 @@
     if (t.place_source && /^https:\/\//.test(t.place_source.url)) { src.href = t.place_source.url; src.style.display = ''; }
     else src.style.display = 'none';
     document.body.classList.add('treasure');
+    fixStage();
     var bc = null;
     for (var i = 0; i < beacons.length; i++) if (beacons[i].id === t.id) bc = beacons[i];
     if (bc) {
@@ -2742,7 +2743,7 @@
       fly = { t0: performance.now(), dur: 1400, fromR: camR, toR: Math.max(bc.r * 7, 0.0008) };
     }
   }
-  function closeTreasure() { document.body.classList.remove('treasure'); }
+  function closeTreasure() { document.body.classList.remove('treasure'); fixStage(); }
 
   function claimTreasure() {
     if (!curTre) return;
@@ -2811,6 +2812,12 @@
       })
       .catch(function () {});
   }
+
+  // المسرح بيتغيّر مقاسه لما الكارت أو الخزانة يفتحوا — من غير ده الكوكب بيتمدّد
+  if (window.ResizeObserver && stage) {
+    try { new ResizeObserver(function () { resize(); }).observe(stage); } catch (e) {}
+  }
+  function fixStage() { setTimeout(function () { try { resize(); } catch (e) {} }, 80); setTimeout(function () { try { resize(); } catch (e) {} }, 320); }
 
   pinEl = tEl('tpin');
   if (pinEl) pinEl.addEventListener('click', function () { if (pinTre) { sfx(700, 0.1); openTreasure(pinTre); } });
