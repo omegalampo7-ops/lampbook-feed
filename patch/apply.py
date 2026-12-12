@@ -86,6 +86,26 @@ overlays = '''<section id="tcard" aria-label="كنز">
 '''
 h = h.replace(sheet_anchor, overlays + sheet_anchor, 1)
 
+# خانة تطبيقاتنا: زر في قائمة الخيارات + البانل
+fit_btn = '<button id="fitall" class="tab">كل الكواكب</button>'
+assert fit_btn in h, 'fitall button'
+h = h.replace(fit_btn, fit_btn + '\n  <button id="appsbtn" class="tab" type="button">تطبيقاتنا</button>', 1)
+
+apps_panel = '''<section id="apps" aria-label="تطبيقاتنا">
+  <div class="chv-grab"><span></span></div>
+  <div class="chv-head">
+    <div class="chv-title">تطبيقات<b>نا</b></div>
+    <div class="chv-sub" id="apps-sub">كل تطبيقاتنا في مكان واحد</div>
+    <button id="apps-close" class="chv-x" type="button" aria-label="إغلاق">✕</button>
+  </div>
+  <div class="chv-body" id="apps-body"></div>
+</section>
+
+'''
+chv_anchor = '<section id="chview" aria-label="فيديوهات القناة">'
+assert chv_anchor in h
+h = h.replace(chv_anchor, apps_panel + chv_anchor, 1)
+
 more_btn = '<button id="more" class="more" aria-label="خيارات">⋮</button>'
 assert more_btn in h
 h = h.replace(more_btn, more_btn + '\n  <button id="achbtn" type="button" aria-label="الإنجازات"><span>🏆</span><i id="achbtn-n">٠</i></button>', 1)
@@ -95,7 +115,7 @@ assert bmeta in h
 h = h.replace(bmeta, bmeta + '\n  <div id="bvideo" class="bvideo" hidden></div>', 1)
 
 assert '<script src="js/app.js"></script>' in h
-h = h.replace('<script src="js/app.js"></script>', '<script src="js/feed.js"></script>\n<script src="js/topics.js"></script>\n<script src="js/treasures.js"></script>\n<script src="js/app.js"></script>', 1)
+h = h.replace('<script src="js/app.js"></script>', '<script src="js/feed.js"></script>\n<script src="js/topics.js"></script>\n<script src="js/treasures.js"></script>\n<script src="js/apps.js"></script>\n<script src="js/app.js"></script>', 1)
 open(p, 'w', encoding='utf-8').write(h)
 
 # ---------- style.css ----------
@@ -133,7 +153,8 @@ js = js.replace(old_other, new_other)
 boot_anchor = "  if (document.readyState === 'complete') boot();"
 assert boot_anchor in js
 tr_js = open('/tmp/build/patch/treasure.js', encoding='utf-8').read()
-js = js.replace(boot_anchor, ch_js.rstrip() + "\n\n" + tr_js.rstrip() + "\n\n" + boot_anchor, 1)
+ap_js = open('/tmp/build/patch/apps.js', encoding='utf-8').read()
+js = js.replace(boot_anchor, ch_js.rstrip() + "\n\n" + tr_js.rstrip() + "\n\n" + ap_js.rstrip() + "\n\n" + boot_anchor, 1)
 open(p, 'w', encoding='utf-8').write(js)
 
 print('index.html, style.css and app.js patched (%d extra video links)' % n)

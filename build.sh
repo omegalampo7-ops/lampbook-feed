@@ -10,4 +10,9 @@ import json
 d=json.load(open('/tmp/build/treasures.json',encoding='utf-8'))
 open('/tmp/build/assets/js/treasures.js','w',encoding='utf-8').write('window.LBTREASURES='+json.dumps(d,ensure_ascii=False,separators=(',',':'))+';')
 "
+python3 -c "
+import json
+d=json.load(open('/tmp/build/apps.json',encoding='utf-8'))
+open('/tmp/build/assets/js/apps.js','w',encoding='utf-8').write('window.LBAPPS='+json.dumps(d,ensure_ascii=False,separators=(',',':'))+';')
+"
 echo "build ok: $(du -sh /tmp/build/assets | cut -f1)"

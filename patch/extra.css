@@ -119,3 +119,11 @@ body.cabopen #sheet,body.cabopen #hud,body.cabopen #chips,body.cabopen #modelabe
 
 #toast{position:fixed;left:50%;bottom:22vh;transform:translate(-50%,10px);z-index:95;background:linear-gradient(180deg,#E8C766,#C9A438);color:#1a1408;font-weight:700;font-size:12px;padding:10px 16px;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
 #toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ===== 2.8 — خانة تطبيقاتنا ===== */
+#apps{position:fixed;left:0;right:0;bottom:0;z-index:44;height:0;visibility:hidden;overflow:hidden;display:flex;flex-direction:column;background:linear-gradient(180deg,#0b0906,#070605);border-top:1px solid #2c2417;border-radius:20px 20px 0 0;box-shadow:0 -20px 50px rgba(0,0,0,.85);transition:height .26s cubic-bezier(.2,.85,.2,1),visibility .26s}
+body.appsopen #apps{height:66vh;visibility:visible}
+body.appsopen #sheet,body.appsopen #hud,body.appsopen #chips,body.appsopen #modelabel{display:none}
+.cab-card.app{text-decoration:none}
+.cab-card.app .cab-med{filter:none;opacity:1;border-color:#4a3d26;background:#1a1409;font-size:13px;font-weight:800;color:#E8C766;letter-spacing:.3px}
+.app-tag{font-size:9.5px;color:#8C8069;border:1px solid #2c2417;border-radius:999px;padding:2px 7px;white-space:nowrap}
