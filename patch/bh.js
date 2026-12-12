@@ -80,17 +80,17 @@
     '  n = pow(clamp(0.18 + 1.35 * n, 0.0, 1.8), 2.0);',
     '  float bright = pow(uIn / rad, 1.45);',
     '  float edge = smoothstep(0.0, 0.06, rn) * (1.0 - smoothstep(0.55, 1.0, rn));',
-    '  vec3 hot = vec3(1.0, 0.98, 0.94);',
-    '  vec3 mid = vec3(1.0, 0.66, 0.28);',
-    '  vec3 cool = vec3(0.42, 0.10, 0.02);',
+    '  vec3 hot = vec3(0.95, 0.98, 1.0);',
+    '  vec3 mid = vec3(0.72, 0.84, 0.98);',
+    '  vec3 cool = vec3(0.10, 0.13, 0.22);',
     '  vec3 c = mix(hot, mid, smoothstep(0.0, 0.40, rn));',
     '  c = mix(c, cool, smoothstep(0.40, 1.0, rn));',
     '  vec3 vdir = normalize(cross(vec3(0.0, 1.0, 0.0), p));',
     '  float ct = dot(vdir, normalize(uCam - p));',
     '  float beta = 0.44;',
     '  float dop = pow(1.0 / max(0.35, 1.0 - beta * ct), 2.4) * (1.0 + 0.55 * ct);',
-    '  vec3 tint = mix(vec3(1.0, 0.72, 0.45), vec3(0.86, 0.93, 1.0), clamp(ct * 1.2, 0.0, 1.0));',
-    '  return c * tint * bright * n * edge * dop * 3.1;',
+    '  vec3 tint = mix(vec3(0.66, 0.76, 0.92), vec3(0.96, 0.99, 1.0), clamp(ct * 1.2, 0.0, 1.0));',
+    '  return c * tint * bright * n * edge * dop * 2.0;',
     '}',
     'vec3 bend(vec3 d, float b){',
     '  float a = 2.0 / max(b, BC);',
@@ -115,7 +115,7 @@
     '    st = exp(-dd * dd * 620.0) * (0.18 + 0.82 * h21(id + 5.5));',
     '  }',
     '  float band = vn(vec2(th * 1.6, ph * 5.0)) * vn(vec2(th * 3.1, ph * 2.0));',
-    '  vec3 col = vec3(st) * vec3(1.0, 0.96, 0.90);',
+    '  vec3 col = vec3(st) * vec3(0.93, 0.96, 1.0);',
     '  col += vec3(0.05, 0.055, 0.085) * band * 0.55;',
     '  col += vec3(0.012, 0.014, 0.022);',
     '  return col;',
@@ -142,9 +142,9 @@
     '  vec3 p = vec3(rad * cos(az), 0.0, rad * sin(az));',
     '  vec3 skyc = sky(bend(dir, b)) * lit;',
     '  vec3 col = mix(skyc, discCol(rn, rad, az, p) * lit, cov);',
-    '  float ring = exp(-pow((b - BC) / 0.052, 2.0));',
-    '  col += vec3(1.0, 0.87, 0.66) * ring * 0.95;',
-    '  col += vec3(1.0, 0.62, 0.30) * exp(-pow((b - BC) / 0.75, 2.0)) * 0.17 * lit;',
+    '  float ring = exp(-pow((b - BC) / 0.042, 2.0));',
+    '  col += vec3(0.94, 0.97, 1.0) * ring * 1.05;',
+    '  col += vec3(0.60, 0.74, 0.95) * exp(-pow((b - BC) / 0.75, 2.0)) * 0.13 * lit;',
     '  col = vec3(1.0) - exp(-col * 1.55);',
     '  col = pow(col, vec3(0.86));',
     '  float vig = smoothstep(1.55, 0.35, length(uv * vec2(0.92, 1.0)));',
@@ -160,13 +160,13 @@
 
   // هندسة المشهد: كاميرا ثابتة، القرص من ٣ لـ ١٣ نصف قطر شفارتزشيلد
   var CAM = (function () {
-    var D = 20.0, el = 15.0 * Math.PI / 180;
+    var D = 20.0, el = 8.0 * Math.PI / 180;
     var pos = [0, Math.sin(el) * D, Math.cos(el) * D];
     var L = Math.hypot(pos[1], pos[2]);
     var f = [-pos[0] / L, -pos[1] / L, -pos[2] / L];
     var r = [-f[2], 0, f[0]]; var rl = Math.hypot(r[0], r[2]); r = [r[0] / rl, 0, r[2] / rl];
     var u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]];
-    var pit = -5.0 * Math.PI / 180, cp = Math.cos(pit), sp = Math.sin(pit);
+    var pit = -3.0 * Math.PI / 180, cp = Math.cos(pit), sp = Math.sin(pit);
     var f2 = [f[0] * cp + u[0] * sp, f[1] * cp + u[1] * sp, f[2] * cp + u[2] * sp];
     var u2 = [u[0] * cp - f[0] * sp, u[1] * cp - f[1] * sp, u[2] * cp - f[2] * sp];
     return { pos: pos, r: r, u: u2, f: f2, tan: Math.tan(26 * Math.PI / 180), din: 3.0, dout: 12.0 };
