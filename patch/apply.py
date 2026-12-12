@@ -1,6 +1,39 @@
 import io, os, sys
 
-ROOT = '/tmp/build/assets'
+ROOT = os.environ.get('LB_ROOT', '/tmp/build/assets')
+
+
+class PatchError(Exception):
+    pass
+
+
+def _hook(t, v, tb):
+    if isinstance(v, PatchError):
+        print('\nBUILD STOPPED — ' + str(v) + '\n', file=sys.stderr)
+        os._exit(2)
+    sys.__excepthook__(t, v, tb)
+
+
+sys.excepthook = _hook
+
+
+def once(text, marker, anchor, block, name):
+    """تحقن البلوك مرة واحدة. لو موجود خلاص، بتعدّي. لو المرساة مش موجودة، بتقول بوضوح."""
+    if marker in text:
+        return text
+    if anchor not in text:
+        raise PatchError(
+            '%s: مش لاقي المرساة (%r) في %s. تخطيط الملف الأصلي اتغيّر — راجع apply.py قبل أي بناء.' % (name, anchor[:70], ROOT))
+    return text.replace(anchor, block, 1)
+
+
+def sub_once(text, old, new, name):
+    """استبدال نص مرة واحدة. لو الاستبدال حاصل خلاص، بتعدّي. لو الاتنين مش موجودين، بتقول بوضوح."""
+    if new in text:
+        return text          # الاستبدال حاصل خلاص — منعديش تاني
+    if old in text:
+        return text.replace(old, new, 1)
+    raise PatchError('%s: مش لاقي النص الأصلي (%r) في %s.' % (name, old[:70], ROOT))
 ch_js = open('/tmp/build/patch/channel.js', encoding='utf-8').read()
 extra_css = open('/tmp/build/patch/extra.css', encoding='utf-8').read()
 
@@ -9,7 +42,6 @@ p = os.path.join(ROOT, 'index.html')
 h = open(p, encoding='utf-8').read()
 
 hint = '  <div id="hint">اسحب بإصبعك لتدوير المشهد · دوس على كوكب</div>\n</div>'
-assert hint in h, 'hint anchor'
 chbtn = '''  <div id="hint">اسحب بإصبعك لتدوير المشهد · دوس على كوكب</div>
   <button id="chbtn" type="button" aria-label="قناة LampBook">
     <span id="chbtn-thumb"><i>▶</i></span>
@@ -18,10 +50,9 @@ chbtn = '''  <div id="hint">اسحب بإصبعك لتدوير المشهد · �
   </button>
   <button id="tpin" type="button" aria-label="كنز"><span class="tpin-ring">🕯</span><b id="tpin-tx"></b></button>
 </div>'''
-h = h.replace(hint, chbtn, 1)
+h = once(h, 'id="chbtn"', hint, chbtn, 'index.html: أزرار القناة والكنز')
 
 sheet_anchor = '<div id="sheet">'
-assert sheet_anchor in h
 overlays = '''<section id="tcard" aria-label="كنز">
   <div class="tc-head">
     <span class="tc-ic">🕯</span>
@@ -86,12 +117,13 @@ overlays = '''<section id="tcard" aria-label="كنز">
 </div>
 
 '''
-h = h.replace(sheet_anchor, overlays + sheet_anchor, 1)
+h = once(h, 'id="tcard"', sheet_anchor, overlays + sheet_anchor, 'index.html: كروت الكنز والفيديو والمشغّل')
 
 # خانة تطبيقاتنا: زر في قائمة الخيارات + البانل
 fit_btn = '<button id="fitall" class="tab">كل الكواكب</button>'
-assert fit_btn in h, 'fitall button'
-h = h.replace(fit_btn, fit_btn + '\n  <button id="appsbtn" class="tab" type="button">تطبيقاتنا</button>', 1)
+h = once(h, 'id="appsbtn"', fit_btn,
+         fit_btn + '\n  <button id="appsbtn" class="tab" type="button">تطبيقاتنا</button>',
+         'index.html: زر تطبيقاتنا')
 
 apps_panel = '''<section id="apps" aria-label="تطبيقاتنا">
   <div class="chv-grab"><span></span></div>
@@ -105,19 +137,20 @@ apps_panel = '''<section id="apps" aria-label="تطبيقاتنا">
 
 '''
 chv_anchor = '<section id="chview" aria-label="فيديوهات القناة">'
-assert chv_anchor in h
-h = h.replace(chv_anchor, apps_panel + chv_anchor, 1)
+h = once(h, 'id="apps"', chv_anchor, apps_panel + chv_anchor, 'index.html: بانل تطبيقاتنا')
 
 more_btn = '<button id="more" class="more" aria-label="خيارات">⋮</button>'
-assert more_btn in h
-h = h.replace(more_btn, more_btn + '\n  <button id="achbtn" type="button" aria-label="الإنجازات"><span>🏆</span><i id="achbtn-n">٠</i></button>', 1)
+h = once(h, 'id="achbtn"', more_btn,
+         more_btn + '\n  <button id="achbtn" type="button" aria-label="الإنجازات"><span>🏆</span><i id="achbtn-n">٠</i></button>',
+         'index.html: زر الإنجازات')
 
 bmeta = '<div id="bmeta"></div>'
-assert bmeta in h
-h = h.replace(bmeta, bmeta + '\n  <div id="bvideo" class="bvideo" hidden></div>', 1)
+h = once(h, 'id="bvideo"', bmeta, bmeta + '\n  <div id="bvideo" class="bvideo" hidden></div>',
+         'index.html: صف فيديو الجسم')
 
-assert '<script src="js/app.js"></script>' in h
-h = h.replace('<script src="js/app.js"></script>', '<script src="js/feed.js"></script>\n<script src="js/topics.js"></script>\n<script src="js/treasures.js"></script>\n<script src="js/apps.js"></script>\n<script src="js/surface.js"></script>\n<script src="js/app.js"></script>', 1)
+h = once(h, 'js/feed.js', '<script src="js/app.js"></script>',
+         '<script src="js/feed.js"></script>\n<script src="js/topics.js"></script>\n<script src="js/treasures.js"></script>\n<script src="js/apps.js"></script>\n<script src="js/surface.js"></script>\n<script src="js/app.js"></script>',
+         'index.html: سكربتات js')
 open(p, 'w', encoding='utf-8').write(h)
 
 # ---------- style.css ----------
@@ -133,24 +166,27 @@ js = open(p, encoding='utf-8').read()
 # resize() must not throw the camera back to the solar fit while a body is focused
 old_resize = "    if (!userZoomed && !fly) {"
 new_resize = "    if (!userZoomed && !fly && focusId === 'sun') {"
-assert old_resize in js, 'resize guard'
-js = js.replace(old_resize, new_resize, 1)
+js = sub_once(js, old_resize, new_resize, 'app.js: حارس resize')
 
 old_body_tail = """    video.href = D.channel;
     video.textContent = b.video ? '▶ شوف الفيديو على القناة' : '▶ القناة على يوتيوب';"""
 new_body_tail = """    video.href = b.video || D.channel;
     video.textContent = b.video ? '▶ شوف الفيديو على القناة' : '▶ القناة على يوتيوب';
     if (window.lbBodyVideo) window.lbBodyVideo(b);"""
-assert old_body_tail in js, 'body tail'
-js = js.replace(old_body_tail, new_body_tail, 1)
+js = sub_once(js, old_body_tail, new_body_tail, 'app.js: رابط فيديو الجسم')
 
 old_other = """    video.href = D.channel;
     video.textContent = '▶ القناة على يوتيوب';"""
 new_other = """    video.href = D.channel;
     video.textContent = '▶ القناة على يوتيوب';
     if (window.lbBodyVideo) window.lbBodyVideo(null);"""
-n = js.count(old_other)
-js = js.replace(old_other, new_other)
+if new_other in js:
+    n = js.count(new_other)          # متصلّحة خلاص
+elif old_other in js:
+    n = js.count(old_other)
+    js = js.replace(old_other, new_other)
+else:
+    raise PatchError('app.js: مش لاقي روابط القناة الأخرى (%r).' % old_other[:70])
 
 
 # ---------- 2.9: وضع السطح + التكبير للمليمتر ----------
@@ -174,8 +210,7 @@ new_minzoom = """  function minZoom() {
     if (mode === 'real') return 0.03;
     return 0.02;
   }"""
-assert old_minzoom in js, 'minZoom'
-js = js.replace(old_minzoom, new_minzoom, 1)
+js = sub_once(js, old_minzoom, new_minzoom, 'app.js: minZoom')
 
 old_near = "    camera.near = Math.max(0.0008, camR * 0.0012);"
 new_near = """    // 2.9 — وضع السطح: لما نقرب أوي من جسم، الطبقة المولّدة تاخد الشاشة
@@ -190,11 +225,10 @@ new_near = """    // 2.9 — وضع السطح: لما نقرب أوي من جس
       }
     }
     camera.near = Math.max(0.0008, camR * 0.0012);"""
-assert old_near in js, 'near hook'
-js = js.replace(old_near, new_near, 1)
+js = sub_once(js, old_near, new_near, 'app.js: هوك وضع السطح')
 
 old_rs = "  window.addEventListener('resize', resize);"
-assert old_rs in js, 'resize listener'
+# resize listener
 new_rs = """  // 2.9 — رجوع من وضع السطح: الكاميرا تبعد شوية عن الجسم
   window.lbSurfExit = function () {
     var b = byId[focusId];
@@ -202,7 +236,7 @@ new_rs = """  // 2.9 — رجوع من وضع السطح: الكاميرا تب�
     userZoomed = false;
   };
   window.addEventListener('resize', resize);"""
-js = js.replace(old_rs, new_rs, 1)
+js = sub_once(js, old_rs, new_rs, 'app.js: مستمع resize')
 
 # ---------- 2.9.1: تصحيح تسمية زمن الدورة (القمر بيلف حول كوكبه مش حول الشمس) ----------
 old_period = """      meta.push('زمن الدورة حول الشمس: ' + ar(b.period) + ' يوم أرضي');"""
@@ -212,13 +246,11 @@ new_period = """      if (b.parent && byId[b.parent]) {
       } else {
         meta.push('زمن الدورة حول الشمس: ' + ar(b.period) + ' يوم أرضي');
       }"""
-assert old_period in js, 'period label'
-js = js.replace(old_period, new_period, 1)
+js = sub_once(js, old_period, new_period, 'app.js: تسمية زمن الدورة')
 
 old_au = "if (b.a) meta.push('\u0628\u064f\u0639\u062f \u0627\u0644\u0645\u062f\u0627\u0631: ' + ar(b.a) + ' \u0648\u062d\u062f\u0629 \u0641\u0644\u0643\u064a\u0629');"
 new_au = "if (b.a) meta.push('\u0628\u064f\u0639\u062f \u0627\u0644\u0645\u062f\u0627\u0631: ' + ar(+b.a.toFixed(5)) + ' \u0648\u062d\u062f\u0629 \u0641\u0644\u0643\u064a\u0629');"
-assert old_au in js, 'au line'
-js = js.replace(old_au, new_au, 1)
+js = sub_once(js, old_au, new_au, 'app.js: سطر الوحدة الفلكية')
 
 # أرقام دورات الأقمار: القيم المقرّبة كانت بعيدة (أوروبا ٣٫٦ → ٣٫٥٥، آيو ١٫٨ → ١٫٧٧)
 cj = os.path.join(ROOT, 'js', 'content.js')
@@ -259,18 +291,21 @@ POLAR_JS = """  // قطب الكرة: صفوف التكستشر بتتقارب �
 """
 old_bt = "  var bodyTexCache = {};\n  function bodyTexture(col) {"
 new_bt = "  var bodyTexCache = {};\n" + POLAR_JS + "  function bodyTexture(col) {"
-assert old_bt in js, 'bodyTexture anchor'
-js = js.replace(old_bt, new_bt, 1)
+js = sub_once(js, old_bt, new_bt, 'app.js: bodyTexture')
 old_bt2 = "    var t = new THREE.CanvasTexture(c);\n    bodyTexCache[col] = t; return t;"
 new_bt2 = "    polarSmooth(c, 0.26);\n    var t = new THREE.CanvasTexture(c);\n    bodyTexCache[col] = t; return t;"
-assert old_bt2 in js, 'bodyTexture call anchor'
-js = js.replace(old_bt2, new_bt2, 1)
+js = sub_once(js, old_bt2, new_bt2, 'app.js: نداء polarSmooth')
 
 boot_anchor = "  if (document.readyState === 'complete') boot();"
-assert boot_anchor in js
 tr_js = open('/tmp/build/patch/treasure.js', encoding='utf-8').read()
 ap_js = open('/tmp/build/patch/apps.js', encoding='utf-8').read()
-js = js.replace(boot_anchor, ch_js.rstrip() + "\n\n" + tr_js.rstrip() + "\n\n" + ap_js.rstrip() + "\n\n" + boot_anchor, 1)
+inject = ch_js.rstrip() + "\n\n" + tr_js.rstrip() + "\n\n" + ap_js.rstrip() + "\n\n" + boot_anchor
+if ap_js.rstrip() in js:
+    pass  # اتحقن قبل كده
+elif boot_anchor in js:
+    js = js.replace(boot_anchor, inject, 1)
+else:
+    raise PatchError('app.js: مش لاقي نقطة التشغيل (boot) في %s.' % ROOT)
 open(p, 'w', encoding='utf-8').write(js)
 
-print('index.html, style.css and app.js patched (%d extra video links)' % n)
+print('patched: %s (%d extra video links)' % (ROOT, n))
