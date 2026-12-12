@@ -72,10 +72,13 @@
     '  vec3 V = normalize(cameraPosition - vW);',
     '  float fres = pow(1.0 - clamp(abs(V.y), 0.0, 1.0), 3.0);',
     '  vec3 col = mix(uDeep, uSky, clamp(fres * 0.62, 0.0, 0.72));',
-    '  float rip2 = sin(vP.x * 7.0 + uT * 2.1) * cos(vP.z * 6.0 - uT * 1.7);',
+    '  float a1 = vP.x * 0.92 + vP.z * 0.39;',
+    '  float a2 = vP.x * -0.47 + vP.z * 0.88;',
+    '  float rip2 = sin(a1 * 5.3 + uT * 1.9) * 0.5 + sin(a2 * 3.1 - uT * 1.3) * 0.35',
+    '             + sin((a1 + a2) * 8.7 + uT * 2.7) * 0.15;',
     '  float slope = rip2 * 0.5;',
-    '  float glint = pow(max(0.0, slope), 3.0) * 0.5;',
-    '  col += vec3(1.0, 0.80, 0.55) * glint;',
+    '  float glint = pow(max(0.0, slope), 3.0) * 0.22;',
+    '  col += vec3(1.0, 0.86, 0.62) * glint;',
     '  float r = length(vUv - uSplash) * 34.0;',
     '  float ring = sin(r * 3.4 - uT * 7.0) * exp(-r * 0.22) * exp(-uT * 0.30);',
     '  col += vec3(1.0, 0.74, 0.42) * ring * 0.16;',
@@ -97,8 +100,8 @@
     st.sc = sc;
 
     var cam = new T.PerspectiveCamera(52, cv.clientWidth / cv.clientHeight, 0.1, 400);
-    cam.position.set(0, 2.35, 8.8);
-    cam.lookAt(0, 0.05, -1.2);
+    cam.position.set(0, 1.15, 7.4);
+    cam.lookAt(0, -0.18, -2.4);
     st.cam = cam;
 
     var skyGeo = new T.SphereGeometry(120, 24, 16);
@@ -139,9 +142,11 @@
     for (var i = 0; i < pos.count; i++) {
       var x = pos.getX(i), z = pos.getZ(i);
       var d = Math.sqrt(x * x + z * z);
-      var edge = Math.max(0, d - 6.0);
+      var edge = Math.max(0, d - 5.2);
       var hgt = Math.pow(edge, 1.35) * 0.16 + (fbm(x * 0.28, z * 0.28) - 0.5) * Math.min(2.4, edge * 0.5);
-      hgt -= 0.25 * Math.exp(-Math.pow((d - 6.2) / 1.2, 2));
+      var basin = 1.0 - Math.min(1, Math.max(0, (d - 3.4) / 2.2));
+      hgt -= 1.15 * basin * basin;
+      hgt -= 0.10 * Math.exp(-Math.pow((d - 5.6) / 0.9, 2));
       pos.setY(i, hgt);
       var n = fbm(x * 1.7, z * 1.7);
       var t = Math.min(1, edge / 9);
@@ -151,13 +156,13 @@
     g.computeVertexNormals();
     sc.add(new T.Mesh(g, new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, metalness: 0.02 })));
 
-    var wg = new T.PlaneGeometry(40, 40, 110, 110);
+    var wg = new T.PlaneGeometry(80, 80, 110, 110);
     wg.rotateX(-Math.PI / 2);
     var wm = new T.ShaderMaterial({
       uniforms: {
         uT: { value: 0 },
-        uSky: { value: new T.Color(0xd08a3a) },
-        uDeep: { value: new T.Color(0x0b0805) },
+        uSky: { value: new T.Color(0x4a2610) },
+        uDeep: { value: new T.Color(0x050403) },
         uSun: { value: new T.Color(0xffc27a) },
         uSplash: { value: new T.Vector2(0.5, 0.46) }
       },
