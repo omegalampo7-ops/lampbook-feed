@@ -126,6 +126,47 @@ def summary_of(desc):
     return cut[:cut.rfind(" ")] + "…"
 
 
+def first_sentence(text):
+    text = clean(re.sub(r"https?://\S+", "", text or ""))
+    for sep in ("\u061f", ".", "!", "\n"):
+        if sep in text:
+            head = text.split(sep)[0].strip()
+            if len(head) > 25:
+                return (head + ("\u061f" if sep == "\u061f" else ".")).strip()
+    return text[:160]
+
+
+def bind_treasures(videos):
+    """A treasure with no video yet takes the newest video that names it, plus that
+    video's first sentence as the quote the achievement shows. A hand-written
+    videoId in treasures.json always wins."""
+    path = os.path.join(ROOT, "treasures.json")
+    if not os.path.exists(path):
+        return
+    with open(path, encoding="utf-8") as f:
+        doc = json.load(f)
+    changed = 0
+    for t in doc.get("treasures", []):
+        if t.get("videoId"):
+            continue
+        kws = [k.lower() for k in (t.get("match") or [])]
+        if not kws:
+            continue
+        for v in videos:
+            title = (v["title"] or "").lower()
+            if any(k in title for k in kws):
+                t["videoId"] = v["id"]
+                t["quote"] = first_sentence(v["desc"])
+                t["bound_at"] = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+                changed += 1
+                break
+    if changed:
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(doc, f, ensure_ascii=False, indent=1)
+            f.write("\n")
+    print("treasures: %d bound" % changed)
+
+
 def main():
     rules = load_topics()["rules"]
     xml_text = fetch(RSS_URL)
@@ -161,6 +202,8 @@ def main():
         "count": len(videos),
         "videos": videos,
     }
+
+    bind_treasures(videos)
 
     with open(os.path.join(ROOT, "feed.json"), "w", encoding="utf-8") as f:
         json.dump(feed, f, ensure_ascii=False, indent=1)

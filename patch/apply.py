@@ -16,12 +16,39 @@ chbtn = '''  <div id="hint">اسحب بإصبعك لتدوير المشهد · �
     <span class="chb-tx"><b>قناة LampBook</b><i id="chb-sub">الفيديوهات جوه التطبيق</i></span>
     <span id="chb-dot"></span>
   </button>
+  <button id="tpin" type="button" aria-label="كنز"><span class="tpin-ring">🕯</span><b id="tpin-tx"></b></button>
 </div>'''
 h = h.replace(hint, chbtn, 1)
 
 sheet_anchor = '<div id="sheet">'
 assert sheet_anchor in h
-overlays = '''<section id="chview" aria-label="فيديوهات القناة">
+overlays = '''<section id="tcard" aria-label="كنز">
+  <div class="tc-head">
+    <span class="tc-ic">🕯</span>
+    <div class="tc-tx"><h3 id="tc-title"></h3><div class="tc-place" id="tc-place"></div></div>
+    <button id="tc-close" class="vc-x" type="button" aria-label="إغلاق">✕</button>
+  </div>
+  <div class="tc-quote" id="tc-quote"></div>
+  <div class="tc-acts">
+    <button id="tc-claim" class="vc-b main" type="button">خد الإنجاز</button>
+    <a id="tc-src" class="vc-b" href="#" target="_blank" rel="noopener">مكان الكنز</a>
+    <button id="tc-play" class="vc-b" type="button">الفيديو</button>
+  </div>
+</section>
+
+<section id="cab" aria-label="الإنجازات">
+  <div class="chv-grab"><span></span></div>
+  <div class="chv-head">
+    <div class="chv-title">خزانة <b>الإنجازات</b></div>
+    <div class="chv-sub" id="cab-sub"></div>
+    <button id="cab-close" class="chv-x" type="button" aria-label="إغلاق">✕</button>
+  </div>
+  <div class="chv-body" id="cab-body"></div>
+</section>
+
+<div id="toast"></div>
+
+<section id="chview" aria-label="فيديوهات القناة">
   <div class="chv-grab"><span></span></div>
   <div class="chv-head">
     <div class="chv-title">قناة <b>LampBook</b></div>
@@ -59,12 +86,16 @@ overlays = '''<section id="chview" aria-label="فيديوهات القناة">
 '''
 h = h.replace(sheet_anchor, overlays + sheet_anchor, 1)
 
+more_btn = '<button id="more" class="more" aria-label="خيارات">⋮</button>'
+assert more_btn in h
+h = h.replace(more_btn, more_btn + '\n  <button id="achbtn" type="button" aria-label="الإنجازات"><span>🏆</span><i id="achbtn-n">٠</i></button>', 1)
+
 bmeta = '<div id="bmeta"></div>'
 assert bmeta in h
 h = h.replace(bmeta, bmeta + '\n  <div id="bvideo" class="bvideo" hidden></div>', 1)
 
 assert '<script src="js/app.js"></script>' in h
-h = h.replace('<script src="js/app.js"></script>', '<script src="js/feed.js"></script>\n<script src="js/topics.js"></script>\n<script src="js/app.js"></script>', 1)
+h = h.replace('<script src="js/app.js"></script>', '<script src="js/feed.js"></script>\n<script src="js/topics.js"></script>\n<script src="js/treasures.js"></script>\n<script src="js/app.js"></script>', 1)
 open(p, 'w', encoding='utf-8').write(h)
 
 # ---------- style.css ----------
@@ -76,6 +107,12 @@ if '2.7 — قناة LampBook' not in css:
 # ---------- app.js ----------
 p = os.path.join(ROOT, 'js', 'app.js')
 js = open(p, encoding='utf-8').read()
+
+# resize() must not throw the camera back to the solar fit while a body is focused
+old_resize = "    if (!userZoomed && !fly) {"
+new_resize = "    if (!userZoomed && !fly && focusId === 'sun') {"
+assert old_resize in js, 'resize guard'
+js = js.replace(old_resize, new_resize, 1)
 
 old_body_tail = """    video.href = D.channel;
     video.textContent = b.video ? '▶ شوف الفيديو على القناة' : '▶ القناة على يوتيوب';"""
@@ -95,7 +132,8 @@ js = js.replace(old_other, new_other)
 
 boot_anchor = "  if (document.readyState === 'complete') boot();"
 assert boot_anchor in js
-js = js.replace(boot_anchor, ch_js.rstrip() + "\n\n" + boot_anchor, 1)
+tr_js = open('/tmp/build/patch/treasure.js', encoding='utf-8').read()
+js = js.replace(boot_anchor, ch_js.rstrip() + "\n\n" + tr_js.rstrip() + "\n\n" + boot_anchor, 1)
 open(p, 'w', encoding='utf-8').write(js)
 
 print('index.html, style.css and app.js patched (%d extra video links)' % n)

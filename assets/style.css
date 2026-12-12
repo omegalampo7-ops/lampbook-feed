@@ -300,3 +300,38 @@ body.plon #player{display:flex}
 .pl-foot{padding:14px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 #pl-ext{display:inline-block;padding:10px 16px;border-radius:11px;background:linear-gradient(180deg,#E8C766,#C9A438);color:#1a1408;font-weight:700;font-size:12.5px;text-decoration:none}
 .pl-note{font-size:11px;color:#8C8069;line-height:1.6}
+
+/* ===== 2.8 — الكنوز والإنجازات ===== */
+#achbtn{position:absolute;top:6px;right:8px;width:40px;height:40px;border-radius:12px;background:#1B1610;border:1px solid #2A2318;color:#E8C766;font-size:17px;line-height:1;display:flex;align-items:center;justify-content:center}
+#achbtn-n{position:absolute;bottom:-4px;left:-4px;min-width:17px;height:17px;border-radius:9px;background:#E8C766;color:#171207;font-size:9.5px;font-style:normal;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 4px}
+
+#tpin{position:absolute;z-index:9;transform:translate(-50%,-100%);display:none;flex-direction:column;align-items:center;gap:2px;background:none;border:0;padding:0;font-family:inherit}
+#tpin .tpin-ring{width:26px;height:26px;border-radius:50%;border:2px solid #F0C860;background:radial-gradient(circle,rgba(255,207,107,.55),rgba(255,207,107,.05));box-shadow:0 0 14px rgba(240,200,96,.7);display:flex;align-items:center;justify-content:center;font-size:13px}
+#tpin b{font-size:10px;color:#F7E9BC;background:rgba(10,8,5,.82);border:1px solid #4a3d26;border-radius:8px;padding:2px 7px;white-space:nowrap}
+#tpin.done .tpin-ring{border-color:#8FD3A0;box-shadow:0 0 14px rgba(143,211,160,.7);background:radial-gradient(circle,rgba(143,211,160,.5),rgba(143,211,160,.05))}
+
+#tcard{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:45;display:none;flex-direction:column;gap:8px;padding:10px;border:1px solid #4a3d26;border-radius:18px;background:linear-gradient(180deg,rgba(28,21,12,.98),rgba(9,7,4,.99));box-shadow:0 18px 48px rgba(0,0,0,.9);animation:chIn .25s both}
+body.treasure #tcard{display:flex}
+body.treasure #sheet{display:none}
+.tc-head{display:flex;align-items:flex-start;gap:9px}
+.tc-ic{width:38px;height:38px;flex:0 0 auto;border-radius:11px;border:1px solid #4a3d26;background:#171208;display:flex;align-items:center;justify-content:center;font-size:18px}
+.tc-tx{flex:1 1 auto;min-width:0}
+.tc-tx h3{margin:0 0 3px;font-size:13.5px;color:#FBF1D6;font-weight:700}
+.tc-place{font-size:10.5px;color:#A2937A;line-height:1.5}
+.tc-quote{font-size:11.5px;line-height:1.7;color:#E8D9AE;background:#12100a;border:1px solid #2c2417;border-radius:12px;padding:8px 10px}
+.tc-acts{display:flex;gap:7px}
+
+#cab{position:fixed;left:0;right:0;bottom:0;z-index:44;height:0;visibility:hidden;overflow:hidden;display:flex;flex-direction:column;background:linear-gradient(180deg,#0b0906,#070605);border-top:1px solid #2c2417;border-radius:20px 20px 0 0;box-shadow:0 -20px 50px rgba(0,0,0,.85);transition:height .26s cubic-bezier(.2,.85,.2,1),visibility .26s}
+body.cabopen #cab{height:72vh;visibility:visible}
+body.cabopen #sheet,body.cabopen #hud,body.cabopen #chips,body.cabopen #modelabel{display:none}
+.cab-card{display:flex;align-items:center;gap:10px;width:100%;padding:10px;margin-bottom:9px;border-radius:14px;border:1px solid #241d13;background:#0c0a07;text-align:start;font-family:inherit}
+.cab-card.on{border-color:#4a3d26;background:linear-gradient(180deg,#171208,#0c0a07)}
+.cab-med{width:40px;height:40px;flex:0 0 auto;border-radius:12px;border:1px solid #3b3122;background:#120e09;display:flex;align-items:center;justify-content:center;font-size:17px;filter:grayscale(1);opacity:.6}
+.cab-card.on .cab-med{filter:none;opacity:1;border-color:#6b5628;box-shadow:0 0 16px rgba(232,199,102,.25)}
+.cab-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px}
+.cab-tx b{font-size:12.5px;color:#EFE3C6}
+.cab-card:not(.on) .cab-tx b{color:#9C8F76}
+.cab-tx i{font-style:normal;font-size:10.5px;color:#8C8069;line-height:1.5}
+
+#toast{position:fixed;left:50%;bottom:22vh;transform:translate(-50%,10px);z-index:95;background:linear-gradient(180deg,#E8C766,#C9A438);color:#1a1408;font-weight:700;font-size:12px;padding:10px 16px;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+#toast.show{opacity:1;transform:translate(-50%,0)}

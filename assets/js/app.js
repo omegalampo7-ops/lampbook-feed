@@ -1354,7 +1354,7 @@
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    if (!userZoomed && !fly) {
+    if (!userZoomed && !fly && focusId === 'sun') {
       if (mode === 'simple' || mode === 'real') { camRTarget = solarFit(); camR = camRTarget; }
       else if (mode === 'deepsky') { camRTarget = deepFit(); camR = camRTarget; target.copy(deepCentroid); }
       else if (mode === 'galaxies') { camRTarget = fitDistance(58); camR = camRTarget; }
@@ -2505,6 +2505,241 @@
     var w = /#watch=([A-Za-z0-9_-]+)/.exec(hash);
     if (w) { setTimeout(function () { var v = videoById(w[1]); if (v) openVideo(v); }, 500); }
     else if (/#channel/.test(hash)) setTimeout(openChannel, 400);
+  })();
+
+  /* ===== 2.8 — الكنوز والإنجازات =====
+     كل حاجة اتكلمنا عنها في فيديو بتتحط في مكانها الحقيقي على الجسم.
+     البيانات من treasures.json في ريبو lampbook-feed، والنسخة المدمجة js/treasures.js أوفلاين. */
+  var TRE = null, achState = {}, curTre = null, beacons = [], pinEl = null, pinTre = null;
+  var TRE_URL = 'https://raw.githubusercontent.com/omegalampo7-ops/lampbook-feed/main/treasures.json';
+
+  function tEl(id) { return document.getElementById(id); }
+  function loadAch() { try { achState = JSON.parse(localStorage.getItem('lbach') || '{}') || {}; } catch (e) { achState = {}; } }
+  function saveAch() { try { localStorage.setItem('lbach', JSON.stringify(achState)); } catch (e) {} }
+  function achCount() { var n = 0; for (var k in achState) if (achState[k]) n++; return n; }
+
+  function latLon(r, lat, lon) {
+    var phi = (90 - lat) * Math.PI / 180, th = lon * Math.PI / 180;
+    return new THREE.Vector3(r * Math.sin(phi) * Math.cos(th), r * Math.cos(phi), r * Math.sin(phi) * Math.sin(th));
+  }
+
+  function makeCandle(r) {
+    var g = new THREE.Group();
+    var h = r * 0.14;
+    var wax = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.03, r * 0.034, h, 14),
+      new THREE.MeshStandardMaterial({ color: 0xf3e6c8, roughness: 0.9, emissive: 0x2a2216 }));
+    wax.position.y = h / 2;
+    g.add(wax);
+    var flame = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: haloTexture(), color: 0xffb347, transparent: true, opacity: 0.95,
+      depthWrite: false, blending: THREE.AdditiveBlending
+    }));
+    flame.scale.set(r * 0.085, r * 0.085, 1);
+    flame.position.y = h + r * 0.2;
+    g.add(flame);
+    var glow = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: haloTexture(), color: 0xffd27a, transparent: true, opacity: 0.55,
+      depthWrite: false, blending: THREE.AdditiveBlending
+    }));
+    glow.scale.set(r * 0.26, r * 0.26, 1);
+    glow.position.y = h;
+    g.add(glow);
+    g.userData.flame = flame; g.userData.glow = glow;
+    return g;
+  }
+
+  function syncBeacons() {
+    if (!TRE || !TRE.treasures) return;
+    TRE.treasures.forEach(function (t) {
+      var pv = pivots[t.body], b = byId[t.body];
+      if (!pv || !b) return;
+      var mesh = null;
+      for (var i = 0; i < pv.children.length; i++) if (pv.children[i].isMesh) { mesh = pv.children[i]; break; }
+      if (!mesh) return;
+      for (var k = 0; k < beacons.length; k++) if (beacons[k].id === t.id && beacons[k].mesh === mesh) return;
+      var r = bodyRadius(b);
+      var g = makeCandle(r);
+      g.userData.treasure = t.id;
+      var p = latLon(r * 1.01, t.lat, t.lon);
+      g.position.copy(p);
+      mesh.add(g);
+      beacons.push({ id: t.id, group: g, mesh: mesh, body: t.body, r: r });
+    });
+  }
+
+  function worldOf(bc) {
+    var v = new THREE.Vector3();
+    bc.group.getWorldPosition(v);
+    return v;
+  }
+
+  function tickTreasure() {
+    requestAnimationFrame(tickTreasure);
+    if (!TRE) return;
+    if (!beacons.length) syncBeacons();
+    if (!pinEl) return;
+    var bc = null, i;
+    for (i = 0; i < beacons.length; i++) if (beacons[i].body === focusId) { bc = beacons[i]; break; }
+    if (!bc) { pinEl.style.display = 'none'; pinTre = null; return; }
+    var wp = worldOf(bc);
+    var dist = camera.position.distanceTo(wp);
+    var t = null;
+    for (i = 0; i < TRE.treasures.length; i++) if (TRE.treasures[i].id === bc.id) t = TRE.treasures[i];
+    if (dist > bc.r * 26) { pinEl.style.display = 'none'; pinTre = null; return; }
+    var v = wp.clone().project(camera);
+    if (v.z > 1 || v.z < -1) { pinEl.style.display = 'none'; pinTre = null; return; }
+    var w = stage.clientWidth, h = stage.clientHeight;
+    pinEl.style.display = 'flex';
+    pinEl.style.left = Math.round((v.x * 0.5 + 0.5) * w) + 'px';
+    pinEl.style.top = Math.round((-v.y * 0.5 + 0.5) * h) + 'px';
+    if (pinTre !== t) {
+      pinTre = t;
+      tEl('tpin-tx').textContent = t ? t.title : '';
+      pinEl.classList.toggle('done', !!(t && achState[t.achievement.id]));
+    }
+    // حجم العلامة ثابت على الشاشة تقريبًا: بتكبر مع بُعد الكاميرا
+    var k2 = Math.max(0.8, Math.min(7, dist / Math.max(1e-9, bc.r)));
+    bc.group.scale.setScalar(k2 * 0.5);
+  }
+
+  function openTreasure(t) {
+    if (!t) return;
+    curTre = t;
+    var done = !!achState[t.achievement.id];
+    tEl('tc-title').textContent = t.title;
+    tEl('tc-place').textContent = t.place;
+    var q = tEl('tc-quote');
+    if (t.quote) { q.textContent = '«' + t.quote + '»'; q.style.display = ''; }
+    else { q.textContent = 'الفيديو اللي بيتكلم عنها لسه ما نزلش — أول ما ينزل، جملته بتتحط هنا.'; q.style.display = ''; }
+    var claim = tEl('tc-claim');
+    claim.textContent = done ? 'الإنجاز معاك ✓' : 'خد الإنجاز';
+    claim.classList.toggle('done', done);
+    var play = tEl('tc-play');
+    play.style.display = t.videoId ? '' : 'none';
+    var src = tEl('tc-src');
+    if (t.place_source && /^https:\/\//.test(t.place_source.url)) { src.href = t.place_source.url; src.style.display = ''; }
+    else src.style.display = 'none';
+    document.body.classList.add('treasure');
+    var bc = null;
+    for (var i = 0; i < beacons.length; i++) if (beacons[i].id === t.id) bc = beacons[i];
+    if (bc) {
+      var wp = worldOf(bc);
+      var ctr = worldPos(focusId) || wp;
+      if (target) target.copy(ctr);
+      // اقف على الجهة المنوّرة: من ناحية الشمس، عشان الجسم يبان مش أسود
+      var sunP = new THREE.Vector3(0, 0, 0);
+      var dir = sunP.clone().sub(ctr);
+      if (dir.lengthSq() > 1e-12) {
+        dir.normalize();
+        theta = Math.atan2(dir.x, dir.z);
+        phi = Math.min(2.4, Math.max(0.45, Math.acos(Math.max(-1, Math.min(1, dir.y)))));
+      }
+      fly = { t0: performance.now(), dur: 1400, fromR: camR, toR: Math.max(bc.r * 7, 0.0008) };
+    }
+  }
+  function closeTreasure() { document.body.classList.remove('treasure'); }
+
+  function claimTreasure() {
+    if (!curTre) return;
+    var id = curTre.achievement.id;
+    if (achState[id]) return;
+    achState[id] = new Date().toISOString();
+    saveAch();
+    tEl('tc-claim').textContent = 'الإنجاز معاك ✓';
+    tEl('tc-claim').classList.add('done');
+    toast('إنجاز جديد: ' + curTre.achievement.title);
+    renderCab(); updateAchBtn();
+  }
+
+  function toast(msg) {
+    var el2 = tEl('toast');
+    if (!el2) return;
+    el2.textContent = msg;
+    el2.classList.add('show');
+    clearTimeout(el2._t);
+    el2._t = setTimeout(function () { el2.classList.remove('show'); }, 3200);
+  }
+
+  function updateAchBtn() {
+    var n = tEl('achbtn-n');
+    if (n) n.textContent = ar(achCount());
+  }
+
+  function renderCab() {
+    var box = tEl('cab-body');
+    if (!box || !TRE) return;
+    var got = achCount(), total = TRE.treasures.length;
+    tEl('cab-sub').textContent = ar(got) + ' من ' + ar(total);
+    var h = '';
+    TRE.treasures.forEach(function (t) {
+      var done = !!achState[t.achievement.id];
+      h += '<button class="cab-card' + (done ? ' on' : '') + '" data-tre="' + esc(t.id) + '">';
+      h += '<span class="cab-med">' + (done ? '🕯' : '🔒') + '</span>';
+      h += '<span class="cab-tx"><b>' + esc(done ? t.achievement.title : 'حاجة مستخبية') + '</b>';
+      h += '<i>' + esc(done ? t.achievement.desc : 'فيه حاجة مستنية على ' + bodyName(t.body) + ' — دوّر عليها') + '</i></span>';
+      h += '</button>';
+    });
+    box.innerHTML = h;
+    updateAchBtn();
+  }
+  function bodyName(id) { return byId[id] ? byId[id].name : id; }
+
+  function openCab() {
+    if (!TRE) return;
+    renderCab();
+    document.body.classList.remove('chon', 'vfocus', 'treasure');
+    document.body.classList.add('cabopen');
+  }
+  function closeCab() { document.body.classList.remove('cabopen'); }
+
+  function loadTreasures() {
+    TRE = window.LBTREASURES || null;
+    loadAch();
+    if (TRE) { renderCab(); syncBeacons(); }
+    if (!window.fetch) return;
+    fetch(TRE_URL + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (!j || !j.treasures || !j.treasures.length) return;
+        TRE = j; beacons = []; renderCab(); syncBeacons();
+      })
+      .catch(function () {});
+  }
+
+  pinEl = tEl('tpin');
+  if (pinEl) pinEl.addEventListener('click', function () { if (pinTre) { sfx(700, 0.1); openTreasure(pinTre); } });
+  var tcClose = tEl('tc-close'); if (tcClose) tcClose.onclick = closeTreasure;
+  var tcClaim = tEl('tc-claim'); if (tcClaim) tcClaim.onclick = claimTreasure;
+  var tcPlay = tEl('tc-play');
+  if (tcPlay) tcPlay.onclick = function () {
+    if (!curTre || !curTre.videoId) return;
+    var v = videoById(curTre.videoId);
+    if (v) playVideo(v);
+    else playVideo({ id: curTre.videoId, title: curTre.title, url: 'https://www.youtube.com/watch?v=' + curTre.videoId });
+  };
+  var achBtn = tEl('achbtn'); if (achBtn) achBtn.onclick = openCab;
+  var cabClose = tEl('cab-close'); if (cabClose) cabClose.onclick = closeCab;
+  var cabBody = tEl('cab-body');
+  if (cabBody) cabBody.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('[data-tre]') : null;
+    if (!b) return;
+    var id = b.getAttribute('data-tre');
+    for (var i = 0; i < (TRE ? TRE.treasures.length : 0); i++) {
+      if (TRE.treasures[i].id === id) { closeCab(); travelTo(TRE.treasures[i].body); setTimeout(function () { openTreasure(TRE.treasures[i]); }, 900); }
+    }
+  });
+
+  loadTreasures();
+  updateAchBtn();
+  tickTreasure();
+  (function () {
+    if (/#ach/.test(location.hash || '')) setTimeout(openCab, 700);
+    var m = /#treasure=([A-Za-z0-9_-]+)/.exec(location.hash || '');
+    if (m) setTimeout(function () {
+      for (var i = 0; i < (TRE ? TRE.treasures.length : 0); i++) {
+        if (TRE.treasures[i].id === m[1]) { travelTo(TRE.treasures[i].body); openTreasure(TRE.treasures[i]); }
+      }
+    }, 900);
   })();
 
   if (document.readyState === 'complete') boot();
