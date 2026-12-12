@@ -298,9 +298,9 @@
     if (document.getElementById('bh-css')) return;
     var s = document.createElement('style'); s.id = 'bh-css';
     s.textContent = [
-      '#bhview{position:fixed;inset:0;z-index:88;display:none;background:#000;overflow:hidden}',
+      '#bhview{position:fixed;top:0;right:0;bottom:0;left:0;z-index:88;display:none;background:#000;overflow:hidden}',
       'body.bhopen #bhview{display:block}',
-      '#bhcv{position:absolute;inset:0;width:100%;height:100%;display:block}',
+      '#bhcv{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;display:block}',
       '.bh-top{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;background:linear-gradient(180deg,rgba(0,0,0,.85),rgba(0,0,0,0));pointer-events:none}',
       '.bh-ttl{flex:1 1 auto;color:#F2E4C0;font-size:13px;line-height:1.35;text-shadow:0 2px 10px #000}',
       '.bh-ttl b{display:block;font-size:16px;color:#FFD9A0}',
@@ -311,7 +311,7 @@
       '.bh-acts .vc-b{flex:1 1 auto;padding:10px 4px;border-radius:11px;border:1px solid #3b3122;background:#171208;color:#E8D9AE;font-family:inherit;font-size:11px;text-align:center;text-decoration:none;display:block;line-height:1.3}',
       '.bh-acts .vc-b.main{background:linear-gradient(180deg,#E8C766,#C9A438);color:#1a1408;font-weight:700;border-color:#E8C766}',
       '.bh-acts .vc-b.done{background:#1d2a1a;border-color:#3d5a35;color:#B9E3A4;font-weight:700}',
-      '.bh-load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#C9B489;font-size:13px;letter-spacing:.3px}',
+      '.bh-load{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center;color:#C9B489;font-size:13px;letter-spacing:.3px}',
       '.bh-tag{position:absolute;top:calc(52px + env(safe-area-inset-top,0px));right:12px;font-size:10.5px;color:#8E7C57;border:1px solid #3b3122;border-radius:9px;padding:3px 7px;background:rgba(10,8,4,.7)}'
     ].join('\n');
     (document.head || document.documentElement).appendChild(s);
@@ -384,6 +384,7 @@
     buildDom();
     document.body.classList.add('bhopen');
     st.open = true;
+    try { console.log('[bh] open id=' + (tre && tre.id)); } catch (e) {}
     var cv = document.getElementById('bhcv');
     var load = document.getElementById('bh-load');
     var cap = document.getElementById('bh-cap');
@@ -417,6 +418,26 @@
       cancelAnimationFrame(st.raf);
       st.raf = requestAnimationFrame(loop);
     };
+    // حارس: لو البانل اتفتح بلا حجم (WebView قديم / CSS مش مدعوم) نبان على الشاشة بدل صفحة ساكنة
+    setTimeout(function () {
+      var d = st.el;
+      if (!d) return;
+      var h = d.offsetHeight, w = d.offsetWidth;
+      try { console.log('[bh] size ' + w + 'x' + h + ' gl=' + !!st.gl + ' ok=' + !!st.ok); } catch (e) {}
+      if (!w || !h) {
+        d.style.top = '0'; d.style.left = '0'; d.style.right = '0'; d.style.bottom = '0';
+        d.style.width = '100%'; d.style.height = '100%';
+        if (load) { load.style.display = 'flex'; load.textContent = 'الموديل مش قادر يفتح على الجهاز ده (البانل بلا حجم).'; }
+        var fix = document.getElementById('bh-fix');
+        if (!fix) {
+          fix = document.createElement('div');
+          fix.id = 'bh-fix';
+          fix.setAttribute('style', 'position:fixed;top:0;left:0;right:0;bottom:0;z-index:9999;background:#0b0b0d;color:#E8D9AE;font-family:inherit;font-size:14px;line-height:1.8;padding:24px;display:flex;align-items:center;justify-content:center;text-align:center');
+          fix.textContent = 'موديل أفق الحدث مش قادر يفتح على الجهاز ده. جرّب تحديث تطبيق WebView من المتجر.';
+          document.body.appendChild(fix);
+        }
+      }
+    }, 260);
     setTimeout(go, 60);
   }
 
