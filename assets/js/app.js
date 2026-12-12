@@ -3275,7 +3275,7 @@
       '.bh-bot{position:absolute;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:11px 12px;border:1px solid #4a3d26;border-radius:16px;background:linear-gradient(180deg,rgba(26,19,11,.90),rgba(8,6,3,.94));backdrop-filter:blur(6px)}',
       '.bh-cap{color:#D9C8A2;font-size:12px;line-height:1.55;margin-bottom:9px}',
       '.bh-acts{display:flex;gap:7px}',
-      '.bh-acts .vc-b{flex:1 1 auto;padding:10px 6px;border-radius:11px;border:1px solid #3b3122;background:#171208;color:#E8D9AE;font-family:inherit;font-size:12px;text-align:center}',
+      '.bh-acts .vc-b{flex:1 1 auto;padding:10px 4px;border-radius:11px;border:1px solid #3b3122;background:#171208;color:#E8D9AE;font-family:inherit;font-size:11px;text-align:center;text-decoration:none;display:block;line-height:1.3}',
       '.bh-acts .vc-b.main{background:linear-gradient(180deg,#E8C766,#C9A438);color:#1a1408;font-weight:700;border-color:#E8C766}',
       '.bh-acts .vc-b.done{background:#1d2a1a;border-color:#3d5a35;color:#B9E3A4;font-weight:700}',
       '.bh-load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#C9B489;font-size:13px;letter-spacing:.3px}',
@@ -3298,10 +3298,11 @@
       + '<div class="bh-load" id="bh-load">بجهّز الموديل…</div>'
       + '<div class="bh-top"><div class="bh-ttl"><b>أفق الحدث</b>الثقب الأسود يلوي ضوء ما خلفه</div>'
       + '<button class="bh-x" id="bh-x" type="button" aria-label="إغلاق">\u2715</button></div>'
-      + '<div class="bh-tag">موديل \u0663D \u00b7 شيدر</div>'
+      + '<div class="bh-tag">موديل ثلاثي الأبعاد \u00b7 شيدر</div>'
       + '<div class="bh-bot"><div class="bh-cap" id="bh-cap"></div>'
       + '<div class="bh-acts"><button class="vc-b main" id="bh-claim" type="button">خد الإنجاز</button>'
-      + '<button class="vc-b" id="bh-play" type="button">الفيديو</button></div></div>';
+      + '<button class="vc-b" id="bh-play" type="button">الفيديو</button>'
+      + '<a class="vc-b" id="bh-src" href="#" target="_blank" rel="noopener" style="display:none">المصدر العلمي</a></div></div>';
     document.body.appendChild(d);
     st.el = d;
     d.querySelector('#bh-x').onclick = function () { close(); };
@@ -3353,6 +3354,11 @@
     var cv = document.getElementById('bhcv');
     var load = document.getElementById('bh-load');
     var cap = document.getElementById('bh-cap');
+    var src = document.getElementById('bh-src');
+    if (src) {
+      var su = tre && tre.place_source && /^https:\/\//.test(tre.place_source.url) ? tre.place_source.url : '';
+      if (su) { src.href = su; src.style.display = ''; } else { src.style.display = 'none'; }
+    }
     if (cap) cap.textContent = (tre && tre.quote) ? ('\u00ab' + tre.quote + '\u00bb') : '';
     paintClaim();
     if (load) { load.textContent = 'بجهّز الموديل\u2026'; load.style.display = 'flex'; }
