@@ -2802,14 +2802,15 @@
     if (!box || !TRE) return;
     var vis = visibleTreasures(), got = 0;
     vis.forEach(function (t) { if (achState[t.achievement.id]) got++; });
-    tEl('cab-sub').textContent = ar(got) + ' / ' + ar(vis.length);
+    tEl('cab-sub').textContent = 'فتحت ' + ar(got) + ' من ' + ar(vis.length);
     var h = '';
     vis.forEach(function (t) {
       var done = !!achState[t.achievement.id];
       h += '<button class="cab-card' + (done ? ' on' : '') + '" data-tre="' + esc(t.id) + '">';
       h += '<span class="cab-med">' + (done ? treIcon(t) : '\uD83D\uDD12') + '</span>';
       h += '<span class="cab-tx"><b>' + esc(done ? t.achievement.title : 'كنز مستخبي على ' + bodyName(t.body)) + '</b>';
-      h += '<i>' + esc(done ? t.achievement.desc : 'فيه حاجة مستنية على ' + bodyName(t.body) + ' — دوّر عليها') + '</i></span>';
+      var sub = done ? t.achievement.desc : (t.riddle || ('فيه حاجة مستنية على ' + bodyName(t.body) + ' — دوّر عليها'));
+      h += '<i>' + esc(sub) + '</i></span>';
       h += '</button>';
     });
     box.innerHTML = h;
