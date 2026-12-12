@@ -148,12 +148,12 @@
       '  float lam = clamp(dot(N, L), 0.0, 1.0);',
       '  float fres = pow(1.0 - clamp(dot(N, V), 0.0, 1.0), 2.6);',  // حافة الضباب
       '  float band = 0.5 + 0.5 * sin(vP.y * 5.0 + vP.x * 1.7);',     // تدرّجات خفيفة
-      '  vec3 surf = mix(vec3(0.42, 0.26, 0.10), vec3(0.62, 0.42, 0.18), band * 0.35);',
-      '  vec3 haze = vec3(0.98, 0.80, 0.42);',                        // ضباب تيتان البرتقالي
-      '  vec3 col = mix(surf * (0.30 + 0.85 * lam), haze, clamp(fres * 1.25 + 0.18, 0.0, 0.92));',
-      '  col += haze * pow(clamp(dot(N, V), 0.0, 1.0), 1.6) * 0.10;',
-      '  float edge = smoothstep(0.0, 0.08, dot(N, V));',
-      '  gl_FragColor = vec4(col * edge, 1.0);',
+      '  vec3 surf = mix(vec3(0.86, 0.70, 0.34), vec3(0.97, 0.87, 0.55), band * 0.28);',
+      '  vec3 haze = vec3(1.0, 0.90, 0.62);',                         // ضباب تيتان الفاتح
+      '  vec3 col = mix(surf * (0.55 + 0.70 * lam), haze, clamp(fres * 0.95 + 0.10, 0.0, 0.85));',
+      '  col += haze * pow(clamp(dot(N, V), 0.0, 1.0), 1.4) * 0.12;',
+      '  float a = smoothstep(0.0, 0.34, dot(N, V));',                 // الحافة بتدوب في السواد
+      '  gl_FragColor = vec4(col, a);',
       '}'
     ].join('\n');
     var GLOBE_VERT = [
@@ -167,8 +167,21 @@
       '}'
     ].join('\n');
     var gs = new T.SphereGeometry(1.0, 96, 64);
-    var gm = new T.ShaderMaterial({ uniforms: { uT: { value: 0 } }, vertexShader: GLOBE_VERT, fragmentShader: GLOBE_FRAG });
+    var gm = new T.ShaderMaterial({ uniforms: { uT: { value: 0 } }, vertexShader: GLOBE_VERT, fragmentShader: GLOBE_FRAG, transparent: true, depthWrite: false });
     var globe = new T.Mesh(gs, gm);
+    // هالة واسعة بتدوب في السواد
+    var gc = document.createElement('canvas'); gc.width = gc.height = 256;
+    var gx = gc.getContext('2d');
+    var gr = gx.createRadialGradient(128, 128, 40, 128, 128, 128);
+    gr.addColorStop(0.00, 'rgba(255,226,150,0.55)');
+    gr.addColorStop(0.45, 'rgba(255,196,96,0.26)');
+    gr.addColorStop(0.75, 'rgba(255,170,60,0.09)');
+    gr.addColorStop(1.00, 'rgba(255,160,50,0.0)');
+    gx.fillStyle = gr; gx.fillRect(0, 0, 256, 256);
+    var gt = new T.CanvasTexture(gc);
+    var glow = new T.Sprite(new T.SpriteMaterial({ map: gt, transparent: true, blending: T.AdditiveBlending, depthWrite: false, depthTest: false }));
+    glow.scale.set(3.9, 3.9, 1); glow.position.set(0, 0, -0.6);
+    sc.add(glow);
     sc.add(globe);
     st.globe = globe;
     var sp2 = new T.BufferGeometry(), pp = [];
@@ -202,7 +215,7 @@
   function render(t) {
     if (!st.globe) return;
     st.globe.rotation.y = t * 0.12;
-    st.cam.position.set(0, 0, 5.15);
+    st.cam.position.set(0, 0, 4.0);
     st.cam.lookAt(0, 0, 0);
     st.r.render(st.sc, st.cam);
   }
