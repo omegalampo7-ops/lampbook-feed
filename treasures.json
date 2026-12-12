@@ -416,6 +416,125 @@
    "bound_at": null,
    "riddle": "مفيش حاجة بتخرج منه، ولا حتى الضوء — ومع كده شكله حلقة من نور",
    "t": 14
+  },
+  {
+   "id": "mercury-craters",
+   "title": "سطح عطارد بالفوهات",
+   "icon": "crater",
+   "body": "mercury",
+   "lat": 30.5,
+   "lon": -189.8,
+   "place": "سطح عطارد — أكتر سطح في المجموعة الشمسية مليان فوهات",
+   "place_source": {
+    "name": "NASA — Mercury Facts",
+    "url": "https://science.nasa.gov/mercury/facts/"
+   },
+   "achievement": {
+    "id": "ach-mercury-craters",
+    "title": "سطح عطارد بالفوهات",
+    "desc": "شفت سطح عطارد عن قرب — كوكب صغير، فوهات فوق فوهات، ومن غير غلاف جوي يحميه."
+   },
+   "match": [
+    "عطارد",
+    "فوهات"
+   ],
+   "videoId": "umyrjC1JItQ",
+   "quote": null,
+   "quote_source": null,
+   "bound_at": null,
+   "riddle": "أصغر كوكب، وأكتر سطح اتضرب بالحجارة — ومفيش هوا يحمي حاجة",
+   "t": 1,
+   "where": "على سطح عطارد"
+  },
+  {
+   "id": "octopus-three-hearts",
+   "title": "الأخطبوط بثلاث قلوب",
+   "icon": "fish",
+   "body": "earth",
+   "lat": 0.0,
+   "lon": -160.0,
+   "place": "المحيط الهادي — الأخطبوط بثلاث قلوب ودم أزرق",
+   "place_source": {
+    "name": "NOAA Ocean Service — Octopus facts",
+    "url": "https://oceanservice.noaa.gov/facts/octopus.html"
+   },
+   "achievement": {
+    "id": "ach-octopus-three-hearts",
+    "title": "الأخطبوط بثلاث قلوب",
+    "desc": "ثلاث قلوب: واحد بيضخ الدم للخياشيم واتنين للجسم، والدم أزرق لأنه بيحمل نحاس مش حديد."
+   },
+   "match": [
+    "أخطبوط",
+    "محيط",
+    "قلوب"
+   ],
+   "videoId": "m5BQDIFbE5Y",
+   "quote": null,
+   "quote_source": null,
+   "bound_at": null,
+   "riddle": "مخلوق بثلاث قلوب ودم أزرق — وبيغيّر لونه في لمح البصر",
+   "t": 4,
+   "where": "في أعماق المحيط"
+  },
+  {
+   "id": "venera-7",
+   "title": "كبسولة فينيرا ٧",
+   "icon": "storm",
+   "body": "venus",
+   "lat": 0.0,
+   "lon": 0.0,
+   "place": "سطح الزهرة — أول مسبار يبعت بيانات من كوكب تاني",
+   "place_source": {
+    "name": "NASA — Venera 7",
+    "url": "https://science.nasa.gov/venus/exploration/"
+   },
+   "achievement": {
+    "id": "ach-venera-7",
+    "title": "كبسولة فينيرا ٧",
+    "desc": "فينيرا ٧ نزلت على الزهرة سنة ١٩٧٠ وبعتت بيانات من السطح — أول مرة في التاريخ."
+   },
+   "match": [
+    "الزهرة",
+    "فينيرا",
+    "مسبار"
+   ],
+   "videoId": "f-rVU6_jqmo",
+   "quote": null,
+   "quote_source": null,
+   "bound_at": null,
+   "riddle": "أول حاجة صنعها الإنسان تنزل على كوكب تاني وتكلّمنا منه",
+   "t": 1,
+   "where": "على سطح الزهرة"
+  },
+  {
+   "id": "deep-dandelion",
+   "title": "مستعمرة هندباء الأعماق",
+   "icon": "fish",
+   "body": "earth",
+   "lat": 0.0,
+   "lon": -140.0,
+   "place": "أعماق المحيط — مستعمرة كائنات صغيرة بتعيش كجسم واحد",
+   "place_source": {
+    "name": "NOAA Ocean Exploration",
+    "url": "https://oceanexplorer.noaa.gov/"
+   },
+   "achievement": {
+    "id": "ach-deep-dandelion",
+    "title": "مستعمرة هندباء الأعماق",
+    "desc": "في الضلمة الكاملة، مستعمرة من كائنات دقيقة بتتحرك وتصطاد كأنها كائن واحد."
+   },
+   "match": [
+    "أعماق",
+    "هندباء",
+    "محيط"
+   ],
+   "videoId": "Y5dxbbJwOjM",
+   "quote": null,
+   "quote_source": null,
+   "bound_at": null,
+   "riddle": "مش كائن واحد — مستعمرة، وبتعيش في مكان ما شافش نور ولا مرة",
+   "t": 1,
+   "where": "في أعماق المحيط"
   }
  ]
 }
