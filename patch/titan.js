@@ -174,6 +174,79 @@
   };
 
 
+  /* ===== البقعة الشمسية: سطح الشمس الذهبي ببقع غامقة (فريم NHK7f1Yj_pA @0:08) ===== */
+  MODELS.spots = {
+    title: 'بحر كراكن', sub: 'بقعة شمسية — غاز بارد على سطح الشمس',
+    build: function (sc, st) {
+      sc.fog = null;
+      if (st.hemi) { st.hemi.intensity = 0.0; }
+      if (st.sun) { st.sun.intensity = 0.0; }
+      var uni = { uT: { value: 0 } };
+      var mat = new T.ShaderMaterial({
+        uniforms: uni,
+        vertexShader: [
+          'varying vec2 vUv; varying vec3 vN;',
+          'void main(){ vUv = uv; vN = normalize(normalMatrix * normal);',
+          '  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }'
+        ].join('\n'),
+        fragmentShader: [
+          'precision highp float;',
+          'varying vec2 vUv; varying vec3 vN; uniform float uT;',
+          'float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
+          'float vn(vec2 p){',
+          '  vec2 i = floor(p), f = fract(p);',
+          '  vec2 u = f * f * (3.0 - 2.0 * f);',
+          '  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),',
+          '             mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);',
+          '}',
+          'float fbm(vec2 p){ float v = 0.0, a = 0.5;',
+          '  for (int k = 0; k < 5; k++) { v += a * vn(p); p *= 2.03; a *= 0.5; } return v; }',
+          'void main(){',
+          '  vec2 q = vUv * vec2(26.0, 13.0);',
+          '  float n1 = fbm(q + vec2(uT * 0.05, uT * 0.03));',
+          '  float n2 = fbm(q * 3.1 - vec2(uT * 0.09, uT * 0.02));',
+          '  float n3 = fbm(vUv * vec2(120.0, 60.0) + vec2(uT * 0.03, 0.0));',
+          '  float f = n1 * 0.40 + n2 * 0.34 + n3 * 0.36;',
+          '  float grain = smoothstep(0.34, 0.74, f);',
+          '  vec3 col = mix(vec3(0.13, 0.02, 0.0), vec3(0.85, 0.40, 0.03), grain);',
+          '  col = mix(col, vec3(1.0, 0.86, 0.50), smoothstep(0.62, 0.94, f) * 0.9);',
+          '  col = mix(col, vec3(0.06, 0.01, 0.0), smoothstep(0.40, 0.12, f) * 0.75);',
+          '  vec2 sv = vN.xy;',
+          '  vec3 spots[3];',
+          '  spots[0] = vec3(0.30, -0.26, 0.135);',
+          '  spots[1] = vec3(0.10, 0.06, 0.062);',
+          '  spots[2] = vec3(-0.46, 0.30, 0.075);',
+          '  for (int s = 0; s < 3; s++) {',
+          '    vec2 dv = sv - spots[s].xy;',
+          '    float ang = atan(dv.y, dv.x);',
+          '    float rr = spots[s].z * (1.0 + 0.09 * sin(ang * 3.0 + 1.0) + 0.06 * sin(ang * 5.0 + 2.0) + 0.04 * sin(ang * 9.0 + 5.0));',
+          '    float d = length(dv) / rr;',
+          '    float streak = 0.60 + 0.40 * sin(ang * 21.0 + f * 7.0);',
+          '    float core = 1.0 - smoothstep(0.40, 0.60, d);',
+          '    float pen = (1.0 - smoothstep(0.60, 1.0, d)) * (1.0 - core);',
+          '    col *= (1.0 - core * 0.92);',
+          '    col = mix(col, vec3(0.16, 0.05, 0.01) * streak, pen * 0.80);',
+          '    float fac = smoothstep(1.0, 1.14, d) * (1.0 - smoothstep(1.14, 1.45, d));',
+          '    col += vec3(1.0, 0.80, 0.34) * fac * 0.45;',
+          '  }',
+          '  float fd = length(sv - vec2(0.02, 0.20));',
+          '  col += vec3(1.0, 0.97, 0.85) * exp(-fd * 34.0) * 1.9;',
+          '  col += vec3(1.0, 0.74, 0.30) * exp(-fd * 8.0) * 0.40;',
+          '  gl_FragColor = vec4(col, 1.0);',
+          '}'
+        ].join('\n')
+      });
+      var sun = new T.Mesh(new T.SphereGeometry(5, 64, 48), mat);
+      sc.add(sun);
+      st.spotsUni = uni;
+    },
+    tick: function (t, st) {
+      if (st.spotsUni) st.spotsUni.uT.value = t;
+      st.cam.position.set(0.5, 0.7, 10.6);
+      st.cam.lookAt(0, 0, 0);
+    }
+  };
+
   /* ===== أوروبا: سهل جليد واسع، شق عميق متعرّج شاقّه، والكاميرا عالية بميل ~٤٠° (فريم Q7V__LGJ3zA) ===== */
   MODELS.europa = {
     title: 'أوروبا', sub: 'صدع في جليد الماء — الأوكسجين بيطلع من تفكيكه',
