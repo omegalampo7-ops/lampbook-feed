@@ -8,7 +8,12 @@ cp -r assets dist
 LB_SRC="$PWD/assets" LB_ROOT="$PWD/dist" python3 patch/apply.py
 python3 patch/arabic_digits.py dist/js/content.js dist/js/app.js
 cp patch/topics.js dist/js/topics.js
-cp app/feed.js dist/js/feed.js
+python3 - <<'PYF'
+import json
+d = json.load(open('feed.json', encoding='utf-8'))
+open('dist/js/feed.js', 'w', encoding='utf-8').write('window.LBFEED=' + json.dumps(d, ensure_ascii=False, separators=(',', ':')) + ';')
+print('feed baked:', d['count'], 'videos')
+PYF
 python3 - <<'PY'
 import json
 d = json.load(open('treasures.json', encoding='utf-8'))

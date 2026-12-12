@@ -141,9 +141,9 @@
     '  float rn = clamp(L.r, 0.0, 1.0), rad = mix(uIn, uOut, rn), az = (L.g - 0.5) * 6.2831853;',
     '  vec3 p = vec3(rad * cos(az), 0.0, rad * sin(az));',
     '  vec3 skyc = sky(bend(dir, b)) * lit;',
-    '  vec3 col = mix(skyc, discCol(rn, rad, az, p) * lit, cov);',
+    '  vec3 col = mix(skyc, discCol(rn, rad, az, p), cov);',
     '  float ring = exp(-pow((b - BC) / 0.042, 2.0));',
-    '  col += vec3(0.94, 0.97, 1.0) * ring * 1.05;',
+    '  col += vec3(0.94, 0.97, 1.0) * ring * 1.05 * (1.0 - cov);',
     '  col += vec3(0.60, 0.74, 0.95) * exp(-pow((b - BC) / 0.75, 2.0)) * 0.13 * lit;',
     '  col = vec3(1.0) - exp(-col * 1.55);',
     '  col = pow(col, vec3(0.86));',
@@ -160,16 +160,16 @@
 
   // هندسة المشهد: كاميرا ثابتة، القرص من ٣ لـ ١٣ نصف قطر شفارتزشيلد
   var CAM = (function () {
-    var D = 20.0, el = 8.0 * Math.PI / 180;
+    var D = 20.0, el = 5.0 * Math.PI / 180;
     var pos = [0, Math.sin(el) * D, Math.cos(el) * D];
     var L = Math.hypot(pos[1], pos[2]);
     var f = [-pos[0] / L, -pos[1] / L, -pos[2] / L];
     var r = [-f[2], 0, f[0]]; var rl = Math.hypot(r[0], r[2]); r = [r[0] / rl, 0, r[2] / rl];
     var u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]];
-    var pit = -3.0 * Math.PI / 180, cp = Math.cos(pit), sp = Math.sin(pit);
+    var pit = -1.0 * Math.PI / 180, cp = Math.cos(pit), sp = Math.sin(pit);
     var f2 = [f[0] * cp + u[0] * sp, f[1] * cp + u[1] * sp, f[2] * cp + u[2] * sp];
     var u2 = [u[0] * cp - f[0] * sp, u[1] * cp - f[1] * sp, u[2] * cp - f[2] * sp];
-    return { pos: pos, r: r, u: u2, f: f2, tan: Math.tan(26 * Math.PI / 180), din: 3.0, dout: 12.0 };
+    return { pos: pos, r: r, u: u2, f: f2, tan: Math.tan(19 * Math.PI / 180), din: 3.0, dout: 12.0 };
   })();
 
   function glInit(cv) {

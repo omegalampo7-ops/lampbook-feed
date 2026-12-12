@@ -23,6 +23,8 @@
     if (!t || !t.videoId) return false;
     // كنز الموديل ما يظهرش في نسخة قديمة من التطبيق مفيهاش كود الموديل
     if (t.model && !window['open_' + t.model]) return false;
+    // الإنجاز اللي المستخدم خده ما يختفيش لو الفيديو خرج من آخر ١٥ فيديو في الفيد
+    if (t.achievement && achState && achState[t.achievement.id]) return true;
     return !!videoById(t.videoId);
   }
   function visibleTreasures() {
