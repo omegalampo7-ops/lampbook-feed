@@ -148,9 +148,14 @@ bmeta = '<div id="bmeta"></div>'
 h = once(h, 'id="bvideo"', bmeta, bmeta + '\n  <div id="bvideo" class="bvideo" hidden></div>',
          'index.html: صف فيديو الجسم')
 
-h = once(h, 'js/titan.js', '<script src="js/app.js"></script>',
-         '<script src="js/numbers_ui.js"></script>\n<script src="js/bh.js"></script>\n<script src="js/titan.js"></script>\n<script src="js/app.js"></script>',
-         'index.html: سكربتات الموديلات (numbers_ui/bh/titan) قبل app.js')
+# كل وسم بيتفحص لوحده: علامة واحدة (titan) كانت بتخلّي الحقن يتخطى لو titan موجود وnumbers_ui ناقص
+for _tag in ('numbers_ui', 'bh', 'titan'):
+    if 'js/%s.js' % _tag in h:
+        continue
+    _a = '<script src="js/app.js"></script>'
+    if _a not in h:
+        raise PatchError('index.html: مش لاقي وسم app.js — سكربت %s مش هيتحط.' % _tag)
+    h = h.replace(_a, '<script src="js/%s.js"></script>\n' % _tag + _a, 1)
 
 h = once(h, 'js/feed.js', '<script src="js/app.js"></script>',
          '<script src="js/feed.js"></script>\n<script src="js/topics.js"></script>\n<script src="js/treasures.js"></script>\n<script src="js/apps.js"></script>\n<script src="js/surface.js"></script>\n<script src="js/app.js"></script>',

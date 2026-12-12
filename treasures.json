@@ -28,7 +28,8 @@
    "bound_at": "2026-12-12T04:52:49+00:00",
    "quote_source": "transcript",
    "riddle": "حاجة البشر سابوها وهي لسه شغالة",
-   "t": 8
+   "t": 8,
+   "model": "candle"
   },
   {
    "id": "europa-ocean",
@@ -58,7 +59,8 @@
    "quote_source": "transcript",
    "bound_at": null,
    "riddle": "بحر كامل تحت قشرة متجمّدة — والسماء فوقه مفيهاش هواء",
-   "t": 0
+   "t": 0,
+   "model": "europa"
   },
   {
    "id": "pacific-oxygen",
@@ -87,7 +89,8 @@
    "quote_source": "transcript",
    "bound_at": null,
    "riddle": "نفس واحد من كل تلاتة بيطلع من مكان واحد في البحر",
-   "t": 25
+   "t": 25,
+   "model": "oxygen"
   },
   {
    "id": "titan-lake",
@@ -117,7 +120,8 @@
    "quote_source": "transcript",
    "bound_at": null,
    "riddle": "حاجة سائلة في مكان مش المفروض يكون فيه سائل",
-   "t": 6
+   "t": 6,
+   "model": "titan"
   },
   {
    "id": "io-tvashtar",
@@ -205,7 +209,8 @@
    "quote_source": "transcript",
    "bound_at": null,
    "riddle": "أكبر حفرة على أقرب جسم للشمس",
-   "t": 7
+   "t": 7,
+   "model": "mercury"
   },
   {
    "id": "jupiter-grs",
@@ -378,7 +383,8 @@
    "quote_source": "transcript",
    "bound_at": null,
    "riddle": "بقع سودا على ألمع حاجة في السما",
-   "t": 8
+   "t": 8,
+   "model": "spots"
   }
  ]
 }
