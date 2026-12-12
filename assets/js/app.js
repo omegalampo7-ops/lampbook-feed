@@ -2591,7 +2591,7 @@
   function fillLight() {
     if (tLight) return tLight;
     if (!scene) return null;
-    tLight = new THREE.PointLight(0xffe9c4, 0, 0, 2);
+    tLight = new THREE.PointLight(0xffffff, 0, 0, 2);
     scene.add(tLight);
     return tLight;
   }
@@ -2605,7 +2605,7 @@
     var fl = fillLight();
     var tOpen = document.body.classList.contains('treasure');
     if (fl) {
-      fl.intensity = tOpen ? 2.1 : 0;
+      fl.intensity = tOpen ? 0.5 : 0;
       if (tOpen) { fl.position.copy(camera.position); fl.distance = Math.max(1e-4, camR * 1.5); }
     }
 
