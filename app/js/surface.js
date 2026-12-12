@@ -1,149 +1,118 @@
 /* LampBook 2.9 — «وضع السطح»: التكبير من المدار لحد المليمتر.
-   التفاصيل تحت كيلومتر مولّدة إجرائياً على الجهاز (مفيش صور حقيقية بالمقياس ده)،
-   ومكتوب على الشاشة. الأرقام في شريط المقياس حقيقية: عرض اللي على الشاشة بالأمتار. */
+   السطح بيتحسب في شيدر على الـGPU: تدرّج كبير بـfBm، حصى بـWorley (cellular)،
+   وفوهات بتوزيع شبه-Poisson — مفيش شبكة تكرار. التفاصيل مولّدة ومكتوب على الشاشة. */
 (function () {
   var ARD = '٠١٢٣٤٥٦٧٨٩';
   function ar(s) { return String(s).replace(/[0-9]/g, function (d) { return ARD[+d]; }); }
 
   var PAL = {
-    rock:  { base: [136, 134, 128], dark: [84, 82, 78], light: [192, 189, 180] },
-    sand:  { base: [176, 126, 86],  dark: [112, 74, 48], light: [220, 180, 134] },
-    water: { base: [24, 70, 102],   dark: [10, 42, 68],  light: [96, 158, 184] },
-    ice:   { base: [204, 214, 222], dark: [154, 172, 188], light: [242, 248, 252] }
+    rock:  [[0.50, 0.495, 0.475], [0.20, 0.196, 0.188], [0.80, 0.79, 0.76]],
+    sand:  [[0.68, 0.48, 0.33], [0.34, 0.22, 0.14], [0.88, 0.70, 0.50]],
+    water: [[0.10, 0.29, 0.42], [0.03, 0.13, 0.22], [0.42, 0.66, 0.76]],
+    ice:   [[0.79, 0.83, 0.86], [0.55, 0.64, 0.70], [0.96, 0.98, 1.0]]
   };
   var KIND = {
     moon: 'rock', mercury: 'rock', ceres: 'rock', callisto: 'rock',
     venus: 'sand', mars: 'sand', io: 'sand', titan: 'sand',
     earth: 'water', europa: 'ice', ganymede: 'ice', triton: 'ice', pluto: 'ice'
   };
-  // metres each tile covers, finest first: 1 cm … 10 km
-  var COV = [0.01, 0.1, 1, 10, 100, 1000, 10000];
-  var RADF = [0.011, 0.015, 0.021, 0.030, 0.042, 0.058, 0.078];   // feature radius as a share of the tile
-  var NUM  = [430, 330, 240, 170, 110, 62, 30];
-  var WMIN = 0.02, WMAX = 60000;
-  var ENTER_M = 200000, EXIT_W = 150000;
-  var S = 192;
+  var WMIN = 0.02, WMAX = 60000, ENTER_M = 200000, EXIT_W = 150000;
 
-  var ov, cv, cx, elName, elScale, btnBack;
+  var ov, cv, gl, prog, U = {}, elName, elScale, btnBack;
   var on = false, blending = false, blendT0 = 0, W = 20000, Wt = 20000, jumping = false, lastT = 0;
-  var kind = 'rock', bodyName = '', lastFrame = 0, anchor = 0.37, drift = 0;
-  var tiles = {}, CW = 1, CH = 1, DPR = 1;
+  var kind = 'rock', bodyName = '', dirty = true, lastDraw = 0, frames = 0, CW = 1, CH = 1;
 
-  /* ---------- noise ---------- */
-  function hash2(x, y, s) {
-    var h = (x | 0) * 374761393 + (y | 0) * 668265263 + (s | 0) * 1274126177;
-    h = (h ^ (h >> 13)) * 1274126177;
-    h = h ^ (h >> 16);
-    return (h >>> 0) / 4294967296;
-  }
-  function pnoise(x, y, per, s) {
-    var xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
-    var u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
-    var x0 = ((xi % per) + per) % per, y0 = ((yi % per) + per) % per;
-    var x1 = (x0 + 1) % per, y1 = (y0 + 1) % per;
-    var a = hash2(x0, y0, s), b = hash2(x1, y0, s), c = hash2(x0, y1, s), d = hash2(x1, y1, s);
-    return a * (1 - u) * (1 - v) + b * u * (1 - v) + c * (1 - u) * v + d * u * v;
-  }
-  function fbm(x, y, per, s, oct) {
-    var v = 0, amp = 0.5, f = 1, nrm = 0;
-    for (var i = 0; i < oct; i++) { v += amp * pnoise(x * f, y * f, per * f, s + i * 17); nrm += amp; amp *= 0.5; f *= 2; }
-    return v / nrm;
-  }
-  function mulberry(a) {
-    return function () {
-      a |= 0; a = (a + 0x6D2B79F5) | 0;
-      var t = Math.imul(a ^ (a >>> 15), 1 | a);
-      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
-  }
+  var VERT = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+  var FRAG = [
+    'precision highp float;',
+    'uniform vec2 uRes;uniform float uW;uniform float uT;uniform int uKind;',
+    'uniform vec3 uBase;uniform vec3 uDark;uniform vec3 uLight;',
+    'float h21(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
+    'vec2 h22(vec2 p){return fract(sin(vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3))))*43758.5453);}',
+    'float h31(vec3 p){p=fract(p*0.3183099+vec3(0.11,0.23,0.37));p*=17.0;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}',
+    'float vn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.0-2.0*f);',
+    ' float a=h31(i),b=h31(i+vec3(1,0,0)),c=h31(i+vec3(0,1,0)),d=h31(i+vec3(1,1,0));',
+    ' float e=h31(i+vec3(0,0,1)),g=h31(i+vec3(1,0,1)),k=h31(i+vec3(0,1,1)),l=h31(i+vec3(1,1,1));',
+    ' return mix(mix(mix(a,b,f.x),mix(c,d,f.x),f.y),mix(mix(e,g,f.x),mix(k,l,f.x),f.y),f.z);}',
+    'float fbm(vec3 p){float v=0.0,a=0.55;for(int i=0;i<3;i++){v+=a*vn(p);p*=2.13;a*=0.5;}return v;}',
+    // Worley: خلايا وحواف — دي اللي بتطلّع شكل الحصى
+    'float worley(vec2 p){vec2 n=floor(p),f=fract(p);float d=1e9;',
+    ' for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 g=vec2(float(i),float(j));vec2 o=h22(n+g);vec2 r=g+o-f;d=min(d,dot(r,r));}',
+    ' return sqrt(d);}',
+    // حصاة: مسافة ناعمة + ارتفاع مختلف لكل خلية، عشان متبقاش حقل بلورات متساوي
+    'float grain(vec2 p){vec2 n=floor(p),f=fract(p);float best=1e9,bh=0.5;',
+    ' for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 g=vec2(float(i),float(j));vec2 o=h22(n+g);vec2 r=g+o-f;',
+    '  float dd=dot(r,r);if(dd<best){best=dd;bh=h21(n+g+5.0);}}',
+    ' float d=sqrt(best);',
+    ' return (1.0-smoothstep(0.05,0.92,d))*(0.35+bh*0.95);}',
+    // فوهات: مركز جوّا الخلية (شبه-Poisson) + قاع مقعّر + حافة مرتفعة
+    'float craters(vec2 p){vec2 n=floor(p),f=fract(p);float h=0.0;',
+    ' for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){',
+    '  vec2 g=vec2(float(i),float(j));vec2 c0=n+g;',
+    '  float skip=h21(c0+19.7);',
+    '  if(skip>0.72) continue;',                       // مش كل خلية فيها فوهة
+    '  vec2 o=h22(c0+7.3);',
+    '  float rad=0.10+pow(h21(c0+3.1),2.0)*0.42;',      // أحجام متباينة: كتير صغير وشوية كبير
+    '  vec2 c=g+vec2(0.15)+o*0.70;',
+    '  float d=length(f-c)/rad;',
+    '  float bowl=(d<1.0)?((d*d-1.0)*0.70):0.0;',
+    '  float rim=exp(-pow((d-0.96)/0.16,2.0))*0.13;',
+    '  h+=bowl+rim;}',
+    ' return h;}',
+    'float H(vec2 q){',
+    ' float depth=clamp(log2(20000.0/max(uW,0.001))/6.0,0.0,1.0);',   // 0 = من المدار، 1 = عند المليمتر
+    ' float big=fbm(vec3(q*0.45,uW*0.0007+3.1));',
+    ' float cr=craters(q*0.30)*(1.0-depth*0.92);',
+    ' float mid=(1.0-worley(q*1.1))*0.045*depth;',
+    ' float rocks=grain(q*0.55)*0.12*depth;',
+    ' float grains=grain(q*1.75)*0.16*depth;',
+    ' return big*0.20+cr*0.95+mid+rocks+grains;}',
+    'void main(){',
+    ' vec2 uv=(gl_FragCoord.xy-0.5*uRes)/uRes.y;',
+    ' vec2 q=uv*13.0;',
+    ' float e=0.045;',
+    ' float h0=H(q),hx=H(q+vec2(e,0.0)),hy=H(q+vec2(0.0,e));',
+    ' vec3 nrm=normalize(vec3((h0-hx)/e,(h0-hy)/e,0.62));',
+    ' vec3 L=normalize(vec3(-0.80,0.36,0.48));',
+    ' float lit=clamp(dot(nrm,L),0.0,1.0);',
+    ' float ao=clamp(0.70+h0*0.75,0.0,1.0);',
+    ' float v=clamp(lit*0.62*ao+0.24,0.0,1.0);',
+    ' vec3 col=mix(uDark,uBase,smoothstep(0.02,0.62,v));',
+    ' col=mix(col,uLight,smoothstep(0.58,1.0,v));',
+    ' if(uKind==2){',
+    '  float rip=sin((uv.y*6.0+fbm(vec3(q*0.4,uT*0.25))*5.0)*6.2831+uT*0.8);',
+    '  col+=0.05*rip*vec3(0.65,0.85,1.0);',
+    ' }',
+    ' float vig=smoothstep(1.18,0.28,length(uv*vec2(0.62,1.0)));',
+    ' col*=mix(0.62,1.0,vig);',
+    ' gl_FragColor=vec4(col,1.0);',
+    '}'
+  ].join('\n');
 
-  /* ---------- tiles ---------- */
-  function makeTile(kd, lvl) {
-    var c = document.createElement('canvas');
-    c.width = c.height = S;
-    var g = c.getContext('2d'), pal = PAL[kd] || PAL.rock;
-    var seed = 1013 + lvl * 7717 + (kd === 'water' ? 31 : kd === 'sand' ? 61 : kd === 'ice' ? 97 : 11);
-    var per = 3 + lvl;
-    var img = g.createImageData(S, S), d = img.data;
-    for (var y = 0; y < S; y++) {
-      for (var x = 0; x < S; x++) {
-        var u = x / S * per, v = y / S * per;
-        var n = fbm(u, v, per, seed, 3);
-        var m = fbm(u * 2.7, v * 2.7, Math.max(2, Math.round(per * 2.7)), seed + 91, 2);
-        var t = n * 0.7 + m * 0.3;
-        var k = (t - 0.5) * 2;
-        var i4 = (y * S + x) * 4;
-        for (var ch = 0; ch < 3; ch++) {
-          var mid = pal.base[ch], lo = pal.dark[ch], hi = pal.light[ch];
-          d[i4 + ch] = k < 0 ? mid + (lo - mid) * (-k) : mid + (hi - mid) * k;
-        }
-        d[i4 + 3] = 255;
-      }
+  function initGL() {
+    var opts = { alpha: false, antialias: false, depth: false, preserveDrawingBuffer: true };
+    gl = cv.getContext('webgl2', opts) || cv.getContext('webgl', opts);
+    if (!gl) return false;
+    function sh(t, src) {
+      var s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.error('shader: ' + gl.getShaderInfoLog(s)); return null; }
+      return s;
     }
-    g.putImageData(img, 0, 0);
-    stamps(g, kd, lvl, seed);
-    return c;
-  }
-
-  function stamps(g, kd, lvl, seed) {
-    var rnd = mulberry(seed * 31 + 7), pal = PAL[kd] || PAL.rock, i;
-    function rgb(c, f) {
-      return 'rgb(' + Math.round(Math.min(255, c[0] * f)) + ',' + Math.round(Math.min(255, c[1] * f)) + ',' + Math.round(Math.min(255, c[2] * f)) + ')';
-    }
-    function blob(x, y, rx, ry, rot, fill, a) {
-      g.globalAlpha = a; g.fillStyle = fill;
-      for (var ox = -S; ox <= S; ox += S) {
-        for (var oy = -S; oy <= S; oy += S) {
-          var px = x + ox, py = y + oy;
-          if (px < -rx - 2 || px > S + rx + 2 || py < -ry - 2 || py > S + ry + 2) continue;
-          g.beginPath(); g.ellipse(px, py, rx, ry, rot, 0, 6.2832); g.fill();
-        }
-      }
-      g.globalAlpha = 1;
-    }
-    if (kd === 'water') {
-      for (i = 0; i < 24 + lvl * 8; i++) {
-        var bx = rnd() * S, by = rnd() * S, bl = S * (0.06 + rnd() * 0.3), bh = 0.6 + rnd() * (0.8 + lvl * 0.5);
-        blob(bx, by, bl / 2, bh, 0, rgb(pal.light, 0.95 + rnd() * 0.45), 0.05 + rnd() * 0.13);
-      }
-      for (i = 0; i < 14 + lvl * 6; i++) {
-        blob(rnd() * S, rnd() * S, 0.7 + rnd() * 1.8, 0.7 + rnd() * 1.8, 0, rgb(pal.light, 1.25), 0.10 + rnd() * 0.18);
-      }
-      return;
-    }
-    var rad = S * RADF[lvl], n = NUM[lvl];
-    if (lvl >= 4) {                                     // kilometres: craters — dark floor, lit rim on one side
-      for (i = 0; i < n; i++) {
-        var cr = rad * (0.5 + rnd() * 1.5), cxp = rnd() * S, cyp = rnd() * S, ro = rnd() * 3.14;
-        blob(cxp, cyp, cr, cr * (0.72 + rnd() * 0.4), ro, rgb(pal.dark, 0.80 + rnd() * 0.14), 0.30);
-        g.globalAlpha = 0.20 + rnd() * 0.12;
-        g.strokeStyle = rgb(pal.light, 1.08);
-        g.lineWidth = Math.max(0.8, cr * 0.10);
-        g.beginPath(); g.ellipse(cxp, cyp, cr, cr * (0.72 + rnd() * 0.4), ro, 0, 6.2832); g.stroke();
-        g.globalAlpha = 1;
-      }
-      for (i = 0; i < 5; i++) blob(rnd() * S, rnd() * S, rad * (1.6 + rnd() * 2), rad * (1.2 + rnd() * 1.6), rnd() * 3, rgb(pal.light, 1.0), 0.05 + rnd() * 0.05);
-      return;
-    }
-    // metres and below: stones and grains, each with a lit top edge and a shadow underneath
-    for (i = 0; i < n; i++) {
-      var r = rad * (0.45 + rnd() * 1.5), x = rnd() * S, y = rnd() * S;
-      var sq = 0.62 + rnd() * 0.5, rot = rnd() * 3.14;
-      blob(x + r * 0.22, y + r * 0.26, r, r * sq, rot, rgb(pal.dark, 0.62 + rnd() * 0.2), 0.42);      // shadow
-      blob(x, y, r * 0.94, r * sq * 0.94, rot, rgb(pal.base, 0.92 + rnd() * 0.2), 0.85);               // body
-      blob(x - r * 0.26, y - r * 0.30, r * 0.52, r * sq * 0.52, rot, rgb(pal.light, 1.08 + rnd() * 0.1), 0.55); // lit top
-      if (lvl <= 1) blob(x - r * 0.34, y - r * 0.38, r * 0.18, r * sq * 0.18, rot, '#fff', 0.30);       // spark
-    }
+    var vs = sh(gl.VERTEX_SHADER, VERT), fs = sh(gl.FRAGMENT_SHADER, FRAG);
+    if (!vs || !fs) return false;
+    prog = gl.createProgram(); gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { console.error('link: ' + gl.getProgramInfoLog(prog)); return false; }
+    gl.useProgram(prog);
+    var buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(prog, 'a');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    ['uRes', 'uW', 'uT', 'uKind', 'uBase', 'uDark', 'uLight'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+    return true;
   }
 
-  function tile(lvl) {
-    var key = kind + ':' + lvl;
-    if (!tiles[key]) tiles[key] = makeTile(kind, lvl);
-    return tiles[key];
-  }
-
-  /* ---------- DOM ---------- */
   var CSS = [
     '#surf{position:fixed;inset:0;z-index:46;opacity:0;pointer-events:none;background:#070605}',
     '#surf.on{pointer-events:auto}',
@@ -177,14 +146,20 @@
       '<div class="sf-hint">اسحب بإصبعين للتكبير والتصغير · ↩ ترجع للفضاء</div>' +
       '</div>';
     document.body.appendChild(ov);
-    cv = ov.querySelector('#surfcv'); cx = cv.getContext('2d');
+    cv = ov.querySelector('#surfcv');
     elName = ov.querySelector('#sf-nm'); elScale = ov.querySelector('#sf-len');
     btnBack = ov.querySelector('#sf-x');
+    if (!initGL()) console.error('lbSurface: no WebGL');
 
     btnBack.addEventListener('click', function (e) { e.stopPropagation(); close(); });
-    ov.querySelector('#sf-jump').addEventListener('click', function (e) {
-      e.stopPropagation(); jumping = true; Wt = WMIN;
-    });
+    ov.addEventListener('click', function (e) {
+      var t = e.target;
+      while (t && t !== ov) {
+        if (t.id === 'sf-jump') { e.stopPropagation(); jumping = true; Wt = WMIN; return; }
+        if (t.id === 'sf-x') { e.stopPropagation(); close(); return; }
+        t = t.parentNode;
+      }
+    }, false);
     function stop(e) { e.stopPropagation(); }
     ['pointerdown', 'pointerup', 'pointermove', 'click'].forEach(function (n) {
       ov.addEventListener(n, stop, { passive: true });
@@ -209,10 +184,11 @@
 
   function resize() {
     if (!cv) return;
-    DPR = Math.min(2, window.devicePixelRatio || 1);
     CW = cv.clientWidth || 1; CH = cv.clientHeight || 1;
-    cv.width = Math.round(CW * DPR); cv.height = Math.round(CH * DPR);
-    if (cx) cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    var dpr = Math.min(1.5, window.devicePixelRatio || 1);   // الشيدر لكل بكسل: منخفّضش الجودة على حساب السرعة
+    cv.width = Math.round(CW * dpr); cv.height = Math.round(CH * dpr);
+    if (gl) gl.viewport(0, 0, cv.width, cv.height);
+    dirty = true;
   }
 
   function zoom(f) {
@@ -231,7 +207,7 @@
     W = Wt = clampW(Math.max(1, o.altM) * 0.9);
     ov.style.opacity = '0';
     ov.classList.remove('on');
-    tile(5); tile(4);
+    dirty = true;
     elName.innerHTML = 'سطح ' + bodyName + '<i>وضع السطح — تكبير لحد المليمتر</i>';
   }
 
@@ -243,7 +219,6 @@
     if (window.lbSurfExit) { try { window.lbSurfExit(); } catch (e) {} }
   }
 
-  /* ---------- render ---------- */
   function fmt(m) {
     if (m >= 1000) return ar((m / 1000).toFixed(m >= 10000 ? 0 : 1)) + ' كم';
     if (m >= 1) return ar(m.toFixed(m >= 10 ? 0 : 1)) + ' م';
@@ -251,69 +226,26 @@
     return ar((m * 1000).toFixed(1)) + ' مم';
   }
 
-  function paint(now) {
-    if (!cx) return;
-    var target = W / 3, k = COV.length - 1, i;
-    for (i = 0; i < COV.length; i++) { if (COV[i] >= target) { k = i; break; } }
-    var f = 0;
-    if (k > 0 && target < COV[k]) {
-      f = Math.log(COV[k] / target) / Math.log(COV[k] / COV[k - 1]);
-      f = Math.max(0, Math.min(1, f));
-    }
+  function draw(now) {
+    if (!gl || !prog) return;
     var pal = PAL[kind] || PAL.rock;
-    cx.fillStyle = 'rgb(' + pal.base.join(',') + ')';
-    cx.fillRect(0, 0, CW, CH);
-
-    var sPx = CW / W;
-    function layer(lvl, mul) {
-      var t = tile(lvl), size = COV[lvl] * sPx;
-      if (size < 6) return;
-      cx.globalAlpha = mul;
-      var ox = ((anchor * COV[lvl] * sPx) % size + size) % size;
-      var oy = ((anchor * 1.7 * COV[lvl] * sPx + (kind === 'water' ? drift : 0)) % size + size) % size;
-      var j = 0, i2, xx, yy;
-      for (yy = -size + oy - size; yy < CH; yy += size, j++) {
-        i2 = 0;
-        for (xx = -size + ox - size; xx < CW; xx += size, i2++) {
-          // mirror alternate cells: kills the obvious grid repetition of one tile
-          cx.save();
-          cx.translate(xx + ((i2 & 1) ? size : 0), yy + ((j & 1) ? size : 0));
-          cx.scale((i2 & 1) ? -1 : 1, (j & 1) ? -1 : 1);
-          cx.drawImage(t, 0, 0, size, size);
-          cx.restore();
-        }
-      }
-      cx.globalAlpha = 1;
-    }
-    layer(k, 1);
-    if (f > 0.001 && k > 0) layer(k - 1, f);
-
-    if (kind === 'water') {
-      cx.globalAlpha = 0.13;
-      var gx = cx.createLinearGradient(0, 0, CW, CH);
-      gx.addColorStop(0, 'rgba(255,255,255,0)');
-      gx.addColorStop(Math.max(0.05, Math.min(0.95, 0.45 + 0.1 * Math.sin(now / 1400))), 'rgba(230,246,255,0.85)');
-      gx.addColorStop(1, 'rgba(255,255,255,0)');
-      cx.fillStyle = gx; cx.fillRect(0, 0, CW, CH);
-      cx.globalAlpha = 1;
-    }
-    // screen-space soft shading: breaks the flat, evenly-lit look of a repeating tile
-    var sh = cx.createLinearGradient(0, 0, CW * 0.8, CH);
-    sh.addColorStop(0, 'rgba(255,250,235,0.10)');
-    sh.addColorStop(0.5, 'rgba(0,0,0,0)');
-    sh.addColorStop(1, 'rgba(0,0,0,0.20)');
-    cx.fillStyle = sh; cx.fillRect(0, 0, CW, CH);
-    var vg = cx.createRadialGradient(CW / 2, CH * 0.46, Math.min(CW, CH) * 0.16, CW / 2, CH * 0.46, Math.max(CW, CH) * 0.78);
-    vg.addColorStop(0, 'rgba(0,0,0,0)');
-    vg.addColorStop(1, 'rgba(0,0,0,0.58)');
-    cx.fillStyle = vg; cx.fillRect(0, 0, CW, CH);
-
+    gl.useProgram(prog);
+    gl.uniform2f(U.uRes, cv.width, cv.height);
+    gl.uniform1f(U.uW, W);
+    gl.uniform1f(U.uT, now / 1000);
+    gl.uniform1i(U.uKind, kind === 'water' ? 2 : 0);
+    gl.uniform3fv(U.uBase, pal[0]);
+    gl.uniform3fv(U.uDark, pal[1]);
+    gl.uniform3fv(U.uLight, pal[2]);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
     elScale.textContent = fmt(W * (64 / CW));
   }
 
   function loop(now) {
+    frames++;
     var dt = lastT ? Math.min(200, now - lastT) : 16; lastT = now;
-    if (!on) { requestAnimationFrame(loop); return; }
+    requestAnimationFrame(loop);                     // الحلقة مستمرة دايماً، مهما حصل في الرسم
+    if (!on) return;
     if (blending) {
       var a = Math.min(1, (now - blendT0) / 900);
       ov.style.opacity = String(a);
@@ -323,11 +255,14 @@
         Wt = WMIN + (Wt - WMIN) * Math.exp(-dt / 240);
         if (Wt - WMIN < WMIN * 0.05) { Wt = WMIN; jumping = false; }
       }
+      var before = W;
       W += (Wt - W) * (1 - Math.exp(-dt / 80));
+      if (Math.abs(W - before) > W * 1e-5) dirty = true;
     }
-    drift = Math.sin(now / 900) * 6;
-    if (now - lastFrame > 40) { lastFrame = now; paint(now); }
-    requestAnimationFrame(loop);
+    if (dirty || (kind === 'water' && now - lastDraw > 120)) {
+      dirty = false; lastDraw = now;
+      try { draw(now); } catch (err) { console.error('lbSurface draw: ' + err.message); }
+    }
   }
   requestAnimationFrame(loop);
 
@@ -341,7 +276,9 @@
       if (o.altM > ENTER_M * 1.15) close();
     },
     isOn: function () { return on; },
-    state: function () { return { on: on, blending: blending, W: W, opacity: ov ? ov.style.opacity : null, kind: kind }; },
+    jump: function () { jumping = true; Wt = WMIN; },
+    setW: function (m) { W = Wt = Math.max(WMIN, Math.min(WMAX, m)); jumping = false; dirty = true; },
+    state: function () { return { on: on, blending: blending, W: W, opacity: ov ? ov.style.opacity : null, kind: kind, gl: !!gl, frames: frames }; },
     close: close
   };
 })();
