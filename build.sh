@@ -6,6 +6,7 @@ python3 /tmp/build/patch/apply.py
 python3 /tmp/build/patch/arabic_digits.py /tmp/build/assets/js/content.js /tmp/build/assets/js/app.js
 cat /tmp/build/patch/numbers_ui.js >> /tmp/build/assets/js/app.js
 cat /tmp/build/patch/bh.js >> /tmp/build/assets/js/app.js
+cat /tmp/build/patch/titan.js >> /tmp/build/assets/js/app.js
 cp /tmp/build/app/feed.js /tmp/build/assets/js/feed.js
 cp /tmp/build/patch/topics.js /tmp/build/assets/js/topics.js
 python3 -c "

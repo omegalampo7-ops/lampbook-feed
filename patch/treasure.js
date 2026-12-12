@@ -193,7 +193,7 @@
     play.style.display = t.videoId ? '' : 'none';
     var md = tEl('tc-model');
     if (md) {
-      if (t.model) { md.style.display = ''; md.onclick = function () { if (window.openBH) window.openBH(curTre); }; }
+      if (t.model) { md.style.display = ''; md.onclick = function () { openModelFor(curTre); }; }
       else md.style.display = 'none';
     }
     var src = tEl('tc-src');
@@ -270,6 +270,12 @@
   }
   function bodyName(id) { return byId[id] ? byId[id].name : id; }
 
+  function openModelFor(t) {
+    if (!t || !t.model) return;
+    var f = window['open_' + t.model];
+    if (f) f(t);
+  }
+
   function openCab() {
     if (!TRE) return;
     renderCab();
@@ -320,7 +326,7 @@
       if (TRE.treasures[i].id !== id) continue;
       var tt = TRE.treasures[i];
       closeCab();
-      if (tt.model) { openTreasure(tt); setTimeout(function () { if (window.openBH) window.openBH(tt); }, 260); }
+      if (tt.model) { openTreasure(tt); setTimeout(function () { openModelFor(tt); }, 260); }
       else { travelTo(tt.body); setTimeout(function () { openTreasure(tt); }, 900); }
     }
   });

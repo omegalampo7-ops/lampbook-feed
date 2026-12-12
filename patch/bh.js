@@ -16,7 +16,8 @@
     'precision highp float;',
     'uniform vec2 uRes;',
     'uniform vec3 uCam, uR, uU, uF;',
-    'uniform float uTan, uAsp, uIn, uOut;',
+    'uniform float uTan, uAsp, uIn, uOut, uDith;',
+    'float hash21(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }',
     'void main(){',
     '  vec2 uv = (gl_FragCoord.xy / uRes) * 2.0 - 1.0;',
     '  vec3 dir = normalize(uF + uR * (uv.x * uTan * uAsp) + uU * (uv.y * uTan));',
@@ -46,7 +47,10 @@
     '      if (r > 80.0) break;',
     '    }',
     '  }',
-    '  gl_FragColor = vec4(hit, clamp((rad - uIn) / (uOut - uIn), 0.0, 1.0), az / 6.2831853 + 0.5, cov);',
+    '  float rn = clamp((rad - uIn) / (uOut - uIn), 0.0, 1.0);',
+    '  float an = az / 6.2831853 + 0.5;',
+    '  gl_FragColor = vec4(rn + uDith * (hash21(gl_FragCoord.xy) - 0.5),',
+    '                      an + uDith * (hash21(gl_FragCoord.xy + 37.0) - 0.5), cov, hit);',
     '}'
   ].join('\n');
 
@@ -70,10 +74,10 @@
     '  float a = az - uT * spin;',
     '  float lr = log(rad);',
     '  float w = 1.6 * sin(a * 1.3 + 0.7) + 0.9 * sin(a * 3.1 - 1.9);',
-    '  float n = 0.52 * vn(vec2(a * 2.6 + lr * 1.1, lr * 8.0 + w))',
-    '          + 0.30 * vn(vec2(a * 7.0 - lr * 2.0, lr * 19.0 + 7.0 + w * 1.7))',
-    '          + 0.18 * vn(vec2(a * 17.0 + lr * 3.0, lr * 41.0 + 2.0 - w));',
-    '  n = pow(clamp(0.28 + 1.15 * n, 0.0, 1.6), 1.45);',
+    '  float n = 0.50 * vn(vec2(a * 4.2 + lr * 1.6, lr * 9.0 + w))',
+    '          + 0.32 * vn(vec2(a * 12.0 - lr * 3.0, lr * 23.0 + 7.0 + w * 1.7))',
+    '          + 0.18 * vn(vec2(a * 29.0 + lr * 5.0, lr * 52.0 + 2.0 - w));',
+    '  n = pow(clamp(0.18 + 1.35 * n, 0.0, 1.8), 2.0);',
     '  float bright = pow(uIn / rad, 1.45);',
     '  float edge = smoothstep(0.0, 0.06, rn) * (1.0 - smoothstep(0.55, 1.0, rn));',
     '  vec3 hot = vec3(1.0, 0.98, 0.94);',
@@ -125,16 +129,16 @@
     '  vec2 luv = q * 0.5 + 0.5;',
     '  vec4 L = texture2D(uLut, luv);',
     '  vec2 tx = uLutTexel;',
-    '  float ca = L.a;',
-    '  float cb = texture2D(uLut, luv + vec2(tx.x * 1.6, 0.0)).a;',
-    '  float cc = texture2D(uLut, luv + vec2(0.0, tx.y * 1.6)).a;',
-    '  float cd = texture2D(uLut, luv + tx * 0.8).a;',
+    '  float ca = L.b;',
+    '  float cb = texture2D(uLut, luv + vec2(tx.x * 1.6, 0.0)).b;',
+    '  float cc = texture2D(uLut, luv + vec2(0.0, tx.y * 1.6)).b;',
+    '  float cd = texture2D(uLut, luv + tx * 0.8).b;',
     '  float cov = (ca * 2.0 + cb + cc + cd) * 0.2;',
     '  float pw = 0.0065;',
     '  float sh = 1.0 - smoothstep(BC * (1.0 - pw), BC * (1.0 + pw), b);',
     '  float lit = 1.0 - sh;',
-    '  cov = smoothstep(0.06, 0.55, cov) * step(0.02, L.r);',
-    '  float rn = L.g, rad = mix(uIn, uOut, rn), az = (L.b - 0.5) * 6.2831853;',
+    '  cov = smoothstep(0.06, 0.55, cov) * step(0.02, L.a);',
+    '  float rn = clamp(L.r, 0.0, 1.0), rad = mix(uIn, uOut, rn), az = (L.g - 0.5) * 6.2831853;',
     '  vec3 p = vec3(rad * cos(az), 0.0, rad * sin(az));',
     '  vec3 skyc = sky(bend(dir, b)) * lit;',
     '  vec3 col = mix(skyc, discCol(rn, rad, az, p) * lit, cov);',
@@ -145,7 +149,8 @@
     '  col = pow(col, vec3(0.86));',
     '  float vig = smoothstep(1.55, 0.35, length(uv * vec2(0.92, 1.0)));',
     '  col *= mix(0.72, 1.0, vig);',
-    '  col += (h21(gl_FragCoord.xy + fract(uT) * 91.7) - 0.5) * 0.012;',
+    '  col += (h21(gl_FragCoord.xy + fract(uT) * 91.7) - 0.5) * 0.014;',
+    '  col += (h21(gl_FragCoord.yx * 1.7 + 13.0) - 0.5) * 0.006;',
     '  gl_FragColor = vec4(col, 1.0);',
     '}'
   ].join('\n');
@@ -223,9 +228,20 @@
     st.LH = st.H;
     if (st.lut) gl.deleteTexture(st.lut);
     if (st.fbo) gl.deleteFramebuffer(st.fbo);
+    var hf = null;
+    if (!st.hfChecked) {
+      st.hfChecked = true;
+      if (window.__bhNoHalf) { st.hfType = 0; return buildLut(); }
+      var e1 = gl.getExtension('OES_texture_half_float');
+      var e2 = gl.getExtension('OES_texture_half_float_linear');
+      var e3 = gl.getExtension('EXT_color_buffer_half_float') || gl.getExtension('WEBGL_color_buffer_float');
+      st.hfType = (e1 && e2 && e3) ? e1.HALF_FLOAT_OES : 0;
+    }
+    if (st.hfType) hf = st.hfType;
     var tex = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, tex);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, st.LW, st.LH, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    if (hf) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, st.LW, st.LH, 0, gl.RGBA, hf, null);
+    else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, st.LW, st.LH, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
@@ -233,6 +249,12 @@
     var fb = gl.createFramebuffer();
     gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+    var fbs = gl.checkFramebufferStatus(gl.FRAMEBUFFER);
+    if (fbs !== gl.FRAMEBUFFER_COMPLETE && hf) {
+      st.hfType = 0;
+      gl.deleteTexture(tex); gl.deleteFramebuffer(fb);
+      return buildLut();
+    }
     gl.viewport(0, 0, st.LW, st.LH);
     gl.useProgram(st.progM);
     gl.bindBuffer(gl.ARRAY_BUFFER, st.quad);
@@ -240,6 +262,7 @@
     gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
     setCam(gl, st.progM);
     gl.uniform2f(uni(gl, st.progM, 'uRes'), st.LW, st.LH);
+    gl.uniform1f(uni(gl, st.progM, 'uDith'), hf ? 0.0 : (1.0 / 255.0));
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     st.lut = tex; st.fbo = fb;
@@ -405,9 +428,10 @@
   }
 
   window.openBH = open;
+  window.open_bh = open;
   window.closeBH = close;
   window.__bhSetTime = function (t) { st.fixedTime = t; drawShade(t); };
-  window.__bhInfo = function () { return { w: st.W, h: st.H, lw: st.LW, lh: st.LH, ok: !!st.ok, ms: st.buildMs || 0 }; };
+  window.__bhInfo = function () { return { w: st.W, h: st.H, lw: st.LW, lh: st.LH, ok: !!st.ok, ms: st.buildMs || 0, halfFloat: !!st.hfType }; };
   window.__bhBench = function (n) {
     var t0 = performance.now();
     for (var i = 0; i < n; i++) drawShade(1.0 + i * 0.05);
