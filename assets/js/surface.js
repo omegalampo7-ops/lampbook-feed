@@ -69,14 +69,16 @@
     ' float big=fbm(vec3(q*0.45,uW*0.0007+3.1));',
     ' float cr=craters(q*0.30)*(1.0-depth*0.92);',
     ' float fine=fbm(vec3(q*6.2,uW*0.0031+7.7))*0.022;',           // نتوءات ميكروسكوبية فوق كل حاجة
-    ' float rough=fbm(vec3(q*0.65,11.3));',
-    ' float c1=grain(q*1.9)*0.062*(0.25+1.35*rough)*(1.0-0.55*depth);',                  // صخور تبان من بعيد
-    ' float c2=grain(q*4.6)*0.034*(0.30+1.25*rough)*(1.0-0.70*depth);',                  // حصى متوسط من بعيد
+    ' float rough=fbm(vec3(q*0.42,11.3));',                          // بقع: تراب ناعم جانب صخر
+    ' float rock=smoothstep(0.34,0.72,rough);',                       // 0 = تراب، 1 = صخر
+    ' float c3=grain(q*0.95)*0.085*smoothstep(0.70,0.93,rough)*(1.0-0.45*depth);', // جلاميد كبيرة متفرقة
+    ' float c1=grain(q*1.9)*0.070*rock*(1.0-0.55*depth);',            // صخور تبان من بعيد
+    ' float c2=grain(q*4.6)*0.038*smoothstep(0.22,0.62,rough)*(1.0-0.70*depth);',  // حصى متوسط
     ' float g1=grain(q*0.50)*0.20*depth;',                            // حصى كبير
     ' float g2=grain(q*1.35)*0.13*depth;',                           // حصى وسط
     ' float g3=grain(q*3.30)*0.07*depth;',                           // رمل ناعم
     ' float mid=(1.0-worley(q*1.1))*0.035*depth;',
-    ' return big*0.22+cr*0.95+fine+c1+c2+g1+g2+g3+mid;}',
+    ' return big*0.22+cr*0.95+fine+c1+c2+c3+g1+g2+g3+mid;}',
     'void main(){',
     ' vec2 uv=(gl_FragCoord.xy-0.5*uRes)/uRes.y;',
     ' vec2 q=uv*13.0;',

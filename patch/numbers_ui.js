@@ -1,6 +1,7 @@
 // أرقام اللوحة أكبر من النص حواليها: الفاصلة العربية ٫ صغيرة، فبتضيع لو الرقم بنفس حجم الشرح.
 (function () {
-  var CSS = '#bmeta .nm,#facts .nm{font-size:1.22em;font-weight:700;color:#DCC79A;letter-spacing:.2px;white-space:nowrap}';
+  var CSS = '#bmeta .nm,#facts .nm{font-size:1.35em;font-weight:700;color:#DCC79A;letter-spacing:.2px;white-space:nowrap}'
+    + '#bmeta .nm i.sep,#facts .nm i.sep{font-style:normal;padding:0 .09em}';
   function style() {
     if (document.getElementById('nm-style')) return;
     var s = document.createElement('style'); s.id = 'nm-style'; s.textContent = CSS;
@@ -11,7 +12,9 @@
     if (el.querySelector('.nm')) return;
     var h = el.innerHTML;
     if (!/[٠-٩]/.test(h)) return;
-    var n = h.replace(/([٠-٩][٠-٩٫٬]*)/g, '<span class="nm">$1</span>');
+    var n = h.replace(/([٠-٩][٠-٩٫٬]*)/g, function (m) {
+      return '<span class="nm">' + m.replace(/[٫٬]/g, '<i class="sep">$&</i>') + '</span>';
+    });
     if (n !== h) el.innerHTML = n;
   }
   function boot() {
