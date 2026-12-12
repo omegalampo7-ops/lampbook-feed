@@ -14,6 +14,20 @@
     return new THREE.Vector3(r * Math.sin(phi) * Math.cos(th), r * Math.cos(phi), r * Math.sin(phi) * Math.sin(th));
   }
 
+  var softTex = null;
+  function softGlow() {
+    if (softTex) return softTex;
+    var c = document.createElement('canvas'); c.width = c.height = 96;
+    var x = c.getContext('2d');
+    var g = x.createRadialGradient(48, 48, 1, 48, 48, 47);
+    g.addColorStop(0, 'rgba(255,255,255,1)');
+    g.addColorStop(0.35, 'rgba(255,226,170,.55)');
+    g.addColorStop(1, 'rgba(255,200,110,0)');
+    x.fillStyle = g; x.fillRect(0, 0, 96, 96);
+    softTex = new THREE.CanvasTexture(c);
+    return softTex;
+  }
+
   function makeCandle(r) {
     var g = new THREE.Group();
     var h = r * 0.14;
@@ -22,18 +36,18 @@
     wax.position.y = h / 2;
     g.add(wax);
     var flame = new THREE.Sprite(new THREE.SpriteMaterial({
-      map: haloTexture(), color: 0xffb347, transparent: true, opacity: 0.95,
+      map: softGlow(), color: 0xffb347, transparent: true, opacity: 0.95,
       depthWrite: false, blending: THREE.AdditiveBlending
     }));
-    flame.scale.set(r * 0.085, r * 0.085, 1);
-    flame.position.y = h + r * 0.2;
+    flame.scale.set(r * 0.05, r * 0.05, 1);
+    flame.position.y = h * 1.06;
     g.add(flame);
     var glow = new THREE.Sprite(new THREE.SpriteMaterial({
-      map: haloTexture(), color: 0xffd27a, transparent: true, opacity: 0.55,
+      map: softGlow(), color: 0xffd27a, transparent: true, opacity: 0.55,
       depthWrite: false, blending: THREE.AdditiveBlending
     }));
-    glow.scale.set(r * 0.26, r * 0.26, 1);
-    glow.position.y = h;
+    glow.scale.set(r * 0.14, r * 0.14, 1);
+    glow.position.y = h * 0.92;
     g.add(glow);
     g.userData.flame = flame; g.userData.glow = glow;
     return g;
@@ -64,11 +78,28 @@
     return v;
   }
 
+  var tLight = null;
+  function fillLight() {
+    if (tLight) return tLight;
+    if (!scene) return null;
+    tLight = new THREE.PointLight(0xffe9c4, 0, 0, 2);
+    scene.add(tLight);
+    return tLight;
+  }
+
   function tickTreasure() {
     requestAnimationFrame(tickTreasure);
     if (!TRE) return;
     if (!beacons.length) syncBeacons();
     if (!pinEl) return;
+    // كشاف خفيف من ناحية المشاهد وقت فتح كنز، عشان الجسم ما يبقاش أسود
+    var fl = fillLight();
+    var tOpen = document.body.classList.contains('treasure');
+    if (fl) {
+      fl.intensity = tOpen ? 2.1 : 0;
+      if (tOpen) { fl.position.copy(camera.position); fl.distance = Math.max(1e-4, camR * 1.5); }
+    }
+
     var bc = null, i;
     for (i = 0; i < beacons.length; i++) if (beacons[i].body === focusId) { bc = beacons[i]; break; }
     if (!bc) { pinEl.style.display = 'none'; pinTre = null; return; }
@@ -90,7 +121,7 @@
     }
     // حجم العلامة ثابت على الشاشة تقريبًا: بتكبر مع بُعد الكاميرا
     var k2 = Math.max(0.8, Math.min(7, dist / Math.max(1e-9, bc.r)));
-    bc.group.scale.setScalar(k2 * 0.5);
+    bc.group.scale.setScalar(k2 * 0.34);
   }
 
   function openTreasure(t) {
@@ -117,13 +148,15 @@
       var wp = worldOf(bc);
       var ctr = worldPos(focusId) || wp;
       if (target) target.copy(ctr);
-      // اقف على الجهة المنوّرة: من ناحية الشمس، عشان الجسم يبان مش أسود
-      var sunP = new THREE.Vector3(0, 0, 0);
-      var dir = sunP.clone().sub(ctr);
-      if (dir.lengthSq() > 1e-12) {
-        dir.normalize();
+      // نقف فوق الكنز نفسه: العلامة تبقى في قلب الديسك مش على الحرف
+      var dir = wp.clone().sub(ctr);
+      var sunDir = new THREE.Vector3(0, 0, 0).sub(ctr);
+      if (dir.lengthSq() > 1e-12 && sunDir.lengthSq() > 1e-12) {
+        dir.normalize(); sunDir.normalize();
+        // نميل شوية ناحية الشمس عشان السطح يبان منوّر
+        dir.multiplyScalar(0.62).add(sunDir.multiplyScalar(0.38)).normalize();
         theta = Math.atan2(dir.x, dir.z);
-        phi = Math.min(2.4, Math.max(0.45, Math.acos(Math.max(-1, Math.min(1, dir.y)))));
+        phi = Math.min(2.5, Math.max(0.35, Math.acos(Math.max(-1, Math.min(1, dir.y)))));
       }
       fly = { t0: performance.now(), dur: 1400, fromR: camR, toR: Math.max(bc.r * 7, 0.0008) };
     }
