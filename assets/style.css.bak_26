@@ -1,0 +1,200 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#000;color:#F3E9D2;font-family:system-ui,"Segoe UI",Tahoma,sans-serif}
+header{padding:10px 16px 2px;text-align:center;background:#000}
+.brand{font-size:24px;font-weight:800;letter-spacing:.5px;color:#D9B44A}
+.tag{font-size:12px;color:#9C8F76;margin-top:2px}
+#hud{display:flex;align-items:center;gap:8px;justify-content:center;padding:8px 12px 4px}
+.tb{width:46px;height:40px;border-radius:12px;background:#1B1610;color:#CBBE9E;border:1px solid #2A2318;font-size:16px}
+.tb.on{background:#D9B44A;color:#171207;border-color:#D9B44A;font-weight:700}
+#speed,#clock{font-size:13px;color:#CBBE9E;background:#15110B;border:1px solid #241D13;
+  border-radius:10px;padding:8px 10px;min-width:64px;text-align:center}
+#stage{position:relative;height:56vh;min-height:300px;margin:0;border:0;border-radius:0;overflow:hidden;background:#000}
+#gl{width:100%;height:100%;display:block}
+#hint{position:absolute;bottom:8px;right:12px;font-size:11px;color:#7E735E}
+nav{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:8px 14px;border-radius:999px;background:#1B1610;color:#CBBE9E;
+  border:1px solid #2A2318;font-size:14px;white-space:nowrap}
+.chip.on{background:#D9B44A;color:#171207;border-color:#D9B44A;font-weight:700}
+main{padding:0 16px 28px}
+h1{font-size:20px;margin:8px 0 4px;color:#F0DFB6}
+#bmeta{font-size:12px;color:#9C8F76;margin-bottom:10px;line-height:1.9}
+ul{list-style:none;padding:0;margin:0}
+li{background:#15110B;border:1px solid #241D13;border-radius:14px;padding:12px 14px;margin-bottom:10px}
+li p{margin:0 0 8px;font-size:15px;line-height:1.7}
+li a{font-size:12px;color:#9C8F76;text-decoration:none;border-bottom:1px dotted #4A3F2B}
+.btn{display:block;text-align:center;margin:16px 0 10px;padding:14px;border-radius:14px;
+  background:#D9B44A;color:#171207;font-weight:800;text-decoration:none;font-size:16px}
+#credits{font-size:11px;color:#6F6553;line-height:1.8;margin-top:14px;border-top:1px solid #1E1811;padding-top:10px}
+
+#photo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:none;background:#0B0906}
+#nogl{display:none;position:absolute;bottom:6px;left:12px;right:12px;font-size:11px;color:#8C8069;text-align:center}
+
+#tabs{display:flex;gap:8px;justify-content:center;padding:8px 12px 0}
+.tab{padding:8px 18px;border-radius:999px;background:#1B1610;color:#CBBE9E;border:1px solid #2A2318;font-size:14px}
+.tab.on{background:#D9B44A;color:#171207;border-color:#D9B44A;font-weight:700}
+#spaceview{display:none;padding:12px 16px 30px}
+.card{background:#0E0B08;border:1px solid #241D13;border-radius:16px;overflow:hidden;margin-bottom:14px}
+.card img{width:100%;display:block;background:#000}
+.card .body{padding:12px 14px}
+.card h2{font-size:17px;margin:0 0 4px;color:#F0DFB6}
+.card .kind{font-size:11px;color:#8C8069;margin-bottom:8px}
+.card p{margin:0 0 8px;font-size:14px;line-height:1.75}
+.card a{font-size:12px;color:#9C8F76;text-decoration:none;border-bottom:1px dotted #4A3F2B}
+
+#tools{display:flex;gap:8px;justify-content:center;padding:8px 10px 0;flex-wrap:wrap}
+#tools .tab{font-size:13px;padding:7px 14px}
+#modelabel{font-size:11px;color:#8C8069;text-align:center;padding:6px 14px 0;line-height:1.6}
+#travellist{display:none;position:absolute;left:12px;right:12px;z-index:20;background:#120E09;
+  border:1px solid #2A2318;border-radius:16px;padding:10px;margin-top:6px;max-height:52vh;overflow:auto}
+.tl-head{font-size:12px;color:#9C8F76;margin-bottom:8px;text-align:center}
+.tl-group{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tl-item{padding:7px 12px;border-radius:10px;background:#1B1610;color:#CBBE9E;border:1px solid #2A2318;font-size:13px}
+
+#sims{padding:14px 16px 24px}
+.simcard{background:#0f0e0b;border:1px solid #2a2418;border-radius:16px;padding:14px 16px;margin-bottom:14px}
+.simcard h2{margin:0 0 6px;font-size:20px;color:#ffcf6b}
+.simhint{color:#a89d86;font-size:14px;margin:4px 0 10px;line-height:1.6}
+.kgrow{display:flex;align-items:center;gap:10px;font-size:16px;color:#e8dcc2;margin-bottom:10px}
+.kgrow input{flex:1;background:#191611;border:1px solid #3a3122;color:#ffe6b0;font-size:20px;border-radius:10px;padding:8px 12px;font-family:inherit}
+#wlist{list-style:none;margin:0;padding:0}
+#wlist li{display:flex;justify-content:space-between;padding:9px 4px;border-bottom:1px solid #221d14;font-size:17px;color:#e8dcc2}
+#wlist li b{color:#ffd27a}
+.src{color:#7f7666;font-size:12px;line-height:1.6;margin:10px 0 0}
+.src a{color:#c9a45c}
+#depth{width:100%;accent-color:#ffcf6b;margin:6px 0 10px}
+.drow{display:flex;justify-content:space-between;align-items:baseline;font-size:18px;color:#e8dcc2}
+.drow b{color:#8fd3ff}
+#dzone{color:#a89d86;font-size:15px;margin:4px 0 10px}
+#dcol{height:220px;border-radius:12px;overflow:hidden;background:#050a0f;border:1px solid #1d2a33;display:flex;align-items:flex-end}
+#dfill{width:100%;height:0%;transition:height .12s linear;background:linear-gradient(to top,#00131f,#1b7fb0)}
+#dnear{color:#ffd27a;font-size:15px;margin-top:8px;min-height:20px}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.slabel{position:absolute;transform:translate(-50%,-140%);color:#ffd98a;font-size:11px;white-space:nowrap;text-shadow:0 0 6px #000,0 0 3px #000}
+#sea{display:block;border-radius:12px;border:1px solid #1d2a33;margin:6px 0 4px}
+
+/* layout v2: two rows only, single time bar, collapsible sheet */
+html,body{height:100%}
+body{display:flex;flex-direction:column;height:100dvh;overflow:hidden;overscroll-behavior:contain}
+header{position:relative;flex:0 0 auto;padding:8px 10px 4px;text-align:center}
+.brand{font-size:19px}
+.tag{font-size:11px;margin-top:0}
+.more{position:absolute;top:6px;left:8px;width:40px;height:40px;border-radius:12px;background:#1B1610;color:#D9B44A;border:1px solid #2A2318;font-size:20px;line-height:1}
+#tools{display:none;position:absolute;top:58px;left:8px;right:8px;z-index:60;flex-direction:column;gap:8px;padding:10px;background:#120E09;border:1px solid #2A2318;border-radius:16px;box-shadow:0 12px 30px #000a}
+#tools.show{display:flex}
+#tools .tab{width:100%;font-size:14px;padding:11px}
+#tabs{flex:0 0 auto;display:flex;gap:6px;justify-content:flex-start;overflow-x:auto;padding:4px 0 6px;scrollbar-width:none;-webkit-mask-image:linear-gradient(to left,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%);mask-image:linear-gradient(to left,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%)}
+#tabs::before,#tabs::after{content:'';flex:0 0 14px}
+#tabs::-webkit-scrollbar{display:none}
+#tabs .tab{flex:0 0 auto;font-size:13px;padding:7px 13px}
+#stage{flex:1 1 0;height:auto;min-height:110px;touch-action:none;overscroll-behavior:contain;position:relative}
+#gl{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#sheet{flex:0 0 auto;display:flex;flex-direction:column;background:#000;border-top:1px solid #1E1811;max-height:64vh;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
+#grab{padding:6px 0 2px;display:flex;justify-content:center}
+#grab span{width:44px;height:4px;border-radius:2px;background:#3a3122;display:block}
+#sheet.open #grab span{background:#D9B44A}
+#hud{flex:0 0 auto;padding:8px 14px;gap:10px;flex-wrap:nowrap;justify-content:center}
+.tb{width:44px;height:38px}
+#speed,#clock{font-size:13px;padding:7px 9px;min-width:56px;white-space:nowrap;line-height:1.1}
+nav{flex:0 0 auto;padding:8px 18px 12px;scroll-snap-type:x proximity;gap:8px}
+.chip{scroll-snap-align:center}
+#modelabel{flex:0 0 auto;padding:2px 14px 6px}
+#sheetbody{flex:1 1 auto;overflow:auto;-webkit-overflow-scrolling:touch;max-height:0;transition:max-height .22s ease}
+#sheet.open #sheetbody{max-height:46vh}
+body.simson #sheetbody{max-height:none}
+body.simson #sheet{flex:1 1 auto;max-height:none}
+main{padding:0 16px 26px}
+
+#scalebar{position:absolute;bottom:10px;left:12px;display:none;align-items:center;gap:6px;z-index:5}
+#scalebar{color:#CBBE9E;font-size:11px}
+#scalebar i{display:block;height:2px;background:#D9B44A;border-radius:1px}
+#scalebar span{white-space:nowrap}
+
+.dlabel{position:absolute;font-size:15px;font-weight:600;color:#ffe4a6;white-space:nowrap;pointer-events:none;text-shadow:0 1px 6px #000,0 0 10px #000;transform:translate(-50%,-50%);letter-spacing:.2px}
+.dlabel i{position:absolute;height:1px;background:rgba(217,180,74,.55);transform-origin:0 0;display:block}
+
+#approx{position:absolute;top:8px;right:50%;transform:translateX(50%);display:none;
+  background:#3a1d0e;color:#ffcf8a;border:1px solid #6b3a16;border-radius:999px;
+  padding:5px 12px;font-size:12px;z-index:6;pointer-events:none;white-space:nowrap}
+
+/* layout: stage takes leftover height so the sheet is never clipped */
+#stage{flex:1 1 auto;min-height:0;height:auto}
+#sheet{max-height:46vh}
+#modelabel{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+
+/* scale bar: keep the label off the screen edge and above the hint */
+#scalebar{left:16px;bottom:28px;padding:3px 9px;background:rgba(10,8,5,.55);border-radius:8px;max-width:calc(100vw - 32px)}
+#scalebar i{max-width:45vw}
+
+/* sims: year/day + temperature lists */
+#ylist,#tlist{list-style:none;margin:0;padding:0}
+#ylist li,#tlist li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 4px;border-bottom:1px solid #221d14;font-size:17px;color:#e8dcc2}
+#ylist li b,#tlist li b{color:#ffd27a;text-align:left}
+#ylist li b{font-size:16px;font-weight:600;line-height:1.6;letter-spacing:.2px;font-variant-numeric:tabular-nums}
+#tlist li b{font-size:16px;font-weight:700}
+
+/* missions cards */
+#missions .mlist{margin:6px 0 10px;padding:0 18px 0 0;color:#e8dcc2;font-size:15px;line-height:1.75}
+#missions .mlist li{margin-bottom:8px}
+
+#dgroups{display:none;gap:6px;justify-content:center;padding:6px 10px 0;flex-wrap:wrap}
+#dgroups .tab{font-size:12.5px;padding:7px 12px}
+#dgroups .tab.on{background:#D9B44A;color:#171207;border-color:#D9B44A;font-weight:700}
+#tabs{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#tabs::-webkit-scrollbar{display:none}
+#tabs .tab{flex:0 0 auto}
+@media(max-width:430px){#tabs .tab{font-size:12px;padding:7px 10px}}
+
+#nebstrip{display:none;padding:2px 0 10px;min-height:calc(100vh - 150px);flex-direction:column;justify-content:center}
+#nebstrip .ns-head{font-size:12.5px;color:#9C8F76;padding:4px 16px 10px;line-height:1.7}
+#nebstrip .ns-row{display:flex;align-items:center;gap:12px;overflow-x:auto;padding:0 16px 10px;scroll-snap-type:x mandatory;scrollbar-width:none}
+#nebstrip .ns-row::-webkit-scrollbar{display:none}
+#nebstrip .nscard{flex:0 0 96%;scroll-snap-align:center;background:#0E0B08;border:1px solid #241D13;border-radius:18px;overflow:hidden;box-shadow:0 8px 26px rgba(0,0,0,.55)}
+#nebstrip .nscard img{width:100%;display:block;background:#000;aspect-ratio:3/4;max-height:60vh;object-fit:cover}
+#nebstrip .nsbody{padding:10px 12px 12px}
+#nebstrip .nsbody h3{margin:0 0 4px;font-size:15px;color:#F0DFB6}
+#nebstrip .nsmeta{font-size:11.5px;color:#8C8069;line-height:1.6;margin-bottom:6px}
+#nebstrip .nsbody a{font-size:11px;color:#9C8F76;text-decoration:none;border-bottom:1px dotted #4A3F2B;display:inline-block;line-height:1.5}
+
+body.nebon #sheetbody{max-height:none}
+body.nebon #sheet{flex:1 1 auto;max-height:none}
+body.nebon #nebstrip{display:flex}
+
+/* scroll rows: show that they scroll and never leave a chip cut at the edge */
+#tabs,#chips{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+  scroll-padding-inline:56px;scroll-snap-type:x proximity;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 64px,#000 calc(100% - 64px),transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0,#000 64px,#000 calc(100% - 64px),transparent 100%)}
+#tabs::-webkit-scrollbar,#chips::-webkit-scrollbar{display:none}
+#tabs::before,#tabs::after,#chips::before,#chips::after{content:'';flex:0 0 48px}
+#tabs .tab,#chips .chip{scroll-snap-align:center}
+
+/* year/day table: one fact per line, nothing wraps inside a unit */
+#ylist li{align-items:flex-start}
+#ylist li b{display:flex;flex-direction:column;align-items:flex-end;gap:1px;font-size:16px;line-height:1.5}
+#ylist li b i{font-style:normal;white-space:nowrap}
+#ylist li b i.retro{color:#c8a24a}
+/* the sheet grab bar is a 42x3 strip that floats alone while the sheet is collapsed */
+#sheet:not(.open) #grab{display:none}
+
+/* fix 2.2: nothing in the sheet may run past the screen edge; only #sheetbody scrolls.
+   min-height:0 is what lets the flex children shrink instead of overflowing the viewport. */
+#sheet{overflow:hidden}
+#sheetbody{min-height:0;overflow-y:auto}
+body.simson #sheet,body.nebon #sheet{flex:1 1 auto;min-height:0;max-height:none;overflow:hidden}
+body.simson #sheetbody,body.nebon #sheetbody{flex:1 1 auto;min-height:0;max-height:none;overflow-y:auto}
+
+/* 2.3 fix 1 / 2.4: fade at both ends of the tab strip so it reads as scrollable (direction-agnostic).
+   2.4 makes it read at a glance: the ramp is 72px instead of 34px, so a whole tab visibly dissolves
+   into the edge instead of being cut at 34px (the gold active pill fades out too). */
+#tabs{-webkit-mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.18) 12px,rgba(0,0,0,.55) 32px,#000 72px,#000 calc(100% - 72px),rgba(0,0,0,.55) calc(100% - 32px),rgba(0,0,0,.18) calc(100% - 12px),transparent 100%);
+      mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.18) 12px,rgba(0,0,0,.55) 32px,#000 72px,#000 calc(100% - 72px),rgba(0,0,0,.55) calc(100% - 32px),rgba(0,0,0,.18) calc(100% - 12px),transparent 100%)}
+
+/* 2.3 fix 2: the sheet is a bounded flex column and #sheetbody is exactly the space left over,
+   so touch scrolling inside the panel actually has a scrollable box (no clipped child). */
+#sheet{display:flex;flex-direction:column;overflow:hidden;max-height:52vh}
+#sheet.open{height:52vh}
+#sheetbody{flex:1 1 auto;min-height:0;max-height:none;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#sheet.open #sheetbody{max-height:none}
+body.simson #sheet,body.nebon #sheet{flex:1 1 auto;min-height:0;max-height:none;height:auto}
+body.simson #sheetbody,body.nebon #sheetbody{flex:1 1 auto;min-height:0;max-height:none;overflow-y:auto}

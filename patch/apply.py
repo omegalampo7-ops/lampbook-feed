@@ -16,6 +16,23 @@ def _hook(t, v, tb):
 
 sys.excepthook = _hook
 
+# ---------- حارس الأصول: المصدر لازم يكون أصول 2.6 النضيفة ----------
+SRC = os.environ.get('LB_SRC')
+if SRC:
+    _marks = ('FEED_URL', 'lbBodyVideo', 'chbtn', 'achbtn', 'LBTREASURES', 'openModelFor')
+    _bad = []
+    for _f in (os.path.join(SRC, 'js', 'app.js'), os.path.join(SRC, 'index.html')):
+        if not os.path.exists(_f):
+            raise PatchError('حارس الأصول: مش لاقي %s.' % _f)
+        _t = open(_f, encoding='utf-8').read()
+        for _m in _marks:
+            if _m in _t and _m not in _bad:
+                _bad.append(_m)
+    if _bad:
+        raise PatchError(
+            'المصدر %s متعدّل بالفعل (%s). ابدأ من أصول 2.6 النضيفة: التعديل فوق المعدّل بيكرّر البلوكات '
+            '(FEED_URL مرتين، addEventListener مرتين).' % (SRC, '، '.join(_bad)))
+
 
 def once(text, marker, anchor, block, name):
     """تحقن البلوك مرة واحدة. لو موجود خلاص، بتعدّي. لو المرساة مش موجودة، بتقول بوضوح."""

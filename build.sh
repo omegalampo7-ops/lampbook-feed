@@ -1,19 +1,20 @@
+#!/bin/bash
+# بناء assets التطبيق من أصول 2.6 النضيفة + patch/.
+# المصدر: assets/ (أصول 2.6، مش متعدّلة). الناتج: dist/ (مش في الريبو).
 set -e
-rm -rf /tmp/build/assets
-cp -r /tmp/apk/assets /tmp/build/assets
-rm -f /tmp/build/assets/style.css.bak_* /tmp/build/assets/js/app.js.bak_26
-python3 /tmp/build/patch/apply.py
-python3 /tmp/build/patch/arabic_digits.py /tmp/build/assets/js/content.js /tmp/build/assets/js/app.js
-cp /tmp/build/app/feed.js /tmp/build/assets/js/feed.js
-cp /tmp/build/patch/topics.js /tmp/build/assets/js/topics.js
-python3 -c "
+cd "$(dirname "$0")"
+rm -rf dist
+cp -r assets dist
+LB_SRC="$PWD/assets" LB_ROOT="$PWD/dist" python3 patch/apply.py
+python3 patch/arabic_digits.py dist/js/content.js dist/js/app.js
+cp patch/topics.js dist/js/topics.js
+cp app/feed.js dist/js/feed.js
+python3 - <<'PY'
 import json
-d=json.load(open('/tmp/build/treasures.json',encoding='utf-8'))
-open('/tmp/build/assets/js/treasures.js','w',encoding='utf-8').write('window.LBTREASURES='+json.dumps(d,ensure_ascii=False,separators=(',',':'))+';')
-"
-python3 -c "
-import json
-d=json.load(open('/tmp/build/apps.json',encoding='utf-8'))
-open('/tmp/build/assets/js/apps.js','w',encoding='utf-8').write('window.LBAPPS='+json.dumps(d,ensure_ascii=False,separators=(',',':'))+';')
-"
-echo "build ok: $(du -sh /tmp/build/assets | cut -f1)"
+d = json.load(open('treasures.json', encoding='utf-8'))
+open('dist/js/treasures.js', 'w', encoding='utf-8').write('window.LBTREASURES=' + json.dumps(d, ensure_ascii=False, separators=(',', ':')) + ';')
+a = json.load(open('apps.json', encoding='utf-8'))
+open('dist/js/apps.js', 'w', encoding='utf-8').write('window.LBAPPS=' + json.dumps(a, ensure_ascii=False, separators=(',', ':')) + ';')
+print('data js ok')
+PY
+echo "build ok: $(du -sh dist | cut -f1)"

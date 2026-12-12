@@ -11,14 +11,12 @@
   <div class="brand">LampBook</div>
   <div class="tag">النظام الشمسي · تحكّم في الزمن بنفسك</div>
   <button id="more" class="more" aria-label="خيارات">⋮</button>
-  <button id="achbtn" type="button" aria-label="الإنجازات"><span>🏆</span><i id="achbtn-n">٠</i></button>
 </header>
 <div id="tools">
   <button id="mode" class="tab">الوضع المبسط</button>
   <button id="travelbtn" class="tab">سافر إلى</button>
   <button id="scalebtn" class="tab">المقياس: واقعي</button>
   <button id="fitall" class="tab">كل الكواكب</button>
-  <button id="appsbtn" class="tab" type="button">تطبيقاتنا</button>
   <button id="audiobtn" class="tab">الصوت: مطفأ</button>
   <button id="revbtn" class="tab">الزمن: للأمام</button>
   <button id="home" class="tab">↩ المجموعة الشمسية</button>
@@ -40,86 +38,7 @@
   <div id="scalebar"><i></i><span>١ و.ف</span></div>
   <div id="approx">عرض تقريبي — المسافات مش بمقياس</div>
   <div id="hint">اسحب بإصبعك لتدوير المشهد · دوس على كوكب</div>
-  <button id="chbtn" type="button" aria-label="قناة LampBook">
-    <span id="chbtn-thumb"><i>▶</i></span>
-    <span class="chb-tx"><b>قناة LampBook</b><i id="chb-sub">الفيديوهات جوه التطبيق</i></span>
-    <span id="chb-dot"></span>
-  </button>
-  <button id="tpin" type="button" aria-label="كنز"><span class="tpin-ring">🕯</span><b id="tpin-tx"></b></button>
 </div>
-<section id="tcard" aria-label="كنز">
-  <div class="tc-head">
-    <span class="tc-ic">🕯</span>
-    <div class="tc-tx"><h3 id="tc-title"></h3><div class="tc-place" id="tc-place"></div></div>
-    <button id="tc-close" class="vc-x" type="button" aria-label="إغلاق">✕</button>
-  </div>
-  <div class="tc-quote" id="tc-quote"></div>
-  <div class="tc-time" id="tc-time"></div>
-  <div class="tc-acts">
-    <button id="tc-claim" class="vc-b main" type="button">خد الإنجاز</button>
-    <a id="tc-src" class="vc-b" href="#" target="_blank" rel="noopener">المصدر العلمي</a>
-    <button id="tc-model" class="vc-b" type="button" style="display:none">الموديل ٣D</button>
-    <button id="tc-play" class="vc-b" type="button">الفيديو</button>
-  </div>
-</section>
-
-<section id="cab" aria-label="الإنجازات">
-  <div class="chv-grab"><span></span></div>
-  <div class="chv-head">
-    <div class="chv-title">خزانة <b>الإنجازات</b></div>
-    <div class="chv-sub" id="cab-sub"></div>
-    <button id="cab-close" class="chv-x" type="button" aria-label="إغلاق">✕</button>
-  </div>
-  <div class="chv-body" id="cab-body"></div>
-</section>
-
-<div id="toast"></div>
-
-<section id="apps" aria-label="تطبيقاتنا">
-  <div class="chv-grab"><span></span></div>
-  <div class="chv-head">
-    <div class="chv-title">تطبيقات<b>نا</b></div>
-    <div class="chv-sub" id="apps-sub">كل تطبيقاتنا في مكان واحد</div>
-    <button id="apps-close" class="chv-x" type="button" aria-label="إغلاق">✕</button>
-  </div>
-  <div class="chv-body" id="apps-body"></div>
-</section>
-
-<section id="chview" aria-label="فيديوهات القناة">
-  <div class="chv-grab"><span></span></div>
-  <div class="chv-head">
-    <div class="chv-title">قناة <b>LampBook</b></div>
-    <div class="chv-sub" id="chv-sub"></div>
-    <button id="chv-close" class="chv-x" type="button" aria-label="إغلاق">✕</button>
-  </div>
-  <div class="chv-body" id="chv-body"></div>
-</section>
-
-<section id="vcard" aria-label="الفيديو">
-  <div class="vc-row">
-    <button id="vc-thumb" class="vc-thumb" type="button" aria-label="شاهد"><span>▶</span></button>
-    <div class="vc-tx">
-      <h3 id="vc-title"></h3>
-      <div class="vc-meta" id="vc-meta"></div>
-    </div>
-    <button id="vc-close" class="vc-x" type="button" aria-label="رجوع">✕</button>
-  </div>
-  <div class="vc-acts">
-    <button id="vc-play" class="vc-b main" type="button">▶ شاهد الآن</button>
-    <a id="vc-src" class="vc-b" href="#" target="_blank" rel="noopener">المصدر</a>
-    <button id="vc-facts" class="vc-b" type="button">تفاصيل الجسم</button>
-  </div>
-</section>
-
-<div id="player" aria-label="مشاهدة">
-  <div class="pl-head"><span id="pl-title"></span><button id="pl-close" type="button" aria-label="إغلاق">✕</button></div>
-  <div class="pl-box"><iframe id="pl-frame" src="about:blank" title="YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen frameborder="0"></iframe></div>
-  <div class="pl-foot">
-    <a id="pl-ext" href="#" target="_blank" rel="noopener">افتح على يوتيوب</a>
-    <span class="pl-note">لو الفيديو مش بيلعب جوه التطبيق، افتحه على يوتيوب.</span>
-  </div>
-</div>
-
 <div id="sheet">
   <div id="grab"><span></span></div>
 <div id="hud">
@@ -138,7 +57,6 @@
 <main>
   <h1 id="bname"></h1>
   <div id="bmeta"></div>
-  <div id="bvideo" class="bvideo" hidden></div>
   <ul id="facts"></ul>
   <a id="video" class="btn" href="#">▶ القناة على يوتيوب</a>
   <div id="credits"></div>
@@ -264,14 +182,6 @@
 <script src="js/three.min.js"></script>
 <script src="js/OrbitControls.js"></script>
 <script src="js/content.js"></script>
-<script src="js/numbers_ui.js"></script>
-<script src="js/bh.js"></script>
-<script src="js/titan.js"></script>
-<script src="js/feed.js"></script>
-<script src="js/topics.js"></script>
-<script src="js/treasures.js"></script>
-<script src="js/apps.js"></script>
-<script src="js/surface.js"></script>
 <script src="js/app.js"></script>
 <script src="js/tabs-fit.js"></script>
 </body>

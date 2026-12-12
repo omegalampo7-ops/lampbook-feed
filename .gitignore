@@ -1,2 +1,11 @@
+dist/
 __pycache__/
 *.pyc
+assets/js/feed.js
+assets/js/topics.js
+assets/js/treasures.js
+assets/js/apps.js
+assets/js/surface.js
+assets/js/bh.js
+assets/js/numbers_ui.js
+assets/js/titan.js
