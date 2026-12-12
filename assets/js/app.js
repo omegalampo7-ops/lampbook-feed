@@ -3516,6 +3516,7 @@
     'uniform float uT;',
     'varying vec2 vUv;',
     'varying vec3 vP;',
+    'varying vec3 vW;',
     'void main(){',
     '  vec3 p = position;',
     '  float w = sin(p.x * 1.15 + uT * 1.05) * 0.045',
@@ -3523,6 +3524,7 @@
     '          + sin((p.x + p.y) * 2.3 + uT * 1.9) * 0.016;',
     '  p.z += w;',
     '  vUv = uv; vP = p;',
+    '  vW = (modelMatrix * vec4(p, 1.0)).xyz;',
     '  gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);',
     '}'
   ].join('\n');
@@ -3534,14 +3536,19 @@
     'uniform vec2 uSplash;',
     'varying vec2 vUv;',
     'varying vec3 vP;',
+    'varying vec3 vW;',
     'void main(){',
-    '  vec3 V = normalize(cameraPosition - vP);',
-    '  float fres = pow(1.0 - clamp(abs(V.z), 0.0, 1.0), 2.2);',
-    '  vec3 col = mix(uDeep, uSky, fres * 0.9);',
+    '  vec3 V = normalize(cameraPosition - vW);',
+    '  float fres = pow(1.0 - clamp(abs(V.y), 0.0, 1.0), 3.0);',
+    '  vec3 col = mix(uDeep, uSky, clamp(fres * 0.62, 0.0, 0.72));',
+    '  float rip2 = sin(vP.x * 7.0 + uT * 2.1) * cos(vP.z * 6.0 - uT * 1.7);',
+    '  float slope = rip2 * 0.5;',
+    '  float glint = pow(max(0.0, slope), 3.0) * 0.5;',
+    '  col += vec3(1.0, 0.80, 0.55) * glint;',
     '  float r = length(vUv - uSplash) * 34.0;',
     '  float ring = sin(r * 3.4 - uT * 7.0) * exp(-r * 0.22) * exp(-uT * 0.30);',
     '  col += vec3(1.0, 0.74, 0.42) * ring * 0.16;',
-    '  float spec = pow(max(0.0, 1.0 - abs(vUv.x - 0.5) * 3.2), 9.0) * 0.30;',
+    '  float spec = pow(max(0.0, 1.0 - abs(vUv.x - 0.5) * 2.6), 16.0) * 0.55;',
     '  col += uSun * spec;',
     '  gl_FragColor = vec4(col, 1.0);',
     '}'
@@ -3559,8 +3566,8 @@
     st.sc = sc;
 
     var cam = new T.PerspectiveCamera(52, cv.clientWidth / cv.clientHeight, 0.1, 400);
-    cam.position.set(0, 1.35, 6.2);
-    cam.lookAt(0, 0.45, 0);
+    cam.position.set(0, 2.35, 8.8);
+    cam.lookAt(0, 0.05, -1.2);
     st.cam = cam;
 
     var skyGeo = new T.SphereGeometry(120, 24, 16);
@@ -3618,8 +3625,8 @@
     var wm = new T.ShaderMaterial({
       uniforms: {
         uT: { value: 0 },
-        uSky: { value: new T.Color(0xb9762f) },
-        uDeep: { value: new T.Color(0x120c06) },
+        uSky: { value: new T.Color(0xd08a3a) },
+        uDeep: { value: new T.Color(0x0b0805) },
         uSun: { value: new T.Color(0xffc27a) },
         uSplash: { value: new T.Vector2(0.5, 0.46) }
       },
@@ -3639,9 +3646,27 @@
     }
     sg.computeVertexNormals();
     var stone = new T.Mesh(sg, new T.MeshStandardMaterial({ color: 0x6b5a48, roughness: 0.9, metalness: 0.05 }));
-    stone.position.set(0, 6.5, 0);
+    stone.position.set(0.2, 3.1, -0.4);
     sc.add(stone);
     st.stone = stone;
+
+    for (var q2 = 0; q2 < 5; q2++) {
+      var ang = -1.15 + q2 * 0.55 + (fbm(q2 * 3.1, 7.7) - 0.5) * 0.3;
+      var dist = 7.4 + fbm(q2 * 1.7, 3.3) * 2.6;
+      var sz = 0.35 + fbm(q2 * 2.3, 9.1) * 0.75;
+      var rgm = new T.IcosahedronGeometry(sz, 1);
+      var rp = rgm.attributes.position;
+      for (var r2 = 0; r2 < rp.count; r2++) {
+        var rx = rp.getX(r2), ry = rp.getY(r2), rz = rp.getZ(r2);
+        var ff = 0.7 + 0.6 * fbm(rx * 3.0 + q2, rz * 3.0 + ry);
+        rp.setXYZ(r2, rx * ff, ry * ff * 0.7, rz * ff);
+      }
+      rgm.computeVertexNormals();
+      var rock = new T.Mesh(rgm, new T.MeshStandardMaterial({ color: 0x4a3a28, roughness: 0.95, metalness: 0.02 }));
+      rock.position.set(Math.cos(ang) * dist, 0.05, Math.sin(ang) * dist - 1.0);
+      rock.rotation.set(fbm(q2, 1) * 1.2, fbm(q2, 2) * 3.1, fbm(q2, 3) * 0.9);
+      sc.add(rock);
+    }
 
     var rg = new T.RingGeometry(0.1, 0.16, 64);
     rg.rotateX(-Math.PI / 2);
@@ -3664,14 +3689,14 @@
     var w = st.water;
     if (!w) return;
     w.material.uniforms.uT.value = t;
-    st.cam.position.x = Math.sin(t * 0.10) * 0.55;
-    st.cam.position.y = 1.35 + Math.sin(t * 0.17) * 0.06;
-    st.cam.lookAt(0, 0.42 + Math.sin(t * 0.13) * 0.03, 0);
+    st.cam.position.x = Math.sin(t * 0.10) * 0.7;
+    st.cam.position.y = 2.35 + Math.sin(t * 0.17) * 0.07;
+    st.cam.lookAt(0, 0.05 + Math.sin(t * 0.13) * 0.03, -1.2);
 
     var fall = 1.35, sink = 3.6, s = st.stone;
     if (t < fall) {
       var k = t / fall;
-      s.position.y = 6.5 - 6.5 * k * k;
+      s.position.y = 3.1 - 3.1 * k * k;
       s.rotation.x = k * 2.2; s.rotation.z = k * 1.4;
       s.visible = true;
       st.rings.forEach(function (r) { r.material.opacity = 0; });
