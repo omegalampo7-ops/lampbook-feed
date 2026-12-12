@@ -24,11 +24,11 @@
     "الشمعة"
    ],
    "videoId": "M11RcyMeX2s",
-   "quote": "على القمر لا يوجد هواء: غلافه الجوي رقيق جدًا وشبه فراغ، والشمعة تحتاج أكسجين لتحترق.",
+   "quote": "القمر بلا هواء، لا أكسجين حول الفتيل، والشمعة لا تجد ما تحترق",
    "bound_at": "2026-12-12T04:52:49+00:00",
-   "quote_source": "description",
+   "quote_source": "transcript",
    "riddle": "حاجة البشر سابوها وهي لسه شغالة",
-   "t": null
+   "t": 8
   },
   {
    "id": "europa-ocean",
@@ -54,11 +54,11 @@
     "جليد"
    ],
    "videoId": "Q7V__LGJ3zA",
-   "quote": "سطح أوروبا، قمر المشتري الجليدي، بيولّد حوالي ألف طن أوكسجين",
-   "quote_source": "description",
+   "quote": "الأكسجين يأتي من تفكيك جليد الماء نفسه",
+   "quote_source": "transcript",
    "bound_at": null,
    "riddle": "بحر كامل تحت قشرة متجمّدة — والسماء فوقه مفيهاش هواء",
-   "t": null
+   "t": 0
   },
   {
    "id": "pacific-oxygen",
@@ -83,11 +83,11 @@
     "المحيط"
    ],
    "videoId": "WwBK6ie6Hok",
-   "quote": "على عمق ٤ كيلومترات في المحيط الهادئ، غرف مقفلة قاست الأكسجين",
-   "quote_source": "description",
+   "quote": "العقيدات دي بتولّد فرق جهد على سطحها، وتقسم ماء البحر كهربائياً زي بطارية",
+   "quote_source": "transcript",
    "bound_at": null,
    "riddle": "نفس واحد من كل تلاتة بيطلع من مكان واحد في البحر",
-   "t": null
+   "t": 25
   },
   {
    "id": "titan-lake",
@@ -113,11 +113,11 @@
     "ميثان"
    ],
    "videoId": "_4CJSdkm8YE",
-   "quote": "على تيتان، قمر زحل، البحيرات ليست ماء: إنها ميثان وإيثان سائل",
-   "quote_source": "description",
+   "quote": "السوائل ميثان وإيثان، والحرارة هناك ١٧٩ تحت الصفر",
+   "quote_source": "transcript",
    "bound_at": null,
    "riddle": "حاجة سائلة في مكان مش المفروض يكون فيه سائل",
-   "t": null
+   "t": 6
   },
   {
    "id": "io-tvashtar",
@@ -201,11 +201,11 @@
     "حوض"
    ],
    "videoId": "F_4apzu10aI",
-   "quote": null,
-   "quote_source": "voiceover-pending",
+   "quote": "في فوهات القطبين حيث لا تصل الشمس أبداً، جليد ماء لم يذب",
+   "quote_source": "transcript",
    "bound_at": null,
    "riddle": "أكبر حفرة على أقرب جسم للشمس",
-   "t": null
+   "t": 7
   },
   {
    "id": "jupiter-grs",
@@ -374,11 +374,11 @@
     "الشمس"
    ],
    "videoId": "NHK7f1Yj_pA",
-   "quote": "البقع الشمسية ليست حفرًا، بل مناطق أبرد في سطح الشمس، سببها مجالات مغناطيسية تمنع الحرارة من الصعود.",
-   "quote_source": "voiceover",
+   "quote": "أكبر بقعة في الدورة الشمسية عرضها ١٢٩٠٠٠ كم",
+   "quote_source": "transcript",
    "bound_at": null,
    "riddle": "بقع سودا على ألمع حاجة في السما",
-   "t": null
+   "t": 8
   }
  ]
 }
