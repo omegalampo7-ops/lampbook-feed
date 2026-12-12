@@ -136,10 +136,28 @@ def first_sentence(text):
     return text[:160]
 
 
+# كلمات عامة ما ينفعش تكون لوحدها سبب ربط: بتربط كنز بأي فيديو بيذكرها عرضًا.
+GENERIC = {"محيط", "فضاء", "قمر", "أرض", "شمس", "ماء", "جليد", "نجم", "كون", "كوكب", "عالم"}
+# فيديوهات دعائية أو قوائم ما تتربطش بكنز أبدًا.
+NOT_SCIENCE = ("مواقع", "تطبيقات", "تطبيق", "إعلان", "رعاية", "خصم", "اشترك", "كوبون")
+
+
+def _bare(w):
+    w = (w or "").strip().lower()
+    return w[2:] if w.startswith("ال") else w
+
+
 def bind_treasures(videos):
     """A treasure with no video yet takes the newest video that names it, plus that
     video's first sentence as the quote the achievement shows. A hand-written
-    videoId in treasures.json always wins."""
+    videoId in treasures.json always wins.
+
+    قواعد الربط (ملزمة، مش اقتراح):
+      1) الكلمة المطابقة لازم تكون في عنوان الفيديو نفسه، مش في الوصف.
+      2) الكلمات العامة (المحيط، الفضاء، القمر...) ما تربطش لوحدها.
+      3) أي فيديو دعائي/قوائم (مواقع، تطبيقات، إعلان) يتستبعد بالكامل.
+      4) مفيش تطابق واضح؟ الـvideoId يفضل فاضي — أحسن من اقتباس غلط.
+    """
     path = os.path.join(ROOT, "treasures.json")
     if not os.path.exists(path):
         return
@@ -152,9 +170,14 @@ def bind_treasures(videos):
         kws = [k.lower() for k in (t.get("match") or [])]
         if not kws:
             continue
+        strong = [k for k in kws if _bare(k) not in GENERIC]
+        if not strong:
+            continue
         for v in videos:
             title = (v["title"] or "").lower()
-            if any(k in title for k in kws):
+            if any(w in title for w in NOT_SCIENCE):
+                continue
+            if any(k in title for k in strong):
                 t["videoId"] = v["id"]
                 t["quote"] = first_sentence(v["desc"])
                 t["bound_at"] = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
