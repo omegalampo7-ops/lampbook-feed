@@ -88,6 +88,61 @@
     '}'
   ].join('\n');
 
+
+  function stars(sc) {
+    var g = new T.BufferGeometry(), a = [];
+    for (var i = 0; i < 700; i++) {
+      var th = fbm(i * 0.7, 1.3) * 6.2832, ph = Math.acos(1 - 2 * fbm(i * 1.9, 4.1));
+      var r = 26 + fbm(i * 2.3, 7.7) * 22;
+      a.push(Math.sin(ph) * Math.cos(th) * r, Math.cos(ph) * r, Math.sin(ph) * Math.sin(th) * r);
+    }
+    g.setAttribute('position', new T.Float32BufferAttribute(a, 3));
+    sc.add(new T.Points(g, new T.PointsMaterial({ color: 0xf3e4c4, size: 0.13, sizeAttenuation: true, transparent: true, opacity: 0.85 })));
+  }
+
+  var MODELS = {};
+
+  MODELS.titan = { title: 'بحر كراكن', sub: 'حجر في بحيرة ميثان على تيتان' };
+
+  /* ===== عطارد: كورة رمادية بفوهات (فريم الفيديو F_4apzu10aI @0:07) ===== */
+  MODELS.mercury = {
+    title: 'كالوريس على عطارد', sub: 'فوهات القطبين — نهار ٤٣٠ درجة وليل ١٨٠ تحت الصفر',
+    build: function (sc, st) {
+      sc.fog = null;
+      if (st.hemi) { st.hemi.color.setHex(0xc8d0da); st.hemi.groundColor.setHex(0x101014); st.hemi.intensity = 0.30; }
+      if (st.sun) { st.sun.color.setHex(0xffffff); st.sun.intensity = 2.3; st.sun.position.set(-8, 2.5, 6); }
+      var cv2 = document.createElement('canvas'); cv2.width = 1024; cv2.height = 512;
+      var g = cv2.getContext('2d');
+      g.fillStyle = '#6f6f69'; g.fillRect(0, 0, 1024, 512);
+      var i, x, y, rr, grd, dark;
+      for (i = 0; i < 200; i++) {
+        x = Math.random() * 1024; y = Math.random() * 512; rr = 14 + Math.random() * 95;
+        dark = Math.random() > 0.45;
+        grd = g.createRadialGradient(x, y, rr * 0.08, x, y, rr);
+        grd.addColorStop(0, dark ? 'rgba(70,70,66,0.60)' : 'rgba(150,150,142,0.35)');
+        grd.addColorStop(0.72, 'rgba(122,122,116,0.30)');
+        grd.addColorStop(1, 'rgba(140,140,132,0)');
+        g.fillStyle = grd; g.beginPath(); g.arc(x, y, rr, 0, 6.2832); g.fill();
+      }
+      for (i = 0; i < 2600; i++) {
+        x = Math.random() * 1024; y = Math.random() * 512; rr = 1 + Math.random() * 6;
+        g.beginPath(); g.arc(x, y, rr, 0, 6.2832); g.fillStyle = 'rgba(72,72,68,0.42)'; g.fill();
+        g.beginPath(); g.arc(x, y - rr * 0.2, rr * 1.06, 0, 6.2832);
+        g.strokeStyle = 'rgba(176,176,168,0.22)'; g.lineWidth = Math.max(1, rr * 0.28); g.stroke();
+      }
+      var tex = new T.CanvasTexture(cv2);
+      var globe = new T.Mesh(new T.SphereGeometry(1, 96, 64),
+        new T.MeshStandardMaterial({ map: tex, roughness: 1, metalness: 0, color: 0xffffff }));
+      sc.add(globe); st.globe = globe;
+      stars(sc);
+    },
+    tick: function (t, st) {
+      st.globe.rotation.y = t * 0.09;
+      st.cam.position.set(0, 0, 4.1);
+      st.cam.lookAt(0, 0, 0);
+    }
+  };
+
   function build() {
     var cv = document.getElementById('ttcv');
     var r = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: false });
@@ -131,11 +186,14 @@
     });
     // الفضاء أسود زي الفيديو
 
-    sc.add(new T.HemisphereLight(0xffc98a, 0x241408, 1.15));
+    st.hemi = new T.HemisphereLight(0xffc98a, 0x241408, 1.15);
+    sc.add(st.hemi);
     var sun = new T.DirectionalLight(0xffb066, 1.5);
     sun.position.set(-14, 5, -16);
     sc.add(sun);
+    st.sun = sun;
 
+    if ((st.model || 'titan') === 'titan') {
     /* ===== تيتان زي الفيديو: كورة بضباب برتقالي بتدور ===== */
     var GLOBE_FRAG = [
       'precision highp float;',
@@ -203,6 +261,9 @@
     }
     sg2.setAttribute('position', new T.Float32BufferAttribute(pts, 3));
     sc.add(new T.Points(sg2, new T.PointsMaterial({ color: 0xf6e2b8, size: 0.16, sizeAttenuation: true, transparent: true, opacity: 0.85 })));
+    } else if (MODELS[st.model]) {
+      MODELS[st.model].build(sc, st);
+    }
   }
 
   function frame(now) {
@@ -213,18 +274,10 @@
   }
 
   function render(t) {
-    if (!st.globe) return;
-    st.globe.rotation.y = t * 0.12;
-    st.cam.position.set(0, 0, 4.0);
-    st.cam.lookAt(0, 0, 0);
+    if (!st.sc || !st.r) return;
+    var d = MODELS[st.model || 'titan'];
+    if (d && d.tick) d.tick(t, st);
     st.r.render(st.sc, st.cam);
-  }
-
-  function frame(now) {
-    if (!st.open) return;
-    var t = st.fixed != null ? st.fixed : (now - st.t0) / 1000;
-    render(t);
-    st.raf = requestAnimationFrame(frame);
   }
 
   function buildDom() {
@@ -235,7 +288,7 @@
     d.setAttribute('aria-label', 'موديل بحر كراكن');
     d.innerHTML = '<canvas id="ttcv"></canvas>'
       + '<div class="tt-load" id="tt-load">بجهّز الموديل…</div>'
-      + '<div class="tt-top"><div class="tt-ttl"><b>بحر كراكن</b>حجر في بحيرة ميثان على تيتان</div>'
+      + '<div class="tt-top"><div class="tt-ttl"><b id="tt-h">موديل</b><span id="tt-sub"></span></div>'
       + '<button class="tt-x" id="tt-x" type="button" aria-label="إغلاق">\u2715</button></div>'
       + '<div class="tt-tag">موديل ثلاثي الأبعاد \u00b7 جيومتري</div>'
       + '<div class="tt-bot"><div class="tt-cap" id="tt-cap"></div>'
@@ -266,7 +319,12 @@
 
   function open(tre) {
     st.tre = tre;
+    st.model = (tre && tre.model) || 'titan';
     buildDom();
+    var hd = document.getElementById('tt-h'), sb = document.getElementById('tt-sub');
+    var df = MODELS[st.model] || MODELS.titan || {};
+    if (hd) hd.textContent = df.title || 'موديل';
+    if (sb) sb.textContent = df.sub || '';
     document.body.classList.add('ttopen');
     st.open = true;
     var cap = document.getElementById('tt-cap');
@@ -296,6 +354,7 @@
   }
 
   window.open_titan = open;
+  ['mercury', 'candle', 'europa', 'spots', 'oxygen'].forEach(function (m) { window['open_' + m] = open; });
   window.closeTitan = close;
   window.__ttSetTime = function (t) { st.fixed = t; render(t); };
 
