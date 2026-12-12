@@ -3741,18 +3741,109 @@
     }
   };
 
+  /* ===== الأوكسجين في قاع المحيط: قنديل مضيء فوق قاع بعقيدات معدنية (فريم WwBK6ie6Hok @0:25) ===== */
+  MODELS.oxygen = {
+    title: 'أوكسجين من القاع', sub: 'عقيدات معدنية على القاع بتطلّع أوكسجين في الضلمة',
+    build: function (sc, st) {
+      sc.fog = new T.Fog(0x03101f, 6, 22);
+      if (st.hemi) { st.hemi.color.setHex(0x3d82bd); st.hemi.groundColor.setHex(0x0a2030); st.hemi.intensity = 0.9; }
+      if (st.sun) { st.sun.color.setHex(0x3f7fb8); st.sun.intensity = 0.5; st.sun.position.set(-3, 7, 4); }
+      var seed = 33; function rnd() { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
+      // القاع
+      var floorL = new T.PointLight(0x9fd4ff, 1.6, 9); floorL.position.set(0, -1.2, 1.5); sc.add(floorL);
+      var floorMat = new T.MeshStandardMaterial({ color: 0x16323f, roughness: 0.95, metalness: 0.1 });
+      var fl = new T.Mesh(new T.PlaneGeometry(40, 40), floorMat);
+      fl.rotation.x = -Math.PI / 2; fl.position.y = -2.6; sc.add(fl);
+      // عقيدات معدنية على القاع
+      var nodMat = new T.MeshStandardMaterial({ color: 0x23272c, roughness: 0.35, metalness: 0.85 });
+      var nodGeo = new T.SphereGeometry(0.075, 8, 6);
+      var i, x, z;
+      for (i = 0; i < 130; i++) {
+        x = (rnd() - 0.5) * 16; z = (rnd() - 0.5) * 16;
+        var n = new T.Mesh(nodGeo, nodMat);
+        n.position.set(x, -2.6 + 0.06 * rnd(), z);
+        var ss = 0.6 + rnd() * 0.9; n.scale.set(ss, ss * 0.72, ss);
+        sc.add(n);
+      }
+      // القنديل: جرس شفاف مضيء
+      var bellMat = new T.MeshPhongMaterial({
+        color: 0xbfe4ff, emissive: 0x4fa8e8, emissiveIntensity: 0.60,
+        transparent: true, opacity: 0.26, shininess: 90, side: T.DoubleSide, depthWrite: false
+      });
+      var bell = new T.Mesh(new T.SphereGeometry(1.35, 32, 20, 0, Math.PI * 2, 0, Math.PI * 0.52), bellMat);
+      bell.position.set(-0.35, 0.80, 0); bell.scale.set(1, 0.62, 1); sc.add(bell);
+      // حلقات جوه الجرس
+      var ringMat = new T.MeshBasicMaterial({ color: 0x9fd8ff, transparent: true, opacity: 0.22, side: T.DoubleSide });
+      var k, rk = new T.Mesh(new T.TorusGeometry(1.05, 0.018, 6, 30), ringMat);
+      rk.rotation.x = Math.PI / 2; rk.position.set(-0.35, 0.66, 0); sc.add(rk);
+      var rayMat = new T.LineBasicMaterial({ color: 0xa8dcff, transparent: true, opacity: 0.30 });
+      for (k = 0; k < 10; k++) {
+        var ra = (k / 10) * Math.PI * 2;
+        var rpts = [new T.Vector3(-0.35, 1.30, 0), new T.Vector3(-0.35 + Math.cos(ra) * 1.15, 0.68, Math.sin(ra) * 1.15)];
+        sc.add(new T.Line(new T.BufferGeometry().setFromPoints(rpts), rayMat));
+      }
+      // هالة ضوء حوالين الجرس
+      var gc = document.createElement('canvas'); gc.width = gc.height = 128;
+      var gx = gc.getContext('2d');
+      var gg = gx.createRadialGradient(64, 64, 3, 64, 64, 63);
+      gg.addColorStop(0, 'rgba(150,215,255,0.85)');
+      gg.addColorStop(0.45, 'rgba(80,160,230,0.30)');
+      gg.addColorStop(1, 'rgba(40,90,150,0)');
+      gx.fillStyle = gg; gx.fillRect(0, 0, 128, 128);
+      var halo = new T.Sprite(new T.SpriteMaterial({ map: new T.CanvasTexture(gc), transparent: true, blending: T.AdditiveBlending, depthWrite: false }));
+      halo.scale.set(5.5, 5.5, 1); halo.position.set(-0.35, 0.85, -0.2); sc.add(halo);
+      // لوامس طويلة متعرّجة
+      var tenMat = new T.LineBasicMaterial({ color: 0xd8eeff, transparent: true, opacity: 0.45 });
+      for (i = 0; i < 26; i++) {
+        var ang = (i / 26) * Math.PI * 2;
+        var rad = 0.95 + rnd() * 0.35;
+        var pts = [];
+        var len = 1.9 + rnd() * 2.1;
+        for (k = 0; k <= 12; k++) {
+          var f = k / 12;
+          var sway = Math.sin(f * 3.4 + i * 1.7) * 0.55 * f + Math.sin(f * 7.1 + i) * 0.12 * f;
+          pts.push(new T.Vector3(
+            -0.35 + Math.cos(ang) * (rad + sway * 0.6),
+            0.62 - f * len,
+            Math.sin(ang) * (rad + sway * 0.6)
+          ));
+        }
+        var tg = new T.BufferGeometry().setFromPoints(pts);
+        sc.add(new T.Line(tg, tenMat));
+      }
+      // جزيئات في الميّة
+      var pp = [];
+      for (i = 0; i < 240; i++) {
+        pp.push((rnd() - 0.5) * 18, (rnd() - 0.2) * 12, (rnd() - 0.5) * 16);
+      }
+      var pg = new T.BufferGeometry();
+      pg.setAttribute('position', new T.Float32BufferAttribute(pp, 3));
+      sc.add(new T.Points(pg, new T.PointsMaterial({ color: 0x9fd0ee, size: 0.05, transparent: true, opacity: 0.55 })));
+      st.oxyBell = bell; st.oxyHalo = halo;
+    },
+    tick: function (t, st) {
+      if (st.oxyBell) {
+        st.oxyBell.position.y = 0.85 + Math.sin(t * 0.9) * 0.10;
+        st.oxyBell.scale.set(1 + Math.sin(t * 1.7) * 0.04, 1 - Math.sin(t * 1.7) * 0.06, 1 + Math.sin(t * 1.7) * 0.04);
+      }
+      if (st.oxyHalo) st.oxyHalo.position.y = 0.85 + Math.sin(t * 0.9) * 0.10;
+      st.cam.position.set(0.2, 0.2, 5.4);
+      st.cam.lookAt(-0.2, -0.1, 0);
+    }
+  };
+
   /* ===== أوروبا: سهل جليد واسع، شق عميق متعرّج شاقّه، والكاميرا عالية بميل ~٤٠° (فريم Q7V__LGJ3zA) ===== */
   MODELS.europa = {
     title: 'أوروبا', sub: 'صدع في جليد الماء — الأوكسجين بيطلع من تفكيكه',
     build: function (sc, st) {
-      sc.fog = new T.Fog(0xc3dcea, 24, 68);
+      sc.fog = new T.Fog(0xa8cbe4, 24, 68);
       if (st.hemi) { st.hemi.color.setHex(0xd6ecfa); st.hemi.groundColor.setHex(0x0a1822); st.hemi.intensity = 0.5; }
       if (st.sun) { st.sun.color.setHex(0xfff8ec); st.sun.intensity = 2.3; st.sun.position.set(-9, 8, -12); }
       var seed = 7; function rnd() { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
       // نسيج السهل: جليد أبيض بتشققات رفيعة
       var cA = document.createElement('canvas'); cA.width = cA.height = 512;
       var ga = cA.getContext('2d');
-      ga.fillStyle = '#dceff8'; ga.fillRect(0, 0, 512, 512);
+      ga.fillStyle = '#bcdcef'; ga.fillRect(0, 0, 512, 512);
       var i, x, y, rr, grd;
       for (i = 0; i < 260; i++) {
         x = rnd() * 512; y = rnd() * 512; rr = 14 + rnd() * 90;
@@ -3772,13 +3863,13 @@
       }
       var texA = new T.CanvasTexture(cA);
       texA.wrapS = texA.wrapT = T.RepeatWrapping;
-      var plainMat = new T.MeshStandardMaterial({ map: texA, color: 0xe9f5fc, roughness: 0.62, metalness: 0.02, side: T.DoubleSide });
+      var plainMat = new T.MeshStandardMaterial({ map: texA, color: 0x9dc9e8, roughness: 0.62, metalness: 0.02, side: T.DoubleSide });
       // نسيج الحيطة: فاتح فوق وغامق تحت
       var cB = document.createElement('canvas'); cB.width = 8; cB.height = 128;
       var gb = cB.getContext('2d');
       var lg = gb.createLinearGradient(0, 0, 0, 128);
-      lg.addColorStop(0, '#ffffff'); lg.addColorStop(0.16, '#cfeaf9');
-      lg.addColorStop(0.55, '#4d87a8'); lg.addColorStop(1, '#08131c');
+      lg.addColorStop(0, '#ffffff'); lg.addColorStop(0.16, '#c3e2f7');
+      lg.addColorStop(0.55, '#3f7ba0'); lg.addColorStop(1, '#0d2b3e');
       gb.fillStyle = lg; gb.fillRect(0, 0, 8, 128);
       var texB = new T.CanvasTexture(cB);
       var wallMat = new T.MeshStandardMaterial({ map: texB, color: 0xffffff, roughness: 0.8, metalness: 0.0, side: T.DoubleSide });
@@ -3850,7 +3941,7 @@
       var fg = new T.BufferGeometry();
       fg.setAttribute('position', new T.Float32BufferAttribute(fp, 3));
       fg.setIndex(fi); fg.computeVertexNormals();
-      sc.add(new T.Mesh(fg, new T.MeshBasicMaterial({ color: 0x02060a, side: T.DoubleSide })));
+      sc.add(new T.Mesh(fg, new T.MeshBasicMaterial({ color: 0x0a2233, side: T.DoubleSide })));
     },
     tick: function (t, st) {
       st.cam.position.set(0.5, 11.0, 10.0);
