@@ -173,6 +173,72 @@
     }
   };
 
+
+  /* ===== أوروبا: جدار جليد بصدع أسود (فريم Q7V__LGJ3zA @0:01) ===== */
+  MODELS.europa = {
+    title: 'أوروبا', sub: 'صدع في جليد الماء — الأوكسجين بيطلع من تفكيكه',
+    build: function (sc, st) {
+      sc.fog = null;
+      if (st.hemi) { st.hemi.color.setHex(0xcfe8ff); st.hemi.groundColor.setHex(0x061018); st.hemi.intensity = 0.75; }
+      if (st.sun) { st.sun.color.setHex(0xffffff); st.sun.intensity = 2.4; st.sun.position.set(2, 8, 4); }
+      var cv2 = document.createElement('canvas'); cv2.width = cv2.height = 512;
+      var g = cv2.getContext('2d');
+      var seed = 99; function rnd() { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
+      g.fillStyle = '#a9d8ec'; g.fillRect(0, 0, 512, 512);
+      var i, x, y, rr, grd;
+      for (i = 0; i < 160; i++) {
+        x = rnd() * 512; y = rnd() * 512; rr = 20 + rnd() * 120;
+        grd = g.createRadialGradient(x, y, rr * 0.1, x, y, rr);
+        grd.addColorStop(0, rnd() > 0.5 ? 'rgba(236,250,255,0.55)' : 'rgba(120,178,206,0.45)');
+        grd.addColorStop(1, 'rgba(160,205,226,0)');
+        g.fillStyle = grd; g.beginPath(); g.arc(x, y, rr, 0, 6.2832); g.fill();
+      }
+      for (i = 0; i < 90; i++) {
+        x = rnd() * 512; y = rnd() * 512;
+        g.strokeStyle = rnd() > 0.6 ? 'rgba(250,255,255,0.75)' : 'rgba(96,150,180,0.65)';
+        g.lineWidth = 0.5 + rnd() * 1.1;
+        g.beginPath(); g.moveTo(x, y);
+        var px = x, py = y;
+        for (var k = 0; k < 5; k++) { px += (rnd() - 0.5) * 90; py += (rnd() - 0.5) * 90; g.lineTo(px, py); }
+        g.stroke();
+      }
+      var tex = new T.CanvasTexture(cv2);
+      var iceMat = new T.MeshStandardMaterial({ map: tex, color: 0xdff2fb, roughness: 0.55, metalness: 0.05 });
+      function slab(sx, rot, px) {
+        var m = new T.Mesh(new T.BoxGeometry(3.4, 5.0, 1.8), iceMat);
+        m.position.set(px, 0.2, 0); m.rotation.z = rot; m.rotation.y = sx * 0.10; sc.add(m);
+        return m;
+      }
+      slab(-1, 0.06, -2.0);
+      slab(1, -0.07, 2.0);
+      var chasm = new T.Mesh(new T.BoxGeometry(1.1, 4.9, 1.6),
+        new T.MeshBasicMaterial({ color: 0x03090f }));
+      chasm.position.set(0, 0.0, 0.1); sc.add(chasm);
+      for (var q = 0; q < 26; q++) {
+        var b = new T.Mesh(new T.BoxGeometry(0.5 + Math.random() * 1.1, 0.3 + Math.random() * 0.9, 1.2),
+          new T.MeshStandardMaterial({ map: tex, color: 0xe8f7ff, roughness: 0.5 }));
+        var side = q % 2 ? 1 : -1;
+        b.position.set(side * (0.7 + Math.random() * 1.5), 2.35 + Math.random() * 0.35, 0.2 - Math.random() * 0.6);
+        b.rotation.set(Math.random() * 0.4, Math.random() * 0.6, (Math.random() - 0.5) * 0.5);
+        sc.add(b);
+      }
+      var sc2 = document.createElement('canvas'); sc2.width = sc2.height = 128;
+      var sx2 = sc2.getContext('2d');
+      var sg2 = sx2.createRadialGradient(64, 64, 2, 64, 64, 63);
+      sg2.addColorStop(0, 'rgba(255,255,255,1)');
+      sg2.addColorStop(0.25, 'rgba(226,244,255,0.75)');
+      sg2.addColorStop(1, 'rgba(180,220,255,0)');
+      sx2.fillStyle = sg2; sx2.fillRect(0, 0, 128, 128);
+      var sunSp = new T.Sprite(new T.SpriteMaterial({ map: new T.CanvasTexture(sc2), transparent: true, blending: T.AdditiveBlending, depthWrite: false }));
+      sunSp.scale.set(3.6, 3.6, 1); sunSp.position.set(1.9, 3.1, -2.4); sc.add(sunSp);
+      stars(sc);
+    },
+    tick: function (t, st) {
+      st.cam.position.set(0, 1.5, 8.6);
+      st.cam.lookAt(0, 0.25, 0);
+    }
+  };
+
   MODELS.mercury = {
     title: 'كالوريس على عطارد', sub: 'فوهات القطبين — نهار ٤٣٠ درجة وليل ١٨٠ تحت الصفر',
     build: function (sc, st) {
