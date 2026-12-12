@@ -711,7 +711,9 @@
   }
 
   window.open_titan = open;
-  ['mercury', 'candle', 'europa', 'spots', 'oxygen'].forEach(function (m) { window['open_' + m] = open; });
+  MODELS.sunspots = MODELS.spots;          // نفس الموديل باسمين: spots و sunspots
+  window.open_sunspots = open;
+  ['mercury', 'candle', 'europa', 'spots', 'sunspots', 'oxygen'].forEach(function (m) { window['open_' + m] = open; });
   window.closeTitan = close;
   window.__ttSetTime = function (t) { st.fixed = t; render(t); };
 
