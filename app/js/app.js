@@ -1429,6 +1429,17 @@
         sunDisc.scale.set(dw, dw, 1);
       }
     }
+    // 2.9 — وضع السطح: لما نقرب أوي من جسم، الطبقة المولّدة تاخد الشاشة
+    if (window.lbSurface && (mode === 'simple' || mode === 'real')) {
+      var sfB = byId[focusId];
+      if (sfB && sfB.radius_km && sfB.id !== 'sun') {
+        var sfRW = bodyRadius(sfB);
+        var sfAlt = (camR - sfRW) * (sfB.radius_km / sfRW) * 1000;   // metres above the surface
+        window.lbSurface.tick({ id: sfB.id, name: sfB.name, altM: Math.max(0, sfAlt), radiusKm: sfB.radius_km });
+      } else {
+        window.lbSurface.tick(null);
+      }
+    }
     camera.near = Math.max(0.0008, camR * 0.0012);
     camera.far = Math.max(900, camR * 12);
     if (mode === 'cosmos') {
@@ -1642,9 +1653,14 @@
 
   var dragging = false, lx = 0, ly = 0, spinBody = null, lastSpinX = 0;
   function minZoom() {
-    if (mode === 'real') return 0.03;
     if (mode === 'deepsky') return 0.00004;
     if (mode === 'galaxies') return 0.0012;
+    // 2.9 — أقرب مسافة بقت مربوطة بنصف قطر الجسم المختار، مش رقم ثابت
+    var fb = byId[focusId];
+    if ((mode === 'simple' || mode === 'real') && fb && fb.radius_km && fb.id !== 'sun') {
+      return Math.max(1e-7, bodyRadius(fb) * 1.03);
+    }
+    if (mode === 'real') return 0.03;
     return 0.02;
   }
   function maxZoom() {
@@ -2816,5 +2832,11 @@
 
   if (document.readyState === 'complete') boot();
   else window.addEventListener('load', boot);
+  // 2.9 — رجوع من وضع السطح: الكاميرا تبعد شوية عن الجسم
+  window.lbSurfExit = function () {
+    var b = byId[focusId];
+    if (b && b.radius_km) camRTarget = Math.max(0.12, bodyRadius(b) * 4.2);
+    userZoomed = false;
+  };
   window.addEventListener('resize', resize);
 })();

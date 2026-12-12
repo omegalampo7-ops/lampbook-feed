@@ -115,7 +115,7 @@ assert bmeta in h
 h = h.replace(bmeta, bmeta + '\n  <div id="bvideo" class="bvideo" hidden></div>', 1)
 
 assert '<script src="js/app.js"></script>' in h
-h = h.replace('<script src="js/app.js"></script>', '<script src="js/feed.js"></script>\n<script src="js/topics.js"></script>\n<script src="js/treasures.js"></script>\n<script src="js/apps.js"></script>\n<script src="js/app.js"></script>', 1)
+h = h.replace('<script src="js/app.js"></script>', '<script src="js/feed.js"></script>\n<script src="js/topics.js"></script>\n<script src="js/treasures.js"></script>\n<script src="js/apps.js"></script>\n<script src="js/surface.js"></script>\n<script src="js/app.js"></script>', 1)
 open(p, 'w', encoding='utf-8').write(h)
 
 # ---------- style.css ----------
@@ -149,6 +149,58 @@ new_other = """    video.href = D.channel;
     if (window.lbBodyVideo) window.lbBodyVideo(null);"""
 n = js.count(old_other)
 js = js.replace(old_other, new_other)
+
+
+# ---------- 2.9: وضع السطح + التكبير للمليمتر ----------
+sf_js = open('/tmp/build/patch/surface.js', encoding='utf-8').read()
+open(os.path.join(ROOT, 'js', 'surface.js'), 'w', encoding='utf-8').write(sf_js)
+
+old_minzoom = """  function minZoom() {
+    if (mode === 'real') return 0.03;
+    if (mode === 'deepsky') return 0.00004;
+    if (mode === 'galaxies') return 0.0012;
+    return 0.02;
+  }"""
+new_minzoom = """  function minZoom() {
+    if (mode === 'deepsky') return 0.00004;
+    if (mode === 'galaxies') return 0.0012;
+    // 2.9 — أقرب مسافة بقت مربوطة بنصف قطر الجسم المختار، مش رقم ثابت
+    var fb = byId[focusId];
+    if ((mode === 'simple' || mode === 'real') && fb && fb.radius_km && fb.id !== 'sun') {
+      return Math.max(1e-7, bodyRadius(fb) * 1.03);
+    }
+    if (mode === 'real') return 0.03;
+    return 0.02;
+  }"""
+assert old_minzoom in js, 'minZoom'
+js = js.replace(old_minzoom, new_minzoom, 1)
+
+old_near = "    camera.near = Math.max(0.0008, camR * 0.0012);"
+new_near = """    // 2.9 — وضع السطح: لما نقرب أوي من جسم، الطبقة المولّدة تاخد الشاشة
+    if (window.lbSurface && (mode === 'simple' || mode === 'real')) {
+      var sfB = byId[focusId];
+      if (sfB && sfB.radius_km && sfB.id !== 'sun') {
+        var sfRW = bodyRadius(sfB);
+        var sfAlt = (camR - sfRW) * (sfB.radius_km / sfRW) * 1000;   // metres above the surface
+        window.lbSurface.tick({ id: sfB.id, name: sfB.name, altM: Math.max(0, sfAlt), radiusKm: sfB.radius_km });
+      } else {
+        window.lbSurface.tick(null);
+      }
+    }
+    camera.near = Math.max(0.0008, camR * 0.0012);"""
+assert old_near in js, 'near hook'
+js = js.replace(old_near, new_near, 1)
+
+old_rs = "  window.addEventListener('resize', resize);"
+assert old_rs in js, 'resize listener'
+new_rs = """  // 2.9 — رجوع من وضع السطح: الكاميرا تبعد شوية عن الجسم
+  window.lbSurfExit = function () {
+    var b = byId[focusId];
+    if (b && b.radius_km) camRTarget = Math.max(0.12, bodyRadius(b) * 4.2);
+    userZoomed = false;
+  };
+  window.addEventListener('resize', resize);"""
+js = js.replace(old_rs, new_rs, 1)
 
 boot_anchor = "  if (document.readyState === 'complete') boot();"
 assert boot_anchor in js
