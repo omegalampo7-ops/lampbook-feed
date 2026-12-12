@@ -228,6 +228,43 @@ if '"period": 1.8' in txt:
     txt = txt.replace('"period": 1.8', '"period": 1.769', 1)
 open(cj, 'w', encoding='utf-8').write(txt)
 
+
+# ---------- قطب الأجسام اللي مالهاش تكستشر: صفوف التكستشر بتتقارب في نقطة ----------
+POLAR_JS = """  // قطب الكرة: صفوف التكستشر بتتقارب في نقطة، فالبلوبات بتطلع خطوط إشعاعية (نجمة).
+  // بنخلّي الصفوف القطبية متساوية أفقيًا، فالقطب يبقى قرص ناعم دوّار التماثل.
+  function polarSmooth(c, frac) {
+    try {
+      var g = c.getContext('2d'), w = c.width, h = c.height;
+      var band = Math.max(3, Math.round(h * frac));
+      var img = g.getImageData(0, 0, w, h), d = img.data;
+      for (var side = 0; side < 2; side++) {
+        for (var k = 0; k < band; k++) {
+          var y = side ? (h - 1 - k) : k;
+          var wgt = 1 - k / band;
+          var rr = 0, gg = 0, bb = 0, x, i, j;
+          for (x = 0; x < w; x++) { i = (y * w + x) * 4; rr += d[i]; gg += d[i + 1]; bb += d[i + 2]; }
+          rr /= w; gg /= w; bb /= w;
+          for (x = 0; x < w; x++) {
+            j = (y * w + x) * 4;
+            d[j] = d[j] * (1 - wgt) + rr * wgt;
+            d[j + 1] = d[j + 1] * (1 - wgt) + gg * wgt;
+            d[j + 2] = d[j + 2] * (1 - wgt) + bb * wgt;
+          }
+        }
+      }
+      g.putImageData(img, 0, 0);
+    } catch (e) {}
+  }
+"""
+old_bt = "  var bodyTexCache = {};\n  function bodyTexture(col) {"
+new_bt = "  var bodyTexCache = {};\n" + POLAR_JS + "  function bodyTexture(col) {"
+assert old_bt in js, 'bodyTexture anchor'
+js = js.replace(old_bt, new_bt, 1)
+old_bt2 = "    var t = new THREE.CanvasTexture(c);\n    bodyTexCache[col] = t; return t;"
+new_bt2 = "    polarSmooth(c, 0.26);\n    var t = new THREE.CanvasTexture(c);\n    bodyTexCache[col] = t; return t;"
+assert old_bt2 in js, 'bodyTexture call anchor'
+js = js.replace(old_bt2, new_bt2, 1)
+
 boot_anchor = "  if (document.readyState === 'complete') boot();"
 assert boot_anchor in js
 tr_js = open('/tmp/build/patch/treasure.js', encoding='utf-8').read()

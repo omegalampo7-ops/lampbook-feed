@@ -151,6 +151,31 @@
     return fitDistance(target * 1.08);
   }
   var bodyTexCache = {};
+  // قطب الكرة: صفوف التكستشر بتتقارب في نقطة، فالبلوبات بتطلع خطوط إشعاعية (نجمة).
+  // بنخلّي الصفوف القطبية متساوية أفقيًا، فالقطب يبقى قرص ناعم دوّار التماثل.
+  function polarSmooth(c, frac) {
+    try {
+      var g = c.getContext('2d'), w = c.width, h = c.height;
+      var band = Math.max(3, Math.round(h * frac));
+      var img = g.getImageData(0, 0, w, h), d = img.data;
+      for (var side = 0; side < 2; side++) {
+        for (var k = 0; k < band; k++) {
+          var y = side ? (h - 1 - k) : k;
+          var wgt = 1 - k / band;
+          var rr = 0, gg = 0, bb = 0, x, i, j;
+          for (x = 0; x < w; x++) { i = (y * w + x) * 4; rr += d[i]; gg += d[i + 1]; bb += d[i + 2]; }
+          rr /= w; gg /= w; bb /= w;
+          for (x = 0; x < w; x++) {
+            j = (y * w + x) * 4;
+            d[j] = d[j] * (1 - wgt) + rr * wgt;
+            d[j + 1] = d[j + 1] * (1 - wgt) + gg * wgt;
+            d[j + 2] = d[j + 2] * (1 - wgt) + bb * wgt;
+          }
+        }
+      }
+      g.putImageData(img, 0, 0);
+    } catch (e) {}
+  }
   function bodyTexture(col) {
     if (bodyTexCache[col]) return bodyTexCache[col];
     var c = document.createElement('canvas'); c.width = 256; c.height = 128;
@@ -169,6 +194,7 @@
       x.fillStyle = 'rgba(255,255,255,0.05)';
       x.beginPath(); x.arc(cx, cy, cr * 0.8, 0, 6.2832); x.fill();
     }
+    polarSmooth(c, 0.26);
     var t = new THREE.CanvasTexture(c);
     bodyTexCache[col] = t; return t;
   }
