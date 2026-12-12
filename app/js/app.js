@@ -448,6 +448,14 @@
       if (b.id === 'sun') {
         if (!sunMat) { mat.map = sunTexture(); mat.color.set(0xffffff); mat.needsUpdate = true; }
       } else if (b.tex && !texBroken) {
+        // Paint the body immediately with a procedural surface in its own
+        // colour. Until the real texture arrives the material had no map at
+        // all, so the body rendered as a black disc with only its glow around
+        // it for the first seconds of every load. A colour-matched placeholder
+        // reads as the planet from the first frame; the real map replaces it
+        // when it lands.
+        var seed = bodyTexture(b.col || '#888888');
+        mat.map = seed; mat.needsUpdate = true; m.userData.loTex = seed;
         loadTex(b.tex, function (t) {
           mat.map = t; mat.needsUpdate = true; m.userData.loTex = t;
           var bf = BUMP[b.id];
