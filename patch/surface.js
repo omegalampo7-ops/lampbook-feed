@@ -16,10 +16,11 @@
     venus: 'sand', mars: 'sand', io: 'sand', titan: 'sand',
     earth: 'water', europa: 'ice', ganymede: 'ice', triton: 'ice', pluto: 'ice'
   };
-  var WMIN = 0.001, WMAX = 60000, ENTER_M = 200000, EXIT_W = 150000;
+  var WMIN = 0.06, WMAX = 60000, ENTER_M = 200000, EXIT_W = 150000;
 
   var ov, cv, gl, prog, U = {}, elName, elScale, btnBack;
   var mark = [0, 0, 0];
+  var perf = false, lastMs = 0;
   var on = false, blending = false, blendT0 = 0, W = 20000, Wt = 20000, jumping = false, lastT = 0;
   var kind = 'rock', bodyName = '', dirty = true, lastDraw = 0, frames = 0, CW = 1, CH = 1;
 
@@ -69,23 +70,23 @@
        العالم بالمتر (w). أحجام الطبقات على سلّم ٣× بالظبط: ٣^٤، ٣^٣، ... متر.
        يعني أي تفصيلة عندها إحداثي أرضي ثابت، ولما تقرّب بتكبر على الشاشة زي أي حاجة حقيقية.
        الطبقة الأصغر بتظهر بقوة صفر لما تبقى ٤ بكسل، وتقوى لحد ما تبقى ١٢ بكسل — فتظهر تدريجياً. */
-    'float H(vec2 w,float base,float w0){',
-    ' float h=fbm(vec3(w/1400.0,1.7))*1400.0*0.020;',       // تضاريس كبيرة
-    ' h+=fbm(vec3(w/90.0,4.3))*90.0*0.045;',                 // تموجات متوسطة
-    ' float s=base,amp=w0;',
-    ' for(int k=0;k<5;k++){',
-    '  h+=grain(w/s+vec2(11.3*float(k),7.7*float(k)))*s*0.075*amp;',
-    '  if(k>=3)h+=crat(w/(s*7.0)+vec2(3.1*float(k),5.3*float(k)))*s*0.16*amp;',
-    '  s*=3.0;amp=1.0;}',
+    'float H(vec2 w,float W){',
+    ' float h=fbm(vec3(w/1400.0,1.7))*1400.0*0.018;',
+    ' h+=fbm(vec3(w/90.0,4.3))*90.0*0.030;',
+    ' float s=0.004;',
+    ' for(int k=0;k<10;k++){',
+    '  float v=smoothstep(W/60.0,W/16.0,s)*(1.0-smoothstep(W*0.40,W*1.1,s));',
+    '  if(v>0.02){',
+    '   float amp=0.10*(1.0+0.45*smoothstep(W*0.25,W*1.0,s));',
+    '   h+=grain(w/s+vec2(float(k)*7.31,float(k)*3.17))*s*amp*v;',
+    '   if(k>=6)h+=crat(w/(s*3.0)+vec2(float(k)*2.1,1.7))*s*0.20*v;',
+    '  }',
+    '  s*=3.0;}',
     ' return h;}',
     'void main(){',
     ' vec2 w=(gl_FragCoord.xy-0.5*uRes)*uMpp+uCam;',
-    ' float s0=4.0*uMpp;',
-    ' float lv=log(s0)/1.0986123;',                 // log3
-    ' float base=pow(3.0,ceil(lv));',               // أصغر طبقة: قوة ٣ أكبر من أو تساوي ٤ بكسل
-    ' float w0=smoothstep(1.15,2.6,base/s0);',
     ' float eps=2.0*uMpp;',
-    ' float h0=H(w,base,w0),hx=H(w+vec2(eps,0.0),base,w0),hy=H(w+vec2(0.0,eps),base,w0);',
+    ' float h0=H(w,uW),hx=H(w+vec2(eps,0.0),uW),hy=H(w+vec2(0.0,eps),uW);',
     ' float slope=1.9;',
     ' vec3 nrm=normalize(vec3(slope*(h0-hx)/eps,slope*(h0-hy)/eps,1.0));',
     ' vec3 L=normalize(vec3(-0.88,0.20,0.40));',
@@ -267,7 +268,9 @@
     gl.uniform3fv(U.uBase, pal[0]);
     gl.uniform3fv(U.uDark, pal[1]);
     gl.uniform3fv(U.uLight, pal[2]);
+    var t0 = perf ? performance.now() : 0;
     gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (perf) { gl.finish(); lastMs = performance.now() - t0; }
     elScale.textContent = fmt(W * (64 / CW));
   }
 
@@ -307,6 +310,8 @@
     },
     isOn: function () { return on; },
     jump: function () { jumping = true; Wt = WMIN; },
+    perf: function (v) { perf = !!v; },
+    lastMs: function () { return lastMs; },
     mark: function (x, y, r) { mark = [x, y, r]; dirty = true; },
     setW: function (m) { W = Wt = Math.max(WMIN, Math.min(WMAX, m)); jumping = false; dirty = true; },
     state: function () { return { on: on, blending: blending, W: W, opacity: ov ? ov.style.opacity : null, kind: kind, gl: !!gl, frames: frames }; },
