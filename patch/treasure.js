@@ -333,7 +333,7 @@
     if (!curTre || !curTre.videoId) return;
     var v = videoById(curTre.videoId);
     if (v) { var vv2 = {}; for (var k2 in v) vv2[k2] = v[k2];
-      vv2.url = 'https://www.youtube.com/watch?v=' + curTre.videoId + (curTre.t != null ? ('&t=' + Math.round(curTre.t)) : '');
+      vv2.url = 'https://www.youtube.com/watch?v=' + curTre.videoId + (curTre.t != null ? ('&t=' + Math.floor(curTre.t)) : '');
       playVideo(vv2); }
     else playVideo({ id: curTre.videoId, title: curTre.title, url: 'https://www.youtube.com/watch?v=' + curTre.videoId });
   };

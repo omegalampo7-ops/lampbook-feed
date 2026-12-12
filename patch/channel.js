@@ -153,6 +153,8 @@
     FEED = f;
     try { localStorage.setItem('lbfeed', JSON.stringify(f)); } catch (e) {}
     renderChannel(); linkBodies();
+    // الفيد بيوصل من النت بعد ما الكنوز اتحمّلت: من غير ده كنز فيديو جديد يفضل مخفي لحد ما التطبيق يتقفل ويتفتح
+    try { if (window.LBTREASURES) { renderCab(); syncBeacons(); } } catch (e) {}
   }
 
   function renderChannel() {
