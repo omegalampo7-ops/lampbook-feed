@@ -1811,9 +1811,14 @@
     bname.textContent = b.name;
     var meta = [];
     if (b.id !== 'sun') {
-      meta.push('زمن الدورة حول الشمس: ' + ar(b.period) + ' يوم أرضي');
+      if (b.parent && byId[b.parent]) {
+        meta.push('زمن الدورة حول ' + byId[b.parent].name + ': ' + ar(b.period) + ' يوم أرضي');
+        meta.push('زمن الدورة حول الشمس: ' + ar(byId[b.parent].period) + ' يوم أرضي');
+      } else {
+        meta.push('زمن الدورة حول الشمس: ' + ar(b.period) + ' يوم أرضي');
+      }
       meta.push('نصف القطر: ' + ar(b.radius_km.toLocaleString('en-US')) + ' كم');
-      if (b.a) meta.push('بُعد المدار: ' + ar(b.a) + ' وحدة فلكية');
+      if (b.a) meta.push('بُعد المدار: ' + ar(+b.a.toFixed(5)) + ' وحدة فلكية');
     } else {
       meta.push('نصف القطر: ' + ar(b.radius_km.toLocaleString('en-US')) + ' كم');
     }
@@ -2654,7 +2659,7 @@
     var fl = fillLight();
     var tOpen = document.body.classList.contains('treasure');
     if (fl) {
-      fl.intensity = tOpen ? 0.5 : 0;
+      fl.intensity = tOpen ? 0.14 : 0;
       if (tOpen) { fl.position.copy(camera.position); fl.distance = Math.max(1e-4, camR * 1.5); }
     }
 

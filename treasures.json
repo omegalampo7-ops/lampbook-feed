@@ -85,20 +85,20 @@
     },
     {
       "id": "titan-lake",
-      "title": "بحيرة ميثان على تيتان",
+      "title": "بحر كراكن",
       "icon": "drop",
       "body": "titan",
-      "lat": 79.0,
-      "lon": -248.0,
-      "place": "بحر ليجيا — أكبر بحر على تيتان",
+      "lat": 68.0,
+      "lon": -310.0,
+      "place": "بحر كراكن — أكبر بحر على تيتان (٤٠٠ ألف كم²)",
       "place_source": {
-        "name": "Wikipedia — Ligeia Mare (Titan, 79.0°N 248.0°W)",
-        "url": "https://en.wikipedia.org/wiki/Ligeia_Mare"
+        "name": "Wikipedia — Kraken Mare (Titan, 68°N 310°W; largest sea on Titan)",
+        "url": "https://en.wikipedia.org/wiki/Kraken_Mare"
       },
       "achievement": {
         "id": "ach-titan-lake",
-        "title": "بحيرة ميثان على تيتان",
-        "desc": "وقفت على شط بحيرة على تيتان — بس اللي فيها ميثان مش ماء."
+        "title": "بحر كراكن",
+        "desc": "وقفت على شط أكبر بحر على تيتان — ميثان وإيثان سائل."
       },
       "match": [
         "تيتان",

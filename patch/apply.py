@@ -202,6 +202,31 @@ new_rs = """  // 2.9 — رجوع من وضع السطح: الكاميرا تب�
   window.addEventListener('resize', resize);"""
 js = js.replace(old_rs, new_rs, 1)
 
+# ---------- 2.9.1: تصحيح تسمية زمن الدورة (القمر بيلف حول كوكبه مش حول الشمس) ----------
+old_period = """      meta.push('زمن الدورة حول الشمس: ' + ar(b.period) + ' يوم أرضي');"""
+new_period = """      if (b.parent && byId[b.parent]) {
+        meta.push('زمن الدورة حول ' + byId[b.parent].name + ': ' + ar(b.period) + ' يوم أرضي');
+        meta.push('زمن الدورة حول الشمس: ' + ar(byId[b.parent].period) + ' يوم أرضي');
+      } else {
+        meta.push('زمن الدورة حول الشمس: ' + ar(b.period) + ' يوم أرضي');
+      }"""
+assert old_period in js, 'period label'
+js = js.replace(old_period, new_period, 1)
+
+old_au = "if (b.a) meta.push('\u0628\u064f\u0639\u062f \u0627\u0644\u0645\u062f\u0627\u0631: ' + ar(b.a) + ' \u0648\u062d\u062f\u0629 \u0641\u0644\u0643\u064a\u0629');"
+new_au = "if (b.a) meta.push('\u0628\u064f\u0639\u062f \u0627\u0644\u0645\u062f\u0627\u0631: ' + ar(+b.a.toFixed(5)) + ' \u0648\u062d\u062f\u0629 \u0641\u0644\u0643\u064a\u0629');"
+assert old_au in js, 'au line'
+js = js.replace(old_au, new_au, 1)
+
+# أرقام دورات الأقمار: القيم المقرّبة كانت بعيدة (أوروبا ٣٫٦ → ٣٫٥٥، آيو ١٫٨ → ١٫٧٧)
+cj = os.path.join(ROOT, 'js', 'content.js')
+txt = open(cj, encoding='utf-8').read()
+if '"id": "europa"' in txt and '"period": 3.6' in txt:
+    txt = txt.replace('"period": 3.6', '"period": 3.551', 1)
+if '"period": 1.8' in txt:
+    txt = txt.replace('"period": 1.8', '"period": 1.769', 1)
+open(cj, 'w', encoding='utf-8').write(txt)
+
 boot_anchor = "  if (document.readyState === 'complete') boot();"
 assert boot_anchor in js
 tr_js = open('/tmp/build/patch/treasure.js', encoding='utf-8').read()

@@ -127,3 +127,9 @@ body.appsopen #sheet,body.appsopen #hud,body.appsopen #chips,body.appsopen #mode
 .cab-card.app{text-decoration:none}
 .cab-card.app .cab-med{filter:none;opacity:1;border-color:#4a3d26;background:#1a1409;font-size:13px;font-weight:800;color:#E8C766;letter-spacing:.3px}
 .app-tag{font-size:9.5px;color:#8C8069;border:1px solid #2c2417;border-radius:999px;padding:2px 7px;white-space:nowrap}
+
+/* 2.9.1 — خزانة الإنجازات على قد المحتوى، ومشغّل القناة بعيد عن سطر التلميح */
+body.cabopen #cab{height:auto;max-height:74vh}
+body.cabopen #cab .chv-body{overflow-y:auto;max-height:calc(74vh - 84px);padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+#chbtn{bottom:46px}
+#hint{bottom:10px}
