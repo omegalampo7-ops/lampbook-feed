@@ -71,7 +71,7 @@
     'void main(){',
     '  vec3 V = normalize(cameraPosition - vW);',
     '  float fres = pow(1.0 - clamp(abs(V.y), 0.0, 1.0), 3.0);',
-    '  vec3 col = mix(uDeep, uSky, clamp(fres * 0.62, 0.0, 0.72));',
+    '  vec3 col = mix(uDeep, uSky, clamp(fres * 0.40, 0.0, 0.50));',
     '  float a1 = vP.x * 0.92 + vP.z * 0.39;',
     '  float a2 = vP.x * -0.47 + vP.z * 0.88;',
     '  float rip2 = sin(a1 * 5.3 + uT * 1.9) * 0.5 + sin(a2 * 3.1 - uT * 1.3) * 0.35',
@@ -142,6 +142,8 @@
     for (var i = 0; i < pos.count; i++) {
       var x = pos.getX(i), z = pos.getZ(i);
       var d = Math.sqrt(x * x + z * z);
+      var wob = (fbm(x * 0.33 + 5.1, z * 0.33 + 2.3) - 0.5) * 2.2;
+      d = Math.max(0, d + wob);
       var edge = Math.max(0, d - 5.2);
       var hgt = Math.pow(edge, 1.35) * 0.16 + (fbm(x * 0.28, z * 0.28) - 0.5) * Math.min(2.4, edge * 0.5);
       var basin = 1.0 - Math.min(1, Math.max(0, (d - 3.4) / 2.2));
@@ -161,7 +163,7 @@
     var wm = new T.ShaderMaterial({
       uniforms: {
         uT: { value: 0 },
-        uSky: { value: new T.Color(0x4a2610) },
+        uSky: { value: new T.Color(0x2a1206) },
         uDeep: { value: new T.Color(0x050403) },
         uSun: { value: new T.Color(0xffc27a) },
         uSplash: { value: new T.Vector2(0.5, 0.46) }
@@ -182,7 +184,7 @@
     }
     sg.computeVertexNormals();
     var stone = new T.Mesh(sg, new T.MeshStandardMaterial({ color: 0x6b5a48, roughness: 0.9, metalness: 0.05 }));
-    stone.position.set(0.2, 3.1, -0.4);
+    stone.position.set(0.15, 1.85, 2.2);
     sc.add(stone);
     st.stone = stone;
 
@@ -225,14 +227,14 @@
     var w = st.water;
     if (!w) return;
     w.material.uniforms.uT.value = t;
-    st.cam.position.x = Math.sin(t * 0.10) * 0.7;
-    st.cam.position.y = 2.35 + Math.sin(t * 0.17) * 0.07;
-    st.cam.lookAt(0, 0.05 + Math.sin(t * 0.13) * 0.03, -1.2);
+    st.cam.position.x = Math.sin(t * 0.10) * 0.45;
+    st.cam.position.y = 1.15 + Math.sin(t * 0.17) * 0.05;
+    st.cam.lookAt(0, -0.10 + Math.sin(t * 0.13) * 0.02, -2.4);
 
     var fall = 1.35, sink = 3.6, s = st.stone;
     if (t < fall) {
       var k = t / fall;
-      s.position.y = 3.1 - 3.1 * k * k;
+      s.position.y = 1.85 - 1.85 * k * k;
       s.rotation.x = k * 2.2; s.rotation.z = k * 1.4;
       s.visible = true;
       st.rings.forEach(function (r) { r.material.opacity = 0; });
