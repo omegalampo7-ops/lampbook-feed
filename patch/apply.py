@@ -1,6 +1,16 @@
 import io, os, shutil, sys
 
-ROOT = os.environ.get('LB_ROOT', '/tmp/build/assets')
+PDIR = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.environ.get('LB_ROOT', os.path.join(os.path.dirname(PDIR), 'assets'))
+
+
+def read_patch(name):
+    """ملف patch من مجلد السكربت نفسه — ممنوع أي مسار ثابت."""
+    fp = os.path.join(PDIR, name)
+    if not os.path.exists(fp):
+        raise PatchError('ملف الـpatch ناقص: %s — البناء واقف.' % fp)
+    with open(fp, encoding='utf-8') as f:
+        return f.read()
 
 
 class PatchError(Exception):
@@ -51,8 +61,8 @@ def sub_once(text, old, new, name):
     if old in text:
         return text.replace(old, new, 1)
     raise PatchError('%s: مش لاقي النص الأصلي (%r) في %s.' % (name, old[:70], ROOT))
-ch_js = open('/tmp/build/patch/channel.js', encoding='utf-8').read()
-extra_css = open('/tmp/build/patch/extra.css', encoding='utf-8').read()
+ch_js = read_patch('channel.js')
+extra_css = read_patch('extra.css')
 
 # ---------- index.html ----------
 p = os.path.join(ROOT, 'index.html')
@@ -218,7 +228,9 @@ else:
 # ---------- ملفات الموديلات: تتنسخ كملفات مستقلة في js/ ----------
 MODEL_FILES = ['numbers_ui.js', 'bh.js', 'titan.js']
 for mf in MODEL_FILES:
-    src_p = '/tmp/build/patch/' + mf
+    src_p = os.path.join(PDIR, mf)
+    if not os.path.exists(src_p):
+        raise PatchError('ملف الـpatch ناقص: %s — البناء واقف.' % src_p)
     if not os.path.exists(src_p):
         raise PatchError('apply.py: مش لاقي %s — ملف الموديل ناقص.' % src_p)
     shutil.copyfile(src_p, os.path.join(ROOT, 'js', mf))
@@ -226,7 +238,7 @@ for mf in MODEL_FILES:
         raise PatchError('apply.py: فشل نسخ %s إلى %s.' % (mf, ROOT))
 
 # ---------- 2.9: وضع السطح + التكبير للمليمتر ----------
-sf_js = open('/tmp/build/patch/surface.js', encoding='utf-8').read()
+sf_js = read_patch('surface.js')
 open(os.path.join(ROOT, 'js', 'surface.js'), 'w', encoding='utf-8').write(sf_js)
 
 old_minzoom = """  function minZoom() {
@@ -333,8 +345,8 @@ new_bt2 = "    polarSmooth(c, 0.26);\n    var t = new THREE.CanvasTexture(c);\n 
 js = sub_once(js, old_bt2, new_bt2, 'app.js: نداء polarSmooth')
 
 boot_anchor = "  if (document.readyState === 'complete') boot();"
-tr_js = open('/tmp/build/patch/treasure.js', encoding='utf-8').read()
-ap_js = open('/tmp/build/patch/apps.js', encoding='utf-8').read()
+tr_js = read_patch('treasure.js')
+ap_js = read_patch('apps.js')
 missing = [blk.rstrip() for blk in (ch_js, tr_js, ap_js) if blk.rstrip() not in js]
 if missing:
     if boot_anchor not in js:
@@ -361,3 +373,13 @@ bad = [name for name, ok in checks if not ok]
 if bad:
     raise PatchError('الناتج ناقص: ' + '، '.join(bad) + ' — البناء اتمنع.')
 print('checks ok: ' + '، '.join(n for n, _ in checks))
+
+
+# ---- بصمة ملفات الـpatch: إثبات إن اللي اتبنى هو اللي في الريبو ----
+import hashlib
+_fp = []
+for _n in sorted(os.listdir(PDIR)):
+    if _n.endswith(('.js', '.css', '.py')):
+        _h = hashlib.sha256(open(os.path.join(PDIR, _n), 'rb').read()).hexdigest()[:12]
+        _fp.append('%s=%s' % (_n, _h))
+print('patch fingerprint: ' + ' '.join(_fp))
