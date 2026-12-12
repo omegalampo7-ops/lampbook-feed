@@ -288,6 +288,7 @@
 
   window.lbSurface = {
     tick: function (o) {
+      if (window.__surfLock) { if (!on && o) open(o); return; }   // قفل تشخيصي للقياس بس
       if (!o) { if (on) close(); return; }
       if (!on) { if (o.altM <= ENTER_M && o.altM >= 0) open(o); return; }
       bodyName = o.name || bodyName;
