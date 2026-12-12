@@ -180,7 +180,7 @@
     build: function (sc, st) {
       sc.fog = null;
       if (st.hemi) { st.hemi.color.setHex(0xcfe8ff); st.hemi.groundColor.setHex(0x061018); st.hemi.intensity = 0.75; }
-      if (st.sun) { st.sun.color.setHex(0xffffff); st.sun.intensity = 2.4; st.sun.position.set(2, 8, 4); }
+      if (st.sun) { st.sun.color.setHex(0xffffff); st.sun.intensity = 2.6; st.sun.position.set(3, 9, 6); }
       var cv2 = document.createElement('canvas'); cv2.width = cv2.height = 512;
       var g = cv2.getContext('2d');
       var seed = 99; function rnd() { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
@@ -203,23 +203,40 @@
         g.stroke();
       }
       var tex = new T.CanvasTexture(cv2);
-      var iceMat = new T.MeshStandardMaterial({ map: tex, color: 0xdff2fb, roughness: 0.55, metalness: 0.05 });
-      function slab(sx, rot, px) {
-        var m = new T.Mesh(new T.BoxGeometry(3.4, 5.0, 1.8), iceMat);
-        m.position.set(px, 0.2, 0); m.rotation.z = rot; m.rotation.y = sx * 0.10; sc.add(m);
-        return m;
+      var grad = g.createLinearGradient(0, 0, 0, 512);
+      grad.addColorStop(0, 'rgba(255,255,255,0.55)');
+      grad.addColorStop(0.45, 'rgba(255,255,255,0.10)');
+      grad.addColorStop(1, 'rgba(10,40,60,0.45)');
+      g.fillStyle = grad; g.fillRect(0, 0, 512, 512);
+      var iceMat = new T.MeshStandardMaterial({ map: tex, color: 0xdcefff, roughness: 0.45, metalness: 0.05 });
+      var chasm = new T.Mesh(new T.BoxGeometry(3.2, 9, 1.2),
+        new T.MeshBasicMaterial({ color: 0x02070c }));
+      chasm.position.set(0, 0, -0.9); sc.add(chasm);
+      var SEED = 7;
+      function rr2() { SEED = (SEED * 1103515245 + 12345) & 0x7fffffff; return SEED / 0x7fffffff; }
+      var jagL = [], jagR = [], kk;
+      for (kk = 0; kk <= 26; kk++) { jagL.push(0.26 + rr2() * 0.42); jagR.push(0.26 + rr2() * 0.42); }
+      function buildSide(side, jag) {
+        var W = 4.8, TOP = 3.4, BOT = -3.4, sh = new T.Shape();
+        sh.moveTo(side * W, BOT);
+        for (var k = 0; k <= 26; k++) {
+          var y = BOT + (TOP - BOT) * k / 26;
+          sh.lineTo(side * jag[k], y);
+        }
+        sh.lineTo(side * W, TOP);
+        sh.closePath();
+        var geo = new T.ExtrudeGeometry(sh, { depth: 1.9, bevelEnabled: false });
+        var m = new T.Mesh(geo, iceMat);
+        m.position.set(0, 0, -0.95);
+        sc.add(m);
       }
-      slab(-1, 0.06, -2.0);
-      slab(1, -0.07, 2.0);
-      var chasm = new T.Mesh(new T.BoxGeometry(1.1, 4.9, 1.6),
-        new T.MeshBasicMaterial({ color: 0x03090f }));
-      chasm.position.set(0, 0.0, 0.1); sc.add(chasm);
-      for (var q = 0; q < 26; q++) {
-        var b = new T.Mesh(new T.BoxGeometry(0.5 + Math.random() * 1.1, 0.3 + Math.random() * 0.9, 1.2),
-          new T.MeshStandardMaterial({ map: tex, color: 0xe8f7ff, roughness: 0.5 }));
+      buildSide(-1, jagL); buildSide(1, jagR);
+      for (var q = 0; q < 22; q++) {
+        var b = new T.Mesh(new T.BoxGeometry(0.35 + Math.random() * 0.9, 0.25 + Math.random() * 0.55, 1.2),
+          new T.MeshStandardMaterial({ color: 0xf2fbff, roughness: 0.45 }));
         var side = q % 2 ? 1 : -1;
-        b.position.set(side * (0.7 + Math.random() * 1.5), 2.35 + Math.random() * 0.35, 0.2 - Math.random() * 0.6);
-        b.rotation.set(Math.random() * 0.4, Math.random() * 0.6, (Math.random() - 0.5) * 0.5);
+        b.position.set(side * (0.6 + Math.random() * 2.0), 2.55 + Math.random() * 0.4, 0.3 - Math.random() * 0.8);
+        b.rotation.set(Math.random() * 0.5, Math.random() * 0.7, (Math.random() - 0.5) * 0.6);
         sc.add(b);
       }
       var sc2 = document.createElement('canvas'); sc2.width = sc2.height = 128;
