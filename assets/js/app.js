@@ -2603,6 +2603,8 @@
   // كنز بيظهر بس لو ليه فيديو منشور فعلاً على القناة (مش مجرد id في البيانات)
   function treVisible(t) {
     if (!t || !t.videoId) return false;
+    // كنز الموديل ما يظهرش في نسخة قديمة من التطبيق مفيهاش كود الموديل
+    if (t.model && !window['open_' + t.model]) return false;
     return !!videoById(t.videoId);
   }
   function visibleTreasures() {
@@ -2773,6 +2775,11 @@
     claim.classList.toggle('done', done);
     var play = tEl('tc-play');
     play.style.display = t.videoId ? '' : 'none';
+    var tm = tEl('tc-time');
+    if (tm) {
+      if (t.t != null) { tm.textContent = 'اللحظة في الفيديو: ' + mmss(t.t); tm.style.display = ''; }
+      else { tm.textContent = 'اللحظة في الفيديو: مش متسجلة'; tm.style.display = ''; }
+    }
     var md = tEl('tc-model');
     if (md) {
       if (t.model) { md.style.display = ''; md.onclick = function () { openModelFor(curTre); }; }
@@ -2814,6 +2821,8 @@
     tEl('tc-claim').classList.add('done');
     toast('إنجاز جديد: ' + curTre.achievement.title);
     renderCab(); updateAchBtn();
+    // الإنجاز بيفتح حاجة فعلاً: لو الكنز ليه موديل، الموديل هو المكافأة
+    if (curTre.model) setTimeout(function () { openModelFor(curTre); }, 420);
   }
 
   function toast(msg) {
@@ -2851,6 +2860,13 @@
     updateAchBtn();
   }
   function bodyName(id) { return byId[id] ? byId[id].name : id; }
+
+  // ٩٠ ثانية → ١:٣٠ بأرقام عربية-هندية
+  function mmss(sec) {
+    var s2 = Math.max(0, Math.round(sec));
+    var m = Math.floor(s2 / 60), r = s2 % 60;
+    return ar(m) + ':' + (r < 10 ? '٠' : '') + ar(r);
+  }
 
   function openModelFor(t) {
     if (!t || !t.model) return;
@@ -2894,7 +2910,9 @@
   if (tcPlay) tcPlay.onclick = function () {
     if (!curTre || !curTre.videoId) return;
     var v = videoById(curTre.videoId);
-    if (v) playVideo(v);
+    if (v) { var vv2 = {}; for (var k2 in v) vv2[k2] = v[k2];
+      vv2.url = 'https://www.youtube.com/watch?v=' + curTre.videoId + (curTre.t != null ? ('&t=' + Math.round(curTre.t)) : '');
+      playVideo(vv2); }
     else playVideo({ id: curTre.videoId, title: curTre.title, url: 'https://www.youtube.com/watch?v=' + curTre.videoId });
   };
   var achBtn = tEl('achbtn'); if (achBtn) achBtn.onclick = openCab;
@@ -2919,10 +2937,12 @@
     ach: function () { return achState; },
     renderCab: renderCab,
     open: openTreasure,
-    play: function (id) {
+    play: function (id, at) {
       if (!id) return;
       var v = videoById(id);
-      playVideo(v || { id: id, title: 'LampBook', url: 'https://www.youtube.com/watch?v=' + id });
+      var base = 'https://www.youtube.com/watch?v=' + id + (at != null ? ('&t=' + Math.round(at)) : '');
+      if (v) { var vv = {}; for (var k in v) vv[k] = v[k]; vv.url = base; playVideo(vv); }
+      else playVideo({ id: id, title: 'LampBook', url: base });
     }
   };
 

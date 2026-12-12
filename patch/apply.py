@@ -29,6 +29,7 @@ overlays = '''<section id="tcard" aria-label="كنز">
     <button id="tc-close" class="vc-x" type="button" aria-label="إغلاق">✕</button>
   </div>
   <div class="tc-quote" id="tc-quote"></div>
+  <div class="tc-time" id="tc-time"></div>
   <div class="tc-acts">
     <button id="tc-claim" class="vc-b main" type="button">خد الإنجاز</button>
     <a id="tc-src" class="vc-b" href="#" target="_blank" rel="noopener">المصدر العلمي</a>

@@ -16,7 +16,7 @@
     venus: 'sand', mars: 'sand', io: 'sand', titan: 'sand',
     earth: 'water', europa: 'ice', ganymede: 'ice', triton: 'ice', pluto: 'ice'
   };
-  var WMIN = 0.02, WMAX = 60000, ENTER_M = 200000, EXIT_W = 150000;
+  var WMIN = 0.001, WMAX = 60000, ENTER_M = 200000, EXIT_W = 150000;
 
   var ov, cv, gl, prog, U = {}, elName, elScale, btnBack;
   var on = false, blending = false, blendT0 = 0, W = 20000, Wt = 20000, jumping = false, lastT = 0;

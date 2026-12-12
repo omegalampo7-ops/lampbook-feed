@@ -133,3 +133,5 @@ body.cabopen #cab{height:auto;max-height:74vh}
 body.cabopen #cab .chv-body{overflow-y:auto;max-height:calc(74vh - 84px);padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
 #chbtn{bottom:46px}
 #hint{bottom:10px}
+
+.tc-time{font-size:10.5px;color:#8E7C57;margin:-2px 2px 4px}
