@@ -39,12 +39,15 @@
     'float worley(vec2 p){vec2 n=floor(p),f=fract(p);float d=1e9;',
     ' for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 g=vec2(float(i),float(j));vec2 o=h22(n+g);vec2 r=g+o-f;d=min(d,dot(r,r));}',
     ' return sqrt(d);}',
-    // حصاة: مسافة ناعمة + ارتفاع مختلف لكل خلية، عشان متبقاش حقل بلورات متساوي
-    'float grain(vec2 p){vec2 n=floor(p),f=fract(p);float best=1e9,bh=0.5;',
-    ' for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 g=vec2(float(i),float(j));vec2 o=h22(n+g);vec2 r=g+o-f;',
-    '  float dd=dot(r,r);if(dd<best){best=dd;bh=h21(n+g+5.0);}}',
-    ' float d=sqrt(best);',
-    ' return (1.0-smoothstep(0.05,0.92,d))*(0.35+bh*0.95);}',
+    // حصاة: F1 بس، والارتفاع بيتخلط بنعومة بين الخلايا — مفيش خطوط حواف
+    'float grain(vec2 p){vec2 n=floor(p),f=fract(p);float acc=0.0,ws=0.0;',
+    ' for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){',
+    '  vec2 g=vec2(float(i),float(j));vec2 o=h22(n+g);vec2 r=g+o-f;',
+    '  float d=length(r);',
+    '  float w=exp(-12.0*d*d);',
+    '  acc+=w*(1.0-d*0.85)*(0.30+h21(n+g+5.0));',
+    '  ws+=w;}',
+    ' return acc/max(ws,1e-4);}',
     // فوهات: مركز جوّا الخلية (شبه-Poisson) + قاع مقعّر + حافة مرتفعة
     'float craters(vec2 p){vec2 n=floor(p),f=fract(p);float h=0.0;',
     ' for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){',
@@ -53,20 +56,24 @@
     '  if(skip>0.72) continue;',                       // مش كل خلية فيها فوهة
     '  vec2 o=h22(c0+7.3);',
     '  float rad=0.10+pow(h21(c0+3.1),2.0)*0.42;',      // أحجام متباينة: كتير صغير وشوية كبير
+    '  float ero=h21(c0+41.3);',                        // تآكل: 0 جديد بحواف حادة، 1 قديم متهالك
     '  vec2 c=g+vec2(0.15)+o*0.70;',
     '  float d=length(f-c)/rad;',
-    '  float bowl=(d<1.0)?((d*d-1.0)*0.70):0.0;',
-    '  float rim=exp(-pow((d-0.96)/0.16,2.0))*0.13;',
+    '  float bowl=(d<1.0)?((d*d-1.0)*(0.70-0.35*ero)):0.0;',
+    '  float rw=0.09+0.16*ero;',                        // الحافة القديمة أعرض وأقل
+    '  float rim=exp(-pow((d-0.96)/rw,2.0))*(0.16-0.10*ero);',
     '  h+=bowl+rim;}',
     ' return h;}',
     'float H(vec2 q){',
     ' float depth=clamp(log2(20000.0/max(uW,0.001))/6.0,0.0,1.0);',   // 0 = من المدار، 1 = عند المليمتر
     ' float big=fbm(vec3(q*0.45,uW*0.0007+3.1));',
     ' float cr=craters(q*0.30)*(1.0-depth*0.92);',
-    ' float mid=(1.0-worley(q*1.1))*0.045*depth;',
-    ' float rocks=grain(q*0.55)*0.12*depth;',
-    ' float grains=grain(q*1.75)*0.16*depth;',
-    ' return big*0.20+cr*0.95+mid+rocks+grains;}',
+    ' float fine=fbm(vec3(q*6.2,uW*0.0031+7.7))*0.022;',           // نتوءات ميكروسكوبية فوق كل حاجة
+    ' float g1=grain(q*0.50)*0.20*depth;',                            // حصى كبير
+    ' float g2=grain(q*1.35)*0.13*depth;',                           // حصى وسط
+    ' float g3=grain(q*3.30)*0.07*depth;',                           // رمل ناعم
+    ' float mid=(1.0-worley(q*1.1))*0.035*depth;',
+    ' return big*0.22+cr*0.95+fine+g1+g2+g3+mid;}',
     'void main(){',
     ' vec2 uv=(gl_FragCoord.xy-0.5*uRes)/uRes.y;',
     ' vec2 q=uv*13.0;',
@@ -229,6 +236,7 @@
   function draw(now) {
     if (!gl || !prog) return;
     var pal = PAL[kind] || PAL.rock;
+    gl.viewport(0, 0, cv.width, cv.height);
     gl.useProgram(prog);
     gl.uniform2f(U.uRes, cv.width, cv.height);
     gl.uniform1f(U.uW, W);
