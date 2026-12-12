@@ -19,6 +19,7 @@
   var WMIN = 0.001, WMAX = 60000, ENTER_M = 200000, EXIT_W = 150000;
 
   var ov, cv, gl, prog, U = {}, elName, elScale, btnBack;
+  var mark = [0, 0, 0];
   var on = false, blending = false, blendT0 = 0, W = 20000, Wt = 20000, jumping = false, lastT = 0;
   var kind = 'rock', bodyName = '', dirty = true, lastDraw = 0, frames = 0, CW = 1, CH = 1;
 
@@ -26,7 +27,7 @@
   var FRAG = [
     'precision highp float;',
     'uniform vec2 uRes;uniform float uW;uniform float uMpp;uniform vec2 uCam;uniform float uT;uniform int uKind;',
-    'uniform vec3 uBase;uniform vec3 uDark;uniform vec3 uLight;',
+    'uniform vec3 uBase;uniform vec3 uDark;uniform vec3 uLight;uniform vec2 uMark;uniform float uMarkR;',
     'float h21(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
     'vec2 h22(vec2 p){return fract(sin(vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3))))*43758.5453);}',
     'float h31(vec3 p){p=fract(p*0.3183099+vec3(0.11,0.23,0.37));p*=17.0;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}',
@@ -100,6 +101,11 @@
     '  float rip=sin((w.x*1.7+w.y*0.9)+fbm(vec3(w/26.0,uT*0.25))*5.0+uT*0.8);',
     '  col+=0.05*rip*vec3(0.65,0.85,1.0);',
     ' }',
+    ' if(uMarkR>0.0){',                     // علامة اختبار: دايرة بإحداثي أرضي ثابت
+    '  float dm=length(w-uMark);',
+    '  if(dm<uMarkR) col=mix(col,vec3(0.98,0.80,0.18),0.42);',
+    '  else if(dm<uMarkR*1.18) col=vec3(0.03,0.03,0.03);',
+    ' }',
     ' vec2 uv=(gl_FragCoord.xy-0.5*uRes)/uRes.y;',
     ' float vig=smoothstep(1.18,0.28,length(uv*vec2(0.62,1.0)));',
     ' col*=mix(0.62,1.0,vig);',
@@ -127,7 +133,7 @@
     var loc = gl.getAttribLocation(prog, 'a');
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    ['uRes', 'uW', 'uMpp', 'uCam', 'uT', 'uKind', 'uBase', 'uDark', 'uLight'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+    ['uRes', 'uW', 'uMpp', 'uCam', 'uT', 'uKind', 'uBase', 'uDark', 'uLight', 'uMark', 'uMarkR'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
     return true;
   }
 
@@ -254,6 +260,8 @@
     gl.uniform1f(U.uW, W);
     gl.uniform1f(U.uMpp, W / Math.max(1, CW));
     gl.uniform2f(U.uCam, 0, 0);
+    gl.uniform2f(U.uMark, mark[0], mark[1]);
+    gl.uniform1f(U.uMarkR, mark[2]);
     gl.uniform1f(U.uT, now / 1000);
     gl.uniform1i(U.uKind, kind === 'water' ? 2 : 0);
     gl.uniform3fv(U.uBase, pal[0]);
@@ -299,6 +307,7 @@
     },
     isOn: function () { return on; },
     jump: function () { jumping = true; Wt = WMIN; },
+    mark: function (x, y, r) { mark = [x, y, r]; dirty = true; },
     setW: function (m) { W = Wt = Math.max(WMIN, Math.min(WMAX, m)); jumping = false; dirty = true; },
     state: function () { return { on: on, blending: blending, W: W, opacity: ov ? ov.style.opacity : null, kind: kind, gl: !!gl, frames: frames }; },
     close: close
