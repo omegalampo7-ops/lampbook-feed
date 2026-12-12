@@ -42,10 +42,15 @@
     // حصاة: F1 بس، والارتفاع بيتخلط بنعومة بين الخلايا — مفيش خطوط حواف
     'float grain(vec2 p){vec2 n=floor(p),f=fract(p);float acc=0.0,ws=0.0;',
     ' for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){',
-    '  vec2 g=vec2(float(i),float(j));vec2 o=h22(n+g);vec2 r=g+o-f;',
-    '  float d=length(r);',
+    '  vec2 g=vec2(float(i),float(j));vec2 c0=n+g;vec2 o=h22(c0);vec2 r=g+o-f;',
+    '  float a=h21(c0+17.1)*6.2831;',                       // زاوية عشوائية لكل حصاة
+    '  float ca=cos(a),sa=sin(a);',
+    '  vec2 rr=vec2(r.x*ca-r.y*sa,r.x*sa+r.y*ca);',
+    '  rr.x*=0.62+0.85*h21(c0+41.1);',                      // مش دواير: كل حصاة بشكل مختلف
+    '  float sc=0.50+1.00*h21(c0+29.3);',                   // حجم مختلف لكل حصاة (±)
+    '  float d=length(rr)/sc;',
     '  float w=exp(-12.0*d*d);',
-    '  acc+=w*(1.0-d*0.85)*(0.30+h21(n+g+5.0));',
+    '  acc+=w*(1.0-d*0.85)*(0.30+h21(c0+5.0));',
     '  ws+=w;}',
     ' return acc/max(ws,1e-4);}',
     // فوهات: مركز جوّا الخلية (شبه-Poisson) + قاع مقعّر + حافة مرتفعة
@@ -71,9 +76,9 @@
     ' float fine=fbm(vec3(q*6.2,uW*0.0031+7.7))*0.022;',           // نتوءات ميكروسكوبية فوق كل حاجة
     ' float rough=fbm(vec3(q*0.42,11.3));',                          // بقع: تراب ناعم جانب صخر
     ' float rock=smoothstep(0.34,0.72,rough);',                       // 0 = تراب، 1 = صخر
-    ' float c3=grain(q*0.95)*0.085*smoothstep(0.70,0.93,rough)*(1.0-0.45*depth);', // جلاميد كبيرة متفرقة
-    ' float c1=grain(q*1.9)*0.070*rock*(1.0-0.55*depth);',            // صخور تبان من بعيد
-    ' float c2=grain(q*4.6)*0.038*smoothstep(0.22,0.62,rough)*(1.0-0.70*depth);',  // حصى متوسط
+    ' float c3=grain(q*1.00+vec2(3.1,7.7))*0.090*smoothstep(0.70,0.93,rough)*(1.0-0.45*depth);', // جلاميد
+    ' float c1=grain(q*2.50+vec2(11.3,5.1))*0.068*rock*(1.0-0.55*depth);',                        // صخور
+    ' float c2=grain(q*6.00+vec2(2.7,13.9))*0.036*smoothstep(0.22,0.62,rough)*(1.0-0.70*depth);',  // حصى
     ' float g1=grain(q*0.50)*0.20*depth;',                            // حصى كبير
     ' float g2=grain(q*1.35)*0.13*depth;',                           // حصى وسط
     ' float g3=grain(q*3.30)*0.07*depth;',                           // رمل ناعم

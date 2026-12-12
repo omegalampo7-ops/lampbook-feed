@@ -2933,7 +2933,7 @@
 // أرقام اللوحة أكبر من النص حواليها: الفاصلة العربية ٫ صغيرة، فبتضيع لو الرقم بنفس حجم الشرح.
 (function () {
   var CSS = '#bmeta .nm,#facts .nm{font-size:1.35em;font-weight:700;color:#DCC79A;letter-spacing:.2px;white-space:nowrap}'
-    + '#bmeta .nm i.sep,#facts .nm i.sep{font-style:normal;padding:0 .09em}';
+    + '#bmeta .nm i.sep,#facts .nm i.sep{font-style:normal;font-size:1.5em;line-height:0;padding:0}';
   function style() {
     if (document.getElementById('nm-style')) return;
     var s = document.createElement('style'); s.id = 'nm-style'; s.textContent = CSS;
