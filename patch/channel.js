@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2026 OMEGA Song (أوميجا سونج). All rights reserved.
+ * This file is part of LampBook, proprietary software.
+ * Copying, modification or distribution without written permission is prohibited.
+ * See the LICENSE file in the repository root. Contact: omegasong9@gmail.com
+ */
+
   /* ===== 2.7 — قناة LampBook جوه التطبيق =====
      مصدر البيانات: feed.json من ريبو lampbook-feed (بيتحدّث من GitHub Action كل ٣٠ دقيقة)،
      ونسخة مدمجة في js/feed.js عشان التطبيق يشتغل من غير نت. */

@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2026 OMEGA Song (أوميجا سونج). All rights reserved.
+ * This file is part of LampBook, proprietary software.
+ * Copying, modification or distribution without written permission is prohibited.
+ * See the LICENSE file in the repository root. Contact: omegasong9@gmail.com
+ */
+
 /* LampBook 2.9 — «وضع السطح»: التكبير من المدار لحد المليمتر.
    السطح بيتحسب في شيدر على الـGPU: تدرّج كبير بـfBm، حصى بـWorley (cellular)،
    وفوهات بتوزيع شبه-Poisson — مفيش شبكة تكرار. التفاصيل مولّدة ومكتوب على الشاشة. */

@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2026 OMEGA Song (أوميجا سونج). All rights reserved.
+ * This file is part of LampBook, proprietary software.
+ * Copying, modification or distribution without written permission is prohibited.
+ * See the LICENSE file in the repository root. Contact: omegasong9@gmail.com
+ */
+
 /* ===== 2.9 — موديل 3D: الثقب الأسود (الكنز bh-lens) =====
    مسار الضوء بيتحسب مرة واحدة في LUT، وبعد كده كل فريم تلوين رخيص.
    من غير ملف موديل ولا تكستشر — كله شيدر، فالحجم كيلوبايتات. */

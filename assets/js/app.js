@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2026 OMEGA Song (أوميجا سونج). All rights reserved.
+ * This file is part of LampBook, proprietary software.
+ * Copying, modification or distribution without written permission is prohibited.
+ * See the LICENSE file in the repository root. Contact: omegasong9@gmail.com
+ */
+
 (function () {
   function arNum(n, dec, nogrp) {
     var d = (dec == null) ? 0 : dec;
@@ -2151,7 +2158,7 @@
 
   credits.innerHTML = '<div style="color:#9C8F76;margin-bottom:6px">' + D.attr + '</div>' + 'المصادر والصور: ' + D.credits.map(function (c) {
     return '<a href="' + c.u + '" style="color:#8C8069">' + c.what + ' — ' + c.who + '</a>';
-  }).join(' · ') + '<br>' + D.note_scale;
+  }).join(' · ') + '<br>' + D.note_scale + '<div style="color:#8C8069;margin-top:8px">© ٢٠٢٦ أوميجا سونج — كل الحقوق محفوظة · All rights reserved</div>';
 
   buildTravelList();
 

@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2026 OMEGA Song (أوميجا سونج). All rights reserved.
+ * This file is part of LampBook, proprietary software.
+ * Copying, modification or distribution without written permission is prohibited.
+ * See the LICENSE file in the repository root. Contact: omegasong9@gmail.com
+ */
+
 /* ===== 3.0 — موديل 3D: بحر كراكن على تيتان (الكنز titan-lake) =====
    مشهد 3D حقيقي بـ three.js: شط صخري + بحيرة ميثان بموج + حجر بيغرق وأمواج دائرية.
    مفيش تكستشرات ولا ملفات — كل الجيومتري بيتولد في الكود. */

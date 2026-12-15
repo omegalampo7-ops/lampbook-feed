@@ -1,3 +1,8 @@
+# Copyright (c) 2026 OMEGA Song (أوميجا سونج). All rights reserved.
+# This file is part of LampBook, proprietary software.
+# Copying, modification or distribution without written permission is prohibited.
+# See the LICENSE file in the repository root. Contact: omegasong9@gmail.com
+
 # -*- coding: utf-8 -*-
 """أرقام عربية في كل نص عربي ظاهر: ٤٫٥ مش 4.5 — والفواصل ٫ و٬ مش نقطة وفاصلة لاتينية.
 بيتحوّل النص العربي بس (جوه علامات تنصيص فيها حروف عربية) عشان منلمسش الـCSS ولا الـHTML.

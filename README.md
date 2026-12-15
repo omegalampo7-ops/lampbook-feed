@@ -117,3 +117,15 @@
 - متلمسش مفتاح توقيع LampBook ولا مكتبة YouTube Player.
 - أي مفتاح API ممنوع يتكتب في أي حاجة عامة. كل اللي هنا بيشتغل من غير مفاتيح.
 - ما تقولش إن حاجة شغالة قبل ما تشوفها في رندر حقيقي.
+
+
+---
+
+**© 2026 OMEGA Song (أوميجا سونج). All rights reserved.** LampBook is proprietary software. The
+code, design, written content and name in this repository belong to OMEGA Song (أوميجا سونج);
+copying, modification or redistribution without written permission is
+prohibited. See [LICENSE](LICENSE) and [COPYRIGHT.md](COPYRIGHT.md). Contact:
+omegasong9@gmail.com.
+
+كل الحقوق محفوظة. الكود والتصميم والنصوص واسم التطبيق ملك OMEGA Song (أوميجا سونج)، وممنوع
+نسخها أو تعديلها أو إعادة نشرها بدون إذن كتابي.

@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2026 OMEGA Song (أوميجا سونج). All rights reserved.
+ * This file is part of LampBook, proprietary software.
+ * Copying, modification or distribution without written permission is prohibited.
+ * See the LICENSE file in the repository root. Contact: omegasong9@gmail.com
+ */
+
   /* ===== 2.8 — خانة تطبيقاتنا ===== */
   var APPS = null;
   var APPS_URL = 'https://raw.githubusercontent.com/omegalampo7-ops/lampbook-feed/main/apps.json';
