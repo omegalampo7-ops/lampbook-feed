@@ -23,7 +23,7 @@
     venus: 'sand', mars: 'sand', io: 'sand', titan: 'sand',
     earth: 'water', europa: 'ice', ganymede: 'ice', triton: 'ice', pluto: 'ice'
   };
-  var WMIN = 0.06, WMAX = 60000, ENTER_M = 200000, EXIT_W = 150000;
+  var WMIN = 0.0055, WMAX = 60000, ENTER_M = 200000, EXIT_W = 150000;
 
   var ov, cv, gl, prog, U = {}, elName, elScale, btnBack;
   var mark = [0, 0, 0];
@@ -73,38 +73,71 @@
     '  float rim=exp(-pow((d-0.98)/rw,2.0))*(0.22-0.13*ero);',
     '  h+=bowl+rim;}',
     ' return h;}',
-    /* ===== كل التفاصيل مثبتة على الأرض، مش على الشاشة =====
-       العالم بالمتر (w). أحجام الطبقات على سلّم ٣× بالظبط: ٣^٤، ٣^٣، ... متر.
-       يعني أي تفصيلة عندها إحداثي أرضي ثابت، ولما تقرّب بتكبر على الشاشة زي أي حاجة حقيقية.
-       الطبقة الأصغر بتظهر بقوة صفر لما تبقى ٤ بكسل، وتقوى لحد ما تبقى ١٢ بكسل — فتظهر تدريجياً. */
-    'float H(vec2 w,float W){',
+    /* ===== حصى Voronoi جيبي، بمشتقة مغلقة =====
+       كل خلية نقطة عشوائية جوّاها؛ الحبيبة وشها مستوي بميل عشوائي وارتفاع عشوائي،
+       والحافة بتطلع من F2-F1 فبتكون غير منتظمة ومتلامسة ومحشورة (مفيش قبعات ولا خرز).
+       الميل تحليلي: داخل الخلية h = A*(t·(p-site) + off) فـ ∇h = A*t بالظبط —
+       مفيش eps ومفيش dFdx (السياق WebGL1 ومش بيدعم GL_OES_standard_derivatives).
+       الأحجام مثبتة على الأرض: ١٠ طبقات من ٢ مم لحد ~٧٠ م، وبنسبة ٣.٢× بين الطبقات. */
+    'float gEdge=1.0;float gE=1.0;',
+    'vec4 cellH(vec2 p){',
+    ' vec2 n=floor(p),f=fract(p);',
+    ' float F1=9.0,F2=9.0;vec2 bd=vec2(0.0),bid=vec2(0.0);',
+    ' for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){',
+    '  vec2 g=vec2(float(i),float(j));',
+    '  vec2 o=h22(n+g);',
+    '  vec2 r=g+o-f;',
+    '  float d=dot(r,r);',
+    '  if(d<F1){F2=F1;F1=d;bd=r;bid=n+g;}else if(d<F2){F2=d;}',
+    ' }',
+    ' gE=sqrt(F2)-sqrt(F1);',
+    ' vec2 t=(h22(bid+3.3)-0.5)*2.0;',
+    ' float off=(h21(bid+9.1)-0.5)*0.9;',
+    ' float u=dot(t,bd)+off;',
+    ' return vec4(u,t.x,t.y,h21(bid+7.7));',
+    '}',
+    'float Hfbm(vec2 w){',
     ' float h=fbm(vec3(w/1400.0,1.7))*1400.0*0.018;',
     ' h+=fbm(vec3(w/90.0,4.3))*90.0*0.030;',
-    ' float s=0.004;',
-    ' for(int k=0;k<10;k++){',
-    '  float v=smoothstep(W/60.0,W/16.0,s)*(1.0-smoothstep(W*0.40,W*1.1,s));',
-    '  if(v>0.02){',
-    '   float amp=0.10*(1.0+0.45*smoothstep(W*0.25,W*1.0,s));',
-    '   h+=grain(w/s+vec2(float(k)*7.31,float(k)*3.17))*s*amp*v;',
-    '   if(k>=6)h+=crat(w/(s*3.0)+vec2(float(k)*2.1,1.7))*s*0.20*v;',
-    '  }',
-    '  s*=3.0;}',
     ' return h;}',
+    'vec4 H(vec2 w,float W){',
+    ' vec4 acc=vec4(0.0);',
+    ' float s=0.0003;float bestD=1e9;',
+    ' for(int k=0;k<11;k++){',
+    '  float v=smoothstep(W/60.0,W/16.0,s)*(1.0-smoothstep(W*0.45,W*1.3,s));',
+    '  if(v>0.02){',
+    '   vec4 c=cellH(w/s+vec2(float(k)*11.3,float(k)*5.7));',
+    '   float amp=s*0.11*v;',
+    '   float dd=abs(s-uW/14.0);',
+    '   if(dd<bestD){bestD=dd;gEdge=gE;}',
+    '   acc.x+=c.x*amp;',
+    '   acc.y+=c.y*(amp/s);',
+    '   acc.z+=c.z*(amp/s);',
+    '   acc.w=max(acc.w,c.w*v);',
+    '  }',
+    '  s*=3.2;}',
+    ' return acc;}',
     'void main(){',
     ' vec2 w=(gl_FragCoord.xy-0.5*uRes)*uMpp+uCam;',
     ' float eps=2.0*uMpp;',
-    ' float h0=H(w,uW),hx=H(w+vec2(eps,0.0),uW),hy=H(w+vec2(0.0,eps),uW);',
-    ' float slope=1.9;',
-    ' vec3 nrm=normalize(vec3(slope*(h0-hx)/eps,slope*(h0-hy)/eps,1.0));',
+    ' vec4 Ag=H(w,uW);',
+    ' float hf=Hfbm(w),hfx=Hfbm(w+vec2(eps,0.0)),hfy=Hfbm(w+vec2(0.0,eps));',
+    ' float h0=Ag.x+hf;',
+    ' float dhdx=Ag.y+(hf-hfx)/eps;',
+    ' float dhdy=Ag.z+(hf-hfy)/eps;',
+    ' float slope=2.2;',
+    ' vec3 nrm=normalize(vec3(-slope*dhdx,-slope*dhdy,1.0));',
     ' vec3 L=normalize(vec3(-0.88,0.20,0.40));',
     ' float lit=clamp(dot(nrm,L),0.0,1.0);',
-    ' float rough=fbm(vec3(w/45.0,5.3));',                     // بقع تراب/صخر، مثبتة على الأرض
+    ' float rough=mix(fbm(vec3(w/45.0,5.3)),Ag.w,0.45);',                     // بقع تراب/صخر، مثبتة على الأرض
     ' float reg=fbm(vec3(w/620.0,9.1));',
     ' float ao=clamp(0.80+(reg-0.5)*0.34+h0*0.05,0.0,1.0);',
     ' float v=clamp(lit*0.72*ao+0.20,0.0,1.0);',
     ' vec3 col=mix(uDark,uBase,smoothstep(0.02,0.62,v));',
     ' col=mix(col,uLight,smoothstep(0.66,1.02,v));',
     ' col*=mix(0.86,1.10,smoothstep(0.34,0.72,rough));',
+    ' col*=mix(0.78,1.16,Ag.w);',
+    ' col*=mix(0.62,1.0,smoothstep(0.0,0.13,gEdge));',
     ' if(uKind==2){',
     '  float rip=sin((w.x*1.7+w.y*0.9)+fbm(vec3(w/26.0,uT*0.25))*5.0+uT*0.8);',
     '  col+=0.05*rip*vec3(0.65,0.85,1.0);',
@@ -173,7 +206,7 @@
       '<button class="sf-x" id="sf-x" type="button" aria-label="رجوع للفضاء">↩</button></div>' +
       '<div class="sf-bot">' +
       '<div class="sf-row"><div class="sf-scale"><i></i><span id="sf-len">—</span></div>' +
-      '<button class="sf-jump" id="sf-jump" type="button">⤓ أقصى تقريب</button></div>' +
+      '<button class="sf-jump" id="sf-jump" type="button">⤓ لـ المليمتر</button></div>' +
       '<div class="sf-note">التفاصيل اللي تحت الكيلومتر <b>مولّدة</b> على الجهاز — مفيش صور حقيقية بالمقياس ده. الأرقام في المقياس حقيقية.</div>' +
       '<div class="sf-hint">اسحب بإصبعين للتكبير والتصغير · ↩ ترجع للفضاء</div>' +
       '</div>';
@@ -241,7 +274,7 @@
     ov.style.opacity = '0';
     ov.classList.remove('on');
     dirty = true;
-    elName.innerHTML = 'سطح ' + bodyName + '<i>وضع السطح — أقصى تقريب</i>';
+    elName.innerHTML = 'سطح ' + bodyName + '<i>وضع السطح — لحد المليمتر</i>';
   }
 
   function close() {
