@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T06:50:00+00:00",
+ "updated": "2026-12-16T08:45:00+00:00",
  "note": "كنوز التطبيق: كل حاجة اتكلمنا عنها في فيديو وبتتحط في مكانها الحقيقي. الإحداثيات حقيقية ومصدرها مكتوب معاها. الكنز المخفي (live=false) مبيظهرش في التطبيق غير لما الفيديو بتاعه ينشر — الربط بـvideoId مش بالعنوان.",
  "treasures": [
   {
@@ -418,95 +418,6 @@
    "t": 14
   },
   {
-   "id": "mercury-craters",
-   "title": "سطح عطارد بالفوهات",
-   "icon": "crater",
-   "body": "mercury",
-   "lat": 30.5,
-   "lon": -189.8,
-   "place": "سطح عطارد — أكتر سطح في المجموعة الشمسية مليان فوهات",
-   "place_source": {
-    "name": "NASA — Mercury Facts",
-    "url": "https://science.nasa.gov/mercury/facts/"
-   },
-   "achievement": {
-    "id": "ach-mercury-craters",
-    "title": "سطح عطارد بالفوهات",
-    "desc": "شفت سطح عطارد عن قرب — كوكب صغير، فوهات فوق فوهات، ومن غير غلاف جوي يحميه."
-   },
-   "match": [
-    "عطارد",
-    "فوهات"
-   ],
-   "videoId": "umyrjC1JItQ",
-   "quote": null,
-   "quote_source": null,
-   "bound_at": null,
-   "riddle": "أصغر كوكب، وأكتر سطح اتضرب بالحجارة — ومفيش هوا يحمي حاجة",
-   "t": 1.5,
-   "where": "على سطح عطارد"
-  },
-  {
-   "id": "octopus-three-hearts",
-   "title": "الأخطبوط بثلاث قلوب",
-   "icon": "fish",
-   "body": "earth",
-   "lat": 0.0,
-   "lon": -160.0,
-   "place": "المحيط الهادي — الأخطبوط بثلاث قلوب ودم أزرق",
-   "place_source": {
-    "name": "NOAA Ocean Service — Octopus facts",
-    "url": "https://oceanservice.noaa.gov/facts/octopus.html"
-   },
-   "achievement": {
-    "id": "ach-octopus-three-hearts",
-    "title": "الأخطبوط بثلاث قلوب",
-    "desc": "ثلاث قلوب: واحد بيضخ الدم للخياشيم واتنين للجسم، والدم أزرق لأنه بيحمل نحاس مش حديد."
-   },
-   "match": [
-    "أخطبوط",
-    "محيط",
-    "قلوب"
-   ],
-   "videoId": "m5BQDIFbE5Y",
-   "quote": null,
-   "quote_source": null,
-   "bound_at": null,
-   "riddle": "مخلوق بثلاث قلوب ودم أزرق — وبيغيّر لونه في لمح البصر",
-   "t": 4.5,
-   "where": "في أعماق المحيط"
-  },
-  {
-   "id": "venera-7",
-   "title": "كبسولة فينيرا ٧",
-   "icon": "storm",
-   "body": "venus",
-   "lat": 0.0,
-   "lon": 0.0,
-   "place": "سطح الزهرة — أول مسبار يبعت بيانات من كوكب تاني",
-   "place_source": {
-    "name": "NASA — Venera 7",
-    "url": "https://science.nasa.gov/venus/exploration/"
-   },
-   "achievement": {
-    "id": "ach-venera-7",
-    "title": "كبسولة فينيرا ٧",
-    "desc": "فينيرا ٧ نزلت على الزهرة سنة ١٩٧٠ وبعتت بيانات من السطح — أول مرة في التاريخ."
-   },
-   "match": [
-    "الزهرة",
-    "فينيرا",
-    "مسبار"
-   ],
-   "videoId": "f-rVU6_jqmo",
-   "quote": null,
-   "quote_source": null,
-   "bound_at": null,
-   "riddle": "أول حاجة صنعها الإنسان تنزل على كوكب تاني وتكلّمنا منه",
-   "t": 1.0,
-   "where": "على سطح الزهرة"
-  },
-  {
    "id": "deep-dandelion",
    "title": "مستعمرة هندباء الأعماق",
    "icon": "fish",
@@ -528,13 +439,223 @@
     "هندباء",
     "محيط"
    ],
-   "videoId": "Y5dxbbJwOjM",
+   "videoId": "7ilwjxfsIbc",
    "quote": null,
    "quote_source": null,
-   "bound_at": null,
+   "bound_at": "2026-12-16T08:45:00+00:00",
    "riddle": "مش كائن واحد — مستعمرة، وبتعيش في مكان ما شافش نور ولا مرة",
    "t": 1.0,
    "where": "في أعماق المحيط"
+  },
+  {
+   "id": "europa-octopus",
+   "title": "أخطبوط تحت جليد أوروبا",
+   "icon": "fish",
+   "body": "europa",
+   "lat": -47,
+   "lon": -181,
+   "place": "ثيرا ماكيولا — جليد مكسور فوق محيط أوروبا",
+   "place_source": {
+    "name": "Wikipedia — Thera Macula (Europa, 47°S 181°W)",
+    "url": "https://en.wikipedia.org/wiki/Thera_Macula"
+   },
+   "achievement": {
+    "id": "ach-europa-octopus",
+    "title": "أخطبوط تحت جليد أوروبا",
+    "desc": "تخيّلنا إيه اللي ممكن يصير لأخطبوط أرضي تحت جليد أوروبا بعد ملايين السنين."
+   },
+   "match": [
+    "أخطبوط",
+    "أوروبا",
+    "جليد"
+   ],
+   "videoId": "Ox-DjRxk00g",
+   "quote": null,
+   "quote_source": null,
+   "bound_at": "2026-12-16T08:45:00+00:00",
+   "riddle": "مخلوق أرضي اتغيّر تحت جليد قمر بعيد",
+   "t": 0,
+   "model": "europa"
+  },
+  {
+   "id": "glass-squid",
+   "title": "الحبار الزجاجي الشفاف",
+   "icon": "fish",
+   "body": "earth",
+   "lat": 0,
+   "lon": -25,
+   "place": "المحيط الأطلسي — أعماق مظلمة والحبار شفاف تقدر تشوف اللي جواه",
+   "place_source": {
+    "name": "Wikipedia — Glass squid (Cranchiidae)",
+    "url": "https://en.wikipedia.org/wiki/Cranchiidae"
+   },
+   "achievement": {
+    "id": "ach-glass-squid",
+    "title": "الحبار الزجاجي الشفاف",
+    "desc": "شفت أعضاء حبار حي وهو شغال من غير أشعة ولا جراحة — جسمه شفاف."
+   },
+   "match": [
+    "حبار",
+    "زجاجي",
+    "أعماق"
+   ],
+   "videoId": "xraZsk1sAHU",
+   "quote": null,
+   "quote_source": null,
+   "bound_at": "2026-12-16T08:45:00+00:00",
+   "riddle": "كائن تقدر تشوف اللي جواه من غير ما تفتحه",
+   "t": 0,
+   "where": "في أعماق المحيط"
+  },
+  {
+   "id": "pluto-nitrogen",
+   "title": "نيتروجين بيصعد من تحت جليد بلوتو",
+   "icon": "glacier",
+   "body": "pluto",
+   "lat": 20,
+   "lon": 180,
+   "place": "سهل سبوتنيك — جليد نيتروجين على بلوتو",
+   "place_source": {
+    "name": "Wikipedia — Sputnik Planitia (Pluto, 20°N 180°E)",
+    "url": "https://en.wikipedia.org/wiki/Sputnik_Planitia"
+   },
+   "achievement": {
+    "id": "ach-pluto-nitrogen",
+    "title": "نيتروجين من تحت جليد بلوتو",
+    "desc": "عرفت إن النيتروجين المتجمد على بلوتو ممكن يصعد تاني للغلاف الجوي."
+   },
+   "match": [
+    "بلوتو",
+    "نيتروجين",
+    "جليد"
+   ],
+   "videoId": "3BLLiDSGETE",
+   "quote": null,
+   "quote_source": null,
+   "bound_at": "2026-12-16T08:45:00+00:00",
+   "riddle": "غاز متجمد على كوكب قزم وبيتحرك بين السطح والسماء",
+   "t": 0,
+   "where": "على سطح بلوتو"
+  },
+  {
+   "id": "kilauea",
+   "title": "نافورة حمم كيلاويا",
+   "icon": "volcano",
+   "body": "earth",
+   "lat": 19.4069,
+   "lon": -155.2834,
+   "place": "كيلاويا — هاليماعوماعو، هاواي",
+   "place_source": {
+    "name": "Wikipedia — Kīlauea (Halemaʻumaʻu: 19.4069°N 155.2834°W)",
+    "url": "https://en.wikipedia.org/wiki/K%C4%ABlauea"
+   },
+   "achievement": {
+    "id": "ach-kilauea",
+    "title": "نافورة حمم كيلاويا",
+    "desc": "شفت نافورة حمم في كيلاويا أعلى من برج إيفل."
+   },
+   "match": [
+    "كيلاويا",
+    "حمم",
+    "بركان"
+   ],
+   "videoId": "-aRa2asnoRU",
+   "quote": null,
+   "quote_source": null,
+   "bound_at": "2026-12-16T08:45:00+00:00",
+   "riddle": "نافورة من نار طولها أكتر من برج إيفل",
+   "t": 0,
+   "where": "على سطح الأرض"
+  },
+  {
+   "id": "chimera",
+   "title": "الكيميرا بلا عظمة واحدة",
+   "icon": "fish",
+   "body": "earth",
+   "lat": 0,
+   "lon": -40,
+   "place": "الأعماق — سمكة الكيميرا وهيكلها كله غضروف",
+   "place_source": {
+    "name": "Wikipedia — Chimaera",
+    "url": "https://en.wikipedia.org/wiki/Chimaera"
+   },
+   "achievement": {
+    "id": "ach-chimera",
+    "title": "الكيميرا بلا عظمة واحدة",
+    "desc": "لقيت سمكة مفيهاش ولا عظمة واحدة — هيكلها كله غضروف."
+   },
+   "match": [
+    "كيميرا",
+    "سمكة",
+    "أعماق"
+   ],
+   "videoId": "9bXj4TdHyg0",
+   "quote": null,
+   "quote_source": null,
+   "bound_at": "2026-12-16T08:45:00+00:00",
+   "riddle": "سمكة من غير عظمة واحدة",
+   "t": 0,
+   "where": "في أعماق المحيط"
+  },
+  {
+   "id": "mars-rocks",
+   "title": "صخور المريخ اللي حللتها ناسا",
+   "icon": "crater",
+   "body": "mars",
+   "lat": 18.44,
+   "lon": 77.45,
+   "place": "فوهة جيزيرو — الصخور اللي درسها المسبار",
+   "place_source": {
+    "name": "Wikipedia — Jezero (crater), Mars (18.44°N 77.45°E)",
+    "url": "https://en.wikipedia.org/wiki/Jezero_(crater)"
+   },
+   "achievement": {
+    "id": "ach-mars-rocks",
+    "title": "صخور المريخ",
+    "desc": "عرفت إيه اللي ناسا لقيته في صخور المريخ."
+   },
+   "match": [
+    "مريخ",
+    "صخور",
+    "ناسا"
+   ],
+   "videoId": "_5JKlHUnc_o",
+   "quote": null,
+   "quote_source": null,
+   "bound_at": "2026-12-16T08:45:00+00:00",
+   "riddle": "حجارة على كوكب أحمر بتحكي تاريخ الماء",
+   "t": 0,
+   "where": "على سطح المريخ"
+  },
+  {
+   "id": "titan-map",
+   "title": "سطح تيتان من بيانات كاسيني",
+   "icon": "wave",
+   "body": "titan",
+   "lat": 79,
+   "lon": 248,
+   "place": "بحر ليجيا — بحر ميثان على تيتان",
+   "place_source": {
+    "name": "Wikipedia — Ligeia Mare (Titan, 79°N 248°W)",
+    "url": "https://en.wikipedia.org/wiki/Ligeia_Mare"
+   },
+   "achievement": {
+    "id": "ach-titan-map",
+    "title": "سطح تيتان",
+    "desc": "شفت سطح تيتان مرسوم من بيانات كاسيني، وفيه بحر ميثان."
+   },
+   "match": [
+    "تيتان",
+    "كاسيني",
+    "سطح"
+   ],
+   "videoId": "xIPJ2djmLQg",
+   "quote": null,
+   "quote_source": null,
+   "bound_at": "2026-12-16T08:45:00+00:00",
+   "riddle": "قمر ات رسم سطحه من غير ما حد ينزل عليه",
+   "t": 0,
+   "where": "على سطح تيتان"
   }
  ]
 }
