@@ -1,0 +1,2270 @@
+{
+ "updated": "2026-12-22T12:13:40+00:00",
+ "note": "بطاقات معلومات: موضوع من فيديو القناة من غير جسم ثلاثى الأبعاد. كل معلومة معاها مصدرها. النوع ده مش مدعوم فى النسخ المنشورة قبل ما التطبيق يعرف يعرضه.",
+ "cards": [
+  {
+   "id": "card-anglerfish",
+   "kind": "card",
+   "title": "سمك الأعماق ومصباحه الحي",
+   "icon": "fish",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "سمكة الصياد تعلق طعمًا مضيئًا أمام فمها على طرف عصا فوق رأسها، والضوء تصنعه بكتيريا تعيش معها.",
+     "source": {
+      "name": "Smithsonian Ocean — Bacteria give anglerfishes their glow",
+      "url": "https://ocean.si.edu/ocean-life/fish/meet-tiny-bacteria-give-anglerfishes-their-spooky-glow"
+     }
+    },
+    {
+     "text": "الضوء يلفت الفريسة في عتمة المنطقة المظلمة، حيث لا يصل ضوء الشمس.",
+     "source": {
+      "name": "NOAA Ocean Exploration — Fishes of the midnight zone",
+      "url": "https://oceanexplorer.noaa.gov/expedition-feature/19biolum-background-midnight-zone/"
+     }
+    }
+   ],
+   "videoId": "GOnIKQaGFpE",
+   "match": [
+    "سمك الأعماق ومصباحه الحي"
+   ],
+   "achievement": {
+    "id": "ach-card-anglerfish",
+    "title": "سمك الأعماق ومصباحه الحي",
+    "desc": "قرأت بطاقة «سمك الأعماق ومصباحه الحي» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-anglerfish-light",
+   "kind": "card",
+   "title": "مصباح سمكة الصياد: بكتيريا مش كهربا",
+   "icon": "fish",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "الضوء اللي بيلمع في وش سمكة الصياد مش من جسمها، ده من بكتيريا مضيئة بتعيش معاها وبتستغل اللمعان عشان تجذب الفريسة.",
+     "source": {
+      "name": "Smithsonian Ocean — Bacteria give anglerfishes their glow",
+      "url": "https://ocean.si.edu/ocean-life/fish/meet-tiny-bacteria-give-anglerfishes-their-spooky-glow"
+     }
+    }
+   ],
+   "videoId": "bpAxgLohgNQ",
+   "match": [
+    "مصباح سمكة الصياد"
+   ],
+   "achievement": {
+    "id": "ach-card-anglerfish-light",
+    "title": "مصباح سمكة الصياد: بكتيريا مش كهربا",
+    "desc": "قرأت بطاقة «مصباح سمكة الصياد: بكتيريا مش كهربا» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-apophis-2029",
+   "kind": "card",
+   "title": "أبوفيس ٢٠٢٩: المرور والدراسة",
+   "icon": "meteor",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "بعد مروره سنة ٢٠٢٩، ناسا بتخطط لمهمة تروح تقابل أبوفيس وتدرسه، والكويكب نفسه قطره نحو ٣٤٠ مترًا.",
+     "source": {
+      "name": "NASA — Apophis Facts",
+      "url": "https://science.nasa.gov/solar-system/asteroids/apophis-facts/"
+     }
+    }
+   ],
+   "videoId": "r63A-NaGoVY",
+   "match": [
+    "أبوفيس ٢٠٢٩"
+   ],
+   "achievement": {
+    "id": "ach-card-apophis-2029",
+    "title": "أبوفيس ٢٠٢٩: المرور والدراسة",
+    "desc": "قرأت بطاقة «أبوفيس ٢٠٢٩: المرور والدراسة» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-apophis-distance",
+   "kind": "card",
+   "title": "أبوفيس: أقرب من أقمار الاتصالات",
+   "icon": "meteor",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "في ١٣ أبريل ٢٠٢٩ هيمرّ أبوفيس على مسافة نحو ٣٢ ألف كيلومتر من سطح الأرض، وقطره المتوسط نحو ٣٤٠ مترًا، ومفيش خطر اصطدام.",
+     "source": {
+      "name": "NASA — Apophis Facts",
+      "url": "https://science.nasa.gov/solar-system/asteroids/apophis-facts/"
+     }
+    }
+   ],
+   "videoId": "M3eJ9ZXVxRg",
+   "match": [
+    "أبوفيس"
+   ],
+   "achievement": {
+    "id": "ach-card-apophis-distance",
+    "title": "أبوفيس: أقرب من أقمار الاتصالات",
+    "desc": "قرأت بطاقة «أبوفيس: أقرب من أقمار الاتصالات» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-apophis-eye",
+   "kind": "card",
+   "title": "هل تشوف أبوفيس بعينك سنة ٢٠٢٩؟",
+   "icon": "meteor",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "أبوفيس هيمرّ على مسافة نحو ٣٢ ألف كيلومتر من سطح الأرض في ١٣ أبريل ٢٠٢٩، وقطره المتوسط نحو ٣٤٠ مترًا، ومفيش خطر اصطدام لمئة سنة على الأقل.",
+     "source": {
+      "name": "NASA — Apophis Facts",
+      "url": "https://science.nasa.gov/solar-system/asteroids/apophis-facts/"
+     }
+    }
+   ],
+   "videoId": "SziBNLszRIw",
+   "match": [
+    "هل تشوف أبوفيس بعينك سنة ٢٠٢٩؟"
+   ],
+   "achievement": {
+    "id": "ach-card-apophis-eye",
+    "title": "هل تشوف أبوفيس بعينك سنة ٢٠٢٩؟",
+    "desc": "قرأت بطاقة «هل تشوف أبوفيس بعينك سنة ٢٠٢٩؟» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-apophis-gravity",
+   "kind": "card",
+   "title": "جاذبية الأرض وأبوفيس",
+   "icon": "meteor",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "أقرب اقتراب لأبوفيس من الأرض يوم ١٣ أبريل ٢٠٢٩ على نحو ٣٢ ألف كيلومتر، وهو أقرب اقتراب لكويكب بالحجم ده نعرفه قبلها بسنين.",
+     "source": {
+      "name": "NASA — Apophis Facts",
+      "url": "https://science.nasa.gov/solar-system/asteroids/apophis-facts/"
+     }
+    }
+   ],
+   "videoId": "hMSJotR_y6c",
+   "match": [
+    "جاذبية الأرض وأبوفيس"
+   ],
+   "achievement": {
+    "id": "ach-card-apophis-gravity",
+    "title": "جاذبية الأرض وأبوفيس",
+    "desc": "قرأت بطاقة «جاذبية الأرض وأبوفيس» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-apophis-pass",
+   "kind": "card",
+   "title": "أبوفيس ٢٠٢٩: هيمرّ قريب… ومش هيصطدم",
+   "icon": "meteor",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "كويكب أبوفيس هيمرّ قرب الأرض في ١٣ أبريل ٢٠٢٩ على مسافة نحو ٣٢ ألف كيلومتر من سطحها، أي أقرب من كتير من الأقمار الصناعية.",
+     "source": {
+      "name": "NASA — Apophis Facts",
+      "url": "https://science.nasa.gov/solar-system/asteroids/apophis-facts/"
+     }
+    },
+    {
+     "text": "قطره المتوسط نحو ٣٤٠ مترًا، ومفيش خطر اصطدام بالأرض لمئة سنة قادمة على الأقل.",
+     "source": {
+      "name": "NASA/JPL — Earth is safe from asteroid Apophis for 100+ years",
+      "url": "https://www.nasa.gov/solar-system/nasa-analysis-earth-is-safe-from-asteroid-apophis-for-100-plus-years/"
+     }
+    }
+   ],
+   "videoId": "0qU164u2-wg",
+   "match": [
+    "أبوفيس ٢٠٢٩"
+   ],
+   "achievement": {
+    "id": "ach-card-apophis-pass",
+    "title": "أبوفيس ٢٠٢٩: هيمرّ قريب… ومش هيصطدم",
+    "desc": "قرأت بطاقة «أبوفيس ٢٠٢٩: هيمرّ قريب… ومش هيصطدم» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-apophis-risk",
+   "kind": "card",
+   "title": "هل أبوفيس خطر على الأرض؟",
+   "icon": "meteor",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "حسابات ناسا بجاذبية الأرض في مرور ٢٠٢٩ أكدت إن مفيش خطر اصطدام بكوكب الأرض لمئة سنة قادمة على الأقل.",
+     "source": {
+      "name": "NASA/JPL — Earth is safe from asteroid Apophis for 100+ years",
+      "url": "https://www.nasa.gov/solar-system/nasa-analysis-earth-is-safe-from-asteroid-apophis-for-100-plus-years/"
+     }
+    }
+   ],
+   "videoId": "JgYyHNRPC7E",
+   "match": [
+    "هل أبوفيس خطر على الأرض؟"
+   ],
+   "achievement": {
+    "id": "ach-card-apophis-risk",
+    "title": "هل أبوفيس خطر على الأرض؟",
+    "desc": "قرأت بطاقة «هل أبوفيس خطر على الأرض؟» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-artemis2",
+   "kind": "card",
+   "title": "أرتميس ٢: أبعد مسافة عن الأرض",
+   "icon": "card",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "في ٦ أبريل ٢٠٢٦ خلّص طاقم أرتميس ٢ تحليقًا حول القمر استمر نحو سبع ساعات، وكسر رقم أبولو ١٣ في أبعد مسافة عن الأرض.",
+     "source": {
+      "name": "NASA — Artemis II Flight Day 6",
+      "url": "https://www.nasa.gov/blogs/missions/2026/04/06/artemis-ii-flight-day-6-crew-wraps-historic-lunar-flyby/"
+     }
+    }
+   ],
+   "videoId": "dmFwosMrCCE",
+   "match": [
+    "أرتميس ٢"
+   ],
+   "achievement": {
+    "id": "ach-card-artemis2",
+    "title": "أرتميس ٢: أبعد مسافة عن الأرض",
+    "desc": "قرأت بطاقة «أرتميس ٢: أبعد مسافة عن الأرض» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-barreleye",
+   "kind": "card",
+   "title": "سمكة البرميلية: ترى من داخل رأسها",
+   "icon": "fish",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "تعيش سمكة البرميلية بين ٤٦٠ و٨٠٠ متر عمقًا، في منطقة الشفق حيث يصل ضوء ضعيف فقط.",
+     "source": {
+      "name": "MBARI — Barreleye fish",
+      "url": "https://www.mbari.org/animal/barreleye-fish/"
+     }
+    },
+    {
+     "text": "طولها الأقصى نحو ١٥ سنتيمترًا، وعيناها الأنبوبيتان تدوران داخل درع شفاف في رأسها.",
+     "source": {
+      "name": "MBARI — Barreleye fish",
+      "url": "https://www.mbari.org/animal/barreleye-fish/"
+     }
+    }
+   ],
+   "videoId": "-4KdHC2B2Oc",
+   "match": [
+    "سمكة البرميلية"
+   ],
+   "achievement": {
+    "id": "ach-card-barreleye",
+    "title": "سمكة البرميلية: ترى من داخل رأسها",
+    "desc": "قرأت بطاقة «سمكة البرميلية: ترى من داخل رأسها» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-biolum-80",
+   "kind": "card",
+   "title": "٨٠٪ من حيوانات الأعماق بتضيء بنفسها",
+   "icon": "star",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "نحو ٨٠٪ من الحيوانات اللي بتعيش بين ٢٠٠ و١٠٠٠ متر عمقًا بتصنع ضوءها بنفسها.",
+     "source": {
+      "name": "NOAA Ocean Exploration — Bioluminescence",
+      "url": "https://archive.oceanexplorer.noaa.gov/explorations/15biolum/background/biolum/biolum.html"
+     }
+    }
+   ],
+   "videoId": "9_qR6O_XoF0",
+   "match": [
+    "٨٠٪ من حيوانات الأعماق بتضيء بنفسها"
+   ],
+   "achievement": {
+    "id": "ach-card-biolum-80",
+    "title": "٨٠٪ من حيوانات الأعماق بتضيء بنفسها",
+    "desc": "قرأت بطاقة «٨٠٪ من حيوانات الأعماق بتضيء بنفسها» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-bioluminescence",
+   "kind": "card",
+   "title": "الإضاءة الحيوية في الأعماق",
+   "icon": "star",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "نحو ٨٠٪ من الحيوانات التي تعيش بين ٢٠٠ و١٠٠٠ متر عمقًا تصنع ضوءها بنفسها.",
+     "source": {
+      "name": "NOAA Ocean Exploration — Bioluminescence",
+      "url": "https://archive.oceanexplorer.noaa.gov/explorations/15biolum/background/biolum/biolum.html"
+     }
+    },
+    {
+     "text": "الضوء الناتج غالبًا أزرق أو أزرق مخضر، لأنه اللون الذي ينتقل أعمق في الماء.",
+     "source": {
+      "name": "NOAA Ocean Exploration — What is bioluminescence?",
+      "url": "https://oceanexplorer.noaa.gov/ocean-fact/bioluminescence/"
+     }
+    }
+   ],
+   "videoId": "8O284GunEwM",
+   "match": [
+    "الإضاءة الحيوية في الأعماق"
+   ],
+   "achievement": {
+    "id": "ach-card-bioluminescence",
+    "title": "الإضاءة الحيوية في الأعماق",
+    "desc": "قرأت بطاقة «الإضاءة الحيوية في الأعماق» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-brine-pools",
+   "kind": "card",
+   "title": "بحيرات الملح في خليج العقبة",
+   "icon": "wave",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "بحيرات ملح عميقة في خليج العقبة، سطحها عند عمق ١٧٧٠ مترًا، والبحيرة الرئيسية طولها ٢٦٠ مترًا وعرضها ٧٠ مترًا.",
+     "source": {
+      "name": "Communications Earth & Environment (٢٠٢٢)",
+      "url": "https://www.nature.com/articles/s43247-022-00482-x"
+     }
+    },
+    {
+     "text": "الماء فيها مالح جدًا وبلا أكسجين تقريبًا، وتعيش حولها ميكروبات متخصصة.",
+     "source": {
+      "name": "Communications Earth & Environment (٢٠٢٢)",
+      "url": "https://www.nature.com/articles/s43247-022-00482-x"
+     }
+    }
+   ],
+   "videoId": "73U4Yt0lY3o",
+   "match": [
+    "بحيرات الملح في خليج العقبة"
+   ],
+   "achievement": {
+    "id": "ach-card-brine-pools",
+    "title": "بحيرات الملح في خليج العقبة",
+    "desc": "قرأت بطاقة «بحيرات الملح في خليج العقبة» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-cas-a",
+   "kind": "card",
+   "title": "كاسيوبيا إيه: بقايا نجم انفجر",
+   "icon": "meteor",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "كاسيوبيا إيه بقايا مستعر أعظم تبعد نحو ١١ ألف سنة ضوئية عن الأرض، في كوكبة كاسيوبيا.",
+     "source": {
+      "name": "NASA — Webb reveals Cassiopeia A",
+      "url": "https://science.nasa.gov/missions/webb/webb-reveals-never-before-seen-details-in-cassiopeia-a/"
+     }
+    },
+    {
+     "text": "تمتد البقايا نحو ١٠ سنوات ضوئية، والعقد البرتقالية والوردية فيها كبريت وأكسجين وأرغون ونيون من النجم نفسه.",
+     "source": {
+      "name": "NASA — Cassiopeia A (MIRI Image)",
+      "url": "https://science.nasa.gov/asset/webb/cassiopeia-a-miri-image/"
+     }
+    }
+   ],
+   "videoId": "dG1BUjCSzYU",
+   "match": [
+    "كاسيوبيا إيه"
+   ],
+   "achievement": {
+    "id": "ach-card-cas-a",
+    "title": "كاسيوبيا إيه: بقايا نجم انفجر",
+    "desc": "قرأت بطاقة «كاسيوبيا إيه: بقايا نجم انفجر» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-cas-a-web",
+   "kind": "card",
+   "title": "كاسيوبيا إيه من تلسكوب ويب",
+   "icon": "telescope",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "كاسيوبيا إيه بقايا مستعر أعظم على بعد نحو ١١ ألف سنة ضوئية، وامتدادها نحو ١٠ سنوات ضوئية.",
+     "source": {
+      "name": "NASA — Webb reveals Cassiopeia A",
+      "url": "https://science.nasa.gov/missions/webb/webb-reveals-never-before-seen-details-in-cassiopeia-a/"
+     }
+    }
+   ],
+   "videoId": "lv36UdXadXc",
+   "match": [
+    "كاسيوبيا إيه من تلسكوب ويب"
+   ],
+   "achievement": {
+    "id": "ach-card-cas-a-web",
+    "title": "كاسيوبيا إيه من تلسكوب ويب",
+    "desc": "قرأت بطاقة «كاسيوبيا إيه من تلسكوب ويب» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-challenger-depth",
+   "kind": "card",
+   "title": "إيه اللي تحت أعمق نقطة في المحيط؟",
+   "icon": "wave",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "أعمق نقطة في المحيط ١٠٬٩٣٥ مترًا (٣٥٬٨٧٦ قدمًا) في خندق ماريانا بالمحيط الهادئ.",
+     "source": {
+      "name": "NOAA Ocean Exploration — Ocean depth",
+      "url": "https://oceanexplorer.noaa.gov/ocean-fact/ocean-depth/"
+     }
+    }
+   ],
+   "videoId": "ZcoW5MWqKBk",
+   "match": [
+    "إيه اللي تحت أعمق نقطة في المحيط؟"
+   ],
+   "achievement": {
+    "id": "ach-card-challenger-depth",
+    "title": "إيه اللي تحت أعمق نقطة في المحيط؟",
+    "desc": "قرأت بطاقة «إيه اللي تحت أعمق نقطة في المحيط؟» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-cheyava-falls",
+   "kind": "card",
+   "title": "صخرة المريخ اللي عليها «بقع فهد»",
+   "icon": "card",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "مركبة بيرسيفيرانس لقيت في يوليو ٢٠٢٤ بقعًا شبيهة ببقع الفهد على صخرة اسمها «تشيافا فولز» في فوهة جيزيرو، وفيها مركبات عضوية.",
+     "source": {
+      "name": "NASA/JPL — Perseverance finds intriguing Mars rock",
+      "url": "https://www.jpl.nasa.gov/news/nasas-perseverance-rover-scientists-find-intriguing-mars-rock/"
+     }
+    },
+    {
+     "text": "المركبات العضوية ممكن تتكوّن بدون حياة، فالصخرة مؤشر محتمل يستاهل الدراسة، مش دليل على وجود حياة.",
+     "source": {
+      "name": "NASA/JPL — Perseverance finds intriguing Mars rock",
+      "url": "https://www.jpl.nasa.gov/news/nasas-perseverance-rover-scientists-find-intriguing-mars-rock/"
+     }
+    }
+   ],
+   "videoId": "84wUDAgwOiY",
+   "match": [
+    "صخرة المريخ اللي عليها «بقع فهد»"
+   ],
+   "achievement": {
+    "id": "ach-card-cheyava-falls",
+    "title": "صخرة المريخ اللي عليها «بقع فهد»",
+    "desc": "قرأت بطاقة «صخرة المريخ اللي عليها «بقع فهد»» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-clipper-flyby",
+   "kind": "card",
+   "title": "أوروبا كليبر عدّى جنب الأرض",
+   "icon": "card",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "مركبة أوروبا كليبر التابعة لناسا مرّت قرب الأرض في ٣ ديسمبر ٢٠٢٦ عشان تاخد دفعة سرعة في طريقها للمشتري.",
+     "source": {
+      "name": "NASA — Europa Clipper Earth gravity assist",
+      "url": "https://science.nasa.gov/blogs/europa-clipper/2026/12/03/nasas-europa-clipper-successfully-completes-earth-gravity-assist/"
+     }
+    }
+   ],
+   "videoId": "zSloeEAbMtw",
+   "match": [
+    "أوروبا كليبر عدّى جنب الأرض"
+   ],
+   "achievement": {
+    "id": "ach-card-clipper-flyby",
+    "title": "أوروبا كليبر عدّى جنب الأرض",
+    "desc": "قرأت بطاقة «أوروبا كليبر عدّى جنب الأرض» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-deep-dark",
+   "kind": "card",
+   "title": "حياة في الظلمة الكاملة",
+   "icon": "fish",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "بين ٢٠٠ و١٠٠٠ متر عمقًا يصل ضوء ضعيف جدًا من السطح، وفيما تحته لا يبقى ضوء شمس على الإطلاق.",
+     "source": {
+      "name": "NOAA Ocean Exploration — Light and color in the deep sea",
+      "url": "https://oceanexplorer.noaa.gov/wp-content/uploads/2025/04/light-and-color-fact-sheet.pdf"
+     }
+    },
+    {
+     "text": "في هذه الظلمة تعتمد الحيوانات على الإضاءة الحيوية وعلى حسّ شديد للحركة والضغط.",
+     "source": {
+      "name": "NOAA Ocean Exploration — Fishes of the midnight zone",
+      "url": "https://oceanexplorer.noaa.gov/expedition-feature/19biolum-background-midnight-zone/"
+     }
+    }
+   ],
+   "videoId": "1pEVHnyX30I",
+   "match": [
+    "حياة في الظلمة الكاملة"
+   ],
+   "achievement": {
+    "id": "ach-card-deep-dark",
+    "title": "حياة في الظلمة الكاملة",
+    "desc": "قرأت بطاقة «حياة في الظلمة الكاملة» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-deep-field",
+   "kind": "card",
+   "title": "أعمق نظرة: بقعة سماء «فارغة»",
+   "icon": "telescope",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "في ١٩٩٥ صوّب هابل نظره عشرة أيام متصلة على بقعة سماوية تبدو فارغة، بحجم رأس دبوس مرفوع على طول الذراع.",
+     "source": {
+      "name": "NASA — Hubble Deep Field",
+      "url": "https://science.nasa.gov/image-detail/full-wfpc2-mosaic-full-resolution/"
+     }
+    },
+    {
+     "text": "ظهرت في البقعة آلاف المجرات، والبقعة نفسها تغطي نحو ١/١٣ من قطر القمر الكامل في السماء.",
+     "source": {
+      "name": "NASA — Hubble Deep Fields",
+      "url": "https://science.nasa.gov/mission/hubble/science/universe-uncovered/hubble-deep-fields/"
+     }
+    }
+   ],
+   "videoId": "3b4TT6qcg-k",
+   "match": [
+    "أعمق نظرة"
+   ],
+   "achievement": {
+    "id": "ach-card-deep-field",
+    "title": "أعمق نظرة: بقعة سماء «فارغة»",
+    "desc": "قرأت بطاقة «أعمق نظرة: بقعة سماء «فارغة»» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-deep-field-hubble",
+   "kind": "card",
+   "title": "هابل وبقعة السماء «الفارغة»",
+   "icon": "telescope",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "في ١٩٩٥ صوّب هابل نظره عشرة أيام على بقعة سماوية بحجم رأس دبوس مرفوع على طول الذراع، فظهرت فيها آلاف المجرات.",
+     "source": {
+      "name": "NASA — Hubble Deep Field",
+      "url": "https://science.nasa.gov/image-detail/full-wfpc2-mosaic-full-resolution/"
+     }
+    }
+   ],
+   "videoId": "o_PUtddALEQ",
+   "match": [
+    "هابل وبقعة السماء «الفارغة»"
+   ],
+   "achievement": {
+    "id": "ach-card-deep-field-hubble",
+    "title": "هابل وبقعة السماء «الفارغة»",
+    "desc": "قرأت بطاقة «هابل وبقعة السماء «الفارغة»» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-denmark-cataract",
+   "kind": "card",
+   "title": "أكبر شلال على الأرض — تحت البحر",
+   "icon": "wave",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "شلال مضيق الدنمارك تحت سطح البحر ارتفاعه نحو ١١٬٥٠٠ قدم، وأكبر شلال على اليابسة ارتفاعه ٣٬٢١٢ قدم.",
+     "source": {
+      "name": "NOAA — Where is Earth's largest waterfall?",
+      "url": "https://oceanservice.noaa.gov/facts/largest-waterfall.html"
+     }
+    }
+   ],
+   "videoId": "3P-UT7SRly8",
+   "match": [
+    "أكبر شلال على الأرض — تحت البحر"
+   ],
+   "achievement": {
+    "id": "ach-card-denmark-cataract",
+    "title": "أكبر شلال على الأرض — تحت البحر",
+    "desc": "قرأت بطاقة «أكبر شلال على الأرض — تحت البحر» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-earthrise",
+   "kind": "card",
+   "title": "شروق الأرض: صورة أبولو ٨",
+   "icon": "card",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "بيل أندرز التقط صورة «شروق الأرض» وهو في مدار القمر يوم ٢٤ ديسمبر ١٩٦٨، خلال مهمة أبولو ٨.",
+     "source": {
+      "name": "NASA — Apollo 8",
+      "url": "https://www.nasa.gov/mission/apollo-8/"
+     }
+    }
+   ],
+   "videoId": "HJ6s6uPeomw",
+   "match": [
+    "شروق الأرض"
+   ],
+   "achievement": {
+    "id": "ach-card-earthrise",
+    "title": "شروق الأرض: صورة أبولو ٨",
+    "desc": "قرأت بطاقة «شروق الأرض: صورة أبولو ٨» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-eclipse-2027",
+   "kind": "card",
+   "title": "كسوف ٢ أغسطس ٢٠٢٧ الكلي",
+   "icon": "sun",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "أطول مدة كلي في هذا الكسوف على الأرض تبلغ ٦ دقائق و٢٣ ثانية، ونقطة أطول مدة تقع في مصر على النيل بين أسيوط وسوهاج.",
+     "source": {
+      "name": "NASA GSFC — 2027 eclipse (عبر جداول مدة الكسوف)",
+      "url": "https://eclipse.gsfc.nasa.gov/SEsearch/SEsearchmap.php?Ecl=20270802"
+     }
+    },
+    {
+     "text": "الأقصر تحصل على نحو ٦ دقائق و٢٠ ثانية، أي أقل بقليل من أطول نقطة في مصر.",
+     "source": {
+      "name": "NASA GSFC — 2027 eclipse (عبر جداول مدة الكسوف)",
+      "url": "https://eclipse.gsfc.nasa.gov/SEsearch/SEsearchmap.php?Ecl=20270802"
+     }
+    }
+   ],
+   "videoId": "mH0aWUy7NpU",
+   "match": [
+    "كسوف ٢ أغسطس ٢٠٢٧ الكلي"
+   ],
+   "achievement": {
+    "id": "ach-card-eclipse-2027",
+    "title": "كسوف ٢ أغسطس ٢٠٢٧ الكلي",
+    "desc": "قرأت بطاقة «كسوف ٢ أغسطس ٢٠٢٧ الكلي» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-enceladus-life",
+   "kind": "card",
+   "title": "حياة تحت جليد إنسيلادوس؟",
+   "icon": "ice",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "إنسيلادوس بيقذف أعمدة بخار ماء من قطبه الجنوبي، وفيها أملاح وسيليكا ومواد عضوية، وده اللي بيخليه هدف في البحث عن ظروف صالحة للحياة.",
+     "source": {
+      "name": "NASA — Enceladus",
+      "url": "https://science.nasa.gov/saturn/moons/enceladus/"
+     }
+    }
+   ],
+   "videoId": "e8MEEMNLC_I",
+   "match": [
+    "حياة تحت جليد إنسيلادوس؟"
+   ],
+   "achievement": {
+    "id": "ach-card-enceladus-life",
+    "title": "حياة تحت جليد إنسيلادوس؟",
+    "desc": "قرأت بطاقة «حياة تحت جليد إنسيلادوس؟» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-enceladus-plumes",
+   "kind": "card",
+   "title": "إنسيلادوس بيقذف ماء",
+   "icon": "ice",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "قمر زحل إنسيلادوس بيقذف أعمدة بخار ماء من قطبه الجنوبي، وصور كاسيني وثّقتها.",
+     "source": {
+      "name": "NASA — Enceladus",
+      "url": "https://science.nasa.gov/saturn/moons/enceladus/"
+     }
+    }
+   ],
+   "videoId": "vi6raQOk6oM",
+   "match": [
+    "إنسيلادوس بيقذف ماء"
+   ],
+   "achievement": {
+    "id": "ach-card-enceladus-plumes",
+    "title": "إنسيلادوس بيقذف ماء",
+    "desc": "قرأت بطاقة «إنسيلادوس بيقذف ماء» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-europa-ocean",
+   "kind": "card",
+   "title": "محيط أوروبا: أكبر من محيطات الأرض",
+   "icon": "ice",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "قمر أوروبا ممكن يكون تحته محيط حجمه أكبر من ضعف حجم محيطات الأرض كلها مجتمعة.",
+     "source": {
+      "name": "NASA — Why Europa: evidence for an ocean",
+      "url": "https://science.nasa.gov/mission/europa-clipper/why-europa-evidence-for-an-ocean/"
+     }
+    }
+   ],
+   "videoId": "Muj0NRR7Rfo",
+   "match": [
+    "محيط أوروبا"
+   ],
+   "achievement": {
+    "id": "ach-card-europa-ocean",
+    "title": "محيط أوروبا: أكبر من محيطات الأرض",
+    "desc": "قرأت بطاقة «محيط أوروبا: أكبر من محيطات الأرض» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-europa-ocean2",
+   "kind": "card",
+   "title": "تحت جليد أوروبا: محيط",
+   "icon": "ice",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "الأدلة بتشير لمحيط ماء سائل تحت قشرة أوروبا الجليدية، وحجمه ممكن يكون أكبر من ضعف حجم محيطات الأرض مجتمعة.",
+     "source": {
+      "name": "NASA — Why Europa: evidence for an ocean",
+      "url": "https://science.nasa.gov/mission/europa-clipper/why-europa-evidence-for-an-ocean/"
+     }
+    }
+   ],
+   "videoId": "q1H7kPy1kT4",
+   "match": [
+    "تحت جليد أوروبا"
+   ],
+   "achievement": {
+    "id": "ach-card-europa-ocean2",
+    "title": "تحت جليد أوروبا: محيط",
+    "desc": "قرأت بطاقة «تحت جليد أوروبا: محيط» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-faint-supernova",
+   "kind": "card",
+   "title": "أخفت مستعر أعظم رصده الفلكيون",
+   "icon": "meteor",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "المستعر SN 2024vjm كان أخفت بكثير من المستعرات المعتادة، وبقي يضيء مدة أطول لأن الإشعاع ظل محبوسًا داخل سحابته.",
+     "source": {
+      "name": "Radboud University — ٢٦ نوفمبر ٢٠٢٦",
+      "url": "https://www.ru.nl/en/research/research-news/the-faintest-supernova-ever-observed-refuses-to-go-out"
+     }
+    },
+    {
+     "text": "الدراسة نُشرت في Nature Astronomy، وتفسيرها المحتمل أن القزم الأبيض لم يُدمَّر تمامًا في الانفجار.",
+     "source": {
+      "name": "Nature Astronomy (٢٦ نوفمبر ٢٠٢٦)",
+      "url": "https://www.nature.com/articles/s41550-026-03024-z"
+     }
+    }
+   ],
+   "videoId": "AgnRvQYoeGg",
+   "match": [
+    "أخفت مستعر أعظم رصده الفلكيون"
+   ],
+   "achievement": {
+    "id": "ach-card-faint-supernova",
+    "title": "أخفت مستعر أعظم رصده الفلكيون",
+    "desc": "قرأت بطاقة «أخفت مستعر أعظم رصده الفلكيون» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-feather-star",
+   "kind": "card",
+   "title": "النجم الريشي: نبات أم حيوان؟",
+   "icon": "fish",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "النجم الريشي حيوان بحري من شوكيات الجلد، أي من أقارب نجم البحر، لا نبات.",
+     "source": {
+      "name": "NOAA Ocean Exploration — Feather Star",
+      "url": "https://oceanexplorer.noaa.gov/multimedia/feather-star/"
+     }
+    },
+    {
+     "text": "يسبح مسافة قصيرة بتحريك أذرعه، ثم يهبط ويفردها من جديد.",
+     "source": {
+      "name": "NOAA Ocean Exploration — Feather Star",
+      "url": "https://oceanexplorer.noaa.gov/multimedia/feather-star/"
+     }
+    }
+   ],
+   "videoId": "wnt4GboP6T0",
+   "match": [
+    "النجم الريشي"
+   ],
+   "achievement": {
+    "id": "ach-card-feather-star",
+    "title": "النجم الريشي: نبات أم حيوان؟",
+    "desc": "قرأت بطاقة «النجم الريشي: نبات أم حيوان؟» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-geminids",
+   "kind": "card",
+   "title": "شهب الجوزاء",
+   "icon": "meteor",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "ذروة شهب الجوزاء في منتصف ديسمبر كل سنة، وقد تبلغ نحو ١٢٠ شهابًا في الساعة.",
+     "source": {
+      "name": "NASA — Geminids Meteor Shower",
+      "url": "https://science.nasa.gov/solar-system/meteors-meteorites/geminids/"
+     }
+    },
+    {
+     "text": "سرعتها نحو ٢٢ ميلًا في الثانية، أي ٣٥ كيلومترًا في الثانية، ومصدرها الكويكب ٣٢٠٠ فايثون.",
+     "source": {
+      "name": "NASA/JPL — Best meteor showers",
+      "url": "https://www.jpl.nasa.gov/news/how-to-see-the-best-meteor-showers-of-the-year-tools-tips-and-save-the-dates-3/"
+     }
+    }
+   ],
+   "videoId": "567tsXMIOI0",
+   "match": [
+    "شهب الجوزاء"
+   ],
+   "achievement": {
+    "id": "ach-card-geminids",
+    "title": "شهب الجوزاء",
+    "desc": "قرأت بطاقة «شهب الجوزاء» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-giant-squid",
+   "kind": "card",
+   "title": "الحبار العملاق: أكبر عين في المملكة الحيوانية",
+   "icon": "squid",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "عين الحبار العملاق هي الأكبر في المملكة الحيوانية، ويصل قطرها إلى ٢٥ سنتيمترًا (١٠ بوصات).",
+     "source": {
+      "name": "Smithsonian Ocean — Largest Eye in the World",
+      "url": "https://ocean.si.edu/ocean-life/invertebrates/largest-eye-world-giant-squid"
+     }
+    },
+    {
+     "text": "أطول حبار عملاق سجّله العلماء بلغ نحو ١٣ مترًا (٤٣ قدمًا)، ووزنه يقارب الطن.",
+     "source": {
+      "name": "Smithsonian Ocean — Giant Squid",
+      "url": "https://ocean.si.edu/ocean-life/invertebrates/giant-squid"
+     }
+    }
+   ],
+   "videoId": "9toWAAYbFaA",
+   "match": [
+    "الحبار العملاق"
+   ],
+   "achievement": {
+    "id": "ach-card-giant-squid",
+    "title": "الحبار العملاق: أكبر عين في المملكة الحيوانية",
+    "desc": "قرأت بطاقة «الحبار العملاق: أكبر عين في المملكة الحيوانية» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-golden-greeting",
+   "kind": "card",
+   "title": "تحية من الأرض إلى النجوم",
+   "icon": "card",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "على القرص الذهبي ١١٥ صورة مشفّرة، وأصوات طبيعية، وموسيقى، وشرح لطريقة تشغيل القرص، عشان أي حد يلاقيه يفهم إيه ده.",
+     "source": {
+      "name": "NASA — What are the contents of the Golden Record?",
+      "url": "https://science.nasa.gov/mission/voyager/golden-record-contents/"
+     }
+    }
+   ],
+   "videoId": "QRTq2H6D4N8",
+   "match": [
+    "تحية من الأرض إلى النجوم"
+   ],
+   "achievement": {
+    "id": "ach-card-golden-greeting",
+    "title": "تحية من الأرض إلى النجوم",
+    "desc": "قرأت بطاقة «تحية من الأرض إلى النجوم» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-golden-record",
+   "kind": "card",
+   "title": "القرص الذهبي: رسالة فويجر",
+   "icon": "card",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "القرص الذهبي اللي شايلته مركبتا فويجر اختار محتواه فريق برئاسة كارل ساجان، وجمّع ١١٥ صورة وأصواتًا طبيعية من الأرض زي موج البحر والريح والرعد.",
+     "source": {
+      "name": "NASA — What are the contents of the Golden Record?",
+      "url": "https://science.nasa.gov/mission/voyager/golden-record-contents/"
+     }
+    }
+   ],
+   "videoId": "Qm0qEt_KOeM",
+   "match": [
+    "القرص الذهبي"
+   ],
+   "achievement": {
+    "id": "ach-card-golden-record",
+    "title": "القرص الذهبي: رسالة فويجر",
+    "desc": "قرأت بطاقة «القرص الذهبي: رسالة فويجر» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-heliosphere",
+   "kind": "card",
+   "title": "فقاعة تحمي مجموعتنا الشمسية",
+   "icon": "card",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "الرياح الشمسية بتعمل فقاعة في الفضاء حوالين المجموعة الشمسية اسمها الغلاف الشمسي (الهيليوسفير)، وده اللي بيفصلنا عن الوسط بين النجوم.",
+     "source": {
+      "name": "NASA — The Bubble of Our Solar System",
+      "url": "https://science.nasa.gov/resource/the-bubble-of-our-solar-system/"
+     }
+    }
+   ],
+   "videoId": "tmwb7_LVV8s",
+   "match": [
+    "فقاعة تحمي مجموعتنا الشمسية"
+   ],
+   "achievement": {
+    "id": "ach-card-heliosphere",
+    "title": "فقاعة تحمي مجموعتنا الشمسية",
+    "desc": "قرأت بطاقة «فقاعة تحمي مجموعتنا الشمسية» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-hydrothermal",
+   "kind": "card",
+   "title": "فتحات المحيط الحارة: ماء سخن ما بيغليش",
+   "icon": "volcano",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "ماء الفتحات الحرارية في قاع المحيط ممكن يوصل لحرارة أعلى من ٧٠٠ درجة فهرنهايت (نحو ٣٧١ درجة مئوية)، وما بيغليش بسبب الضغط الشديد في الأعماق.",
+     "source": {
+      "name": "NOAA — What is a hydrothermal vent?",
+      "url": "https://oceanservice.noaa.gov/facts/vents.html"
+     }
+    },
+    {
+     "text": "العلماء لقوها أول مرة سنة ١٩٧٧ وهم بيدرسوا حيدًا وسط المحيط قرب جزر جالاباجوس، ولقوا حواليها كائنات ما شافوهاش قبل كده.",
+     "source": {
+      "name": "NOAA — What is a hydrothermal vent?",
+      "url": "https://oceanservice.noaa.gov/facts/vents.html"
+     }
+    }
+   ],
+   "videoId": "CIZMgVPLhYQ",
+   "match": [
+    "فتحات المحيط الحارة"
+   ],
+   "achievement": {
+    "id": "ach-card-hydrothermal",
+    "title": "فتحات المحيط الحارة: ماء سخن ما بيغليش",
+    "desc": "قرأت بطاقة «فتحات المحيط الحارة: ماء سخن ما بيغليش» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-iss",
+   "kind": "card",
+   "title": "محطة الفضاء الدولية: ١٦ شروقًا في اليوم",
+   "icon": "telescope",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "المحطة تدور حول الأرض مرة كل ٩٠ دقيقة تقريبًا، أي ١٦ دورة في اليوم، ولهذا يرى روادها ١٦ شروقًا و١٦ غروبًا.",
+     "source": {
+      "name": "NASA — Space Station Facts and Figures",
+      "url": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/"
+     }
+    },
+    {
+     "text": "سرعتها نحو ١٧٥٠٠ ميل في الساعة (نحو ٢٨ ألف كيلومتر في الساعة)، على ارتفاع يقارب ٤٠٠ كيلومتر.",
+     "source": {
+      "name": "NASA — Astronaut FAQ",
+      "url": "https://www.nasa.gov/wp-content/uploads/2017/05/569954main_astronaut20_faq.pdf"
+     }
+    }
+   ],
+   "videoId": "L_xqc8HBRAU",
+   "match": [
+    "محطة الفضاء الدولية"
+   ],
+   "achievement": {
+    "id": "ach-card-iss",
+    "title": "محطة الفضاء الدولية: ١٦ شروقًا في اليوم",
+    "desc": "قرأت بطاقة «محطة الفضاء الدولية: ١٦ شروقًا في اليوم» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-jellyfish",
+   "kind": "card",
+   "title": "قنديل البحر الخالد",
+   "icon": "wave",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "نوع Turritopsis يوصف بأنه خالد بيولوجيًا: عندما يهرم أو يمرض يعكس دورة حياته، فيعود من طور البلوغ إلى طور البوليب ثم يكبر من جديد.",
+     "source": {
+      "name": "NOAA Ocean Today — Immortal jellyfish",
+      "url": "https://oceantoday.noaa.gov/newsoftheday_immortaljellyfish/"
+     }
+    },
+    {
+     "text": "الخطر يبقى عليه من المفترسات والمرض، فلو أفلت منهما عاش نظريًا إلى الأبد.",
+     "source": {
+      "name": "NOAA Ocean Today — Immortal jellyfish",
+      "url": "https://oceantoday.noaa.gov/newsoftheday_immortaljellyfish/"
+     }
+    }
+   ],
+   "videoId": "ZF7oq6fmscM",
+   "match": [
+    "قنديل البحر الخالد"
+   ],
+   "achievement": {
+    "id": "ach-card-jellyfish",
+    "title": "قنديل البحر الخالد",
+    "desc": "قرأت بطاقة «قنديل البحر الخالد» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-jupiter-grs",
+   "kind": "card",
+   "title": "البقعة الحمراء العظيمة",
+   "icon": "storm",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "البقعة الحمراء العظيمة على المشتري عاصفة أكبر من الأرض، ومستمرة مئات السنين.",
+     "source": {
+      "name": "NASA — Jupiter Facts",
+      "url": "https://science.nasa.gov/jupiter/jupiter-facts/"
+     }
+    }
+   ],
+   "videoId": "wTqMhBgXhzw",
+   "match": [
+    "البقعة الحمراء العظيمة"
+   ],
+   "achievement": {
+    "id": "ach-card-jupiter-grs",
+    "title": "البقعة الحمراء العظيمة",
+    "desc": "قرأت بطاقة «البقعة الحمراء العظيمة» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-light-zones",
+   "kind": "card",
+   "title": "على أي عمق يختفي الضوء؟",
+   "icon": "wave",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "الضوء المعتبر بيقف عند حدود ٢٠٠ متر، وأقصى ما ممكن يوصله ضوء الشمس في الماء نحو ١٠٠٠ متر.",
+     "source": {
+      "name": "NOAA — How far does light travel in the ocean?",
+      "url": "https://oceanservice.noaa.gov/facts/light_travel.html"
+     }
+    }
+   ],
+   "videoId": "FpghbYOVbS0",
+   "match": [
+    "على أي عمق يختفي الضوء؟"
+   ],
+   "achievement": {
+    "id": "ach-card-light-zones",
+    "title": "على أي عمق يختفي الضوء؟",
+    "desc": "قرأت بطاقة «على أي عمق يختفي الضوء؟» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-mantis-shrimp",
+   "kind": "card",
+   "title": "روبيان السرعوف: أكثر عين تعقيدًا في البحر",
+   "icon": "fish",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "لعيون روبيان السرعوف ١٦ نوعًا مختلفًا تشريحيًا من المستقبلات الضوئية، وهي من أعقد شبكات الإبصار في المملكة الحيوانية.",
+     "source": {
+      "name": "PMC — Stomatopod vision (2025)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12160673/"
+     }
+    },
+    {
+     "text": "هذه المستقبلات موزّعة على قنوات تشمل الأشعة فوق البنفسجية والضوء المستقطب.",
+     "source": {
+      "name": "PMC — A different view: sensory-driven evolution of stomatopod vision",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3886321/"
+     }
+    }
+   ],
+   "videoId": "D238QVMtdAU",
+   "match": [
+    "روبيان السرعوف"
+   ],
+   "achievement": {
+    "id": "ach-card-mantis-shrimp",
+    "title": "روبيان السرعوف: أكثر عين تعقيدًا في البحر",
+    "desc": "قرأت بطاقة «روبيان السرعوف: أكثر عين تعقيدًا في البحر» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-mars-rock",
+   "kind": "card",
+   "title": "صخرة المريخ: بصمة محتملة مش دليل",
+   "icon": "card",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "صخرة «تشيافا فولز» في فوهة جيزيرو فيها بقع وبها مركبات عضوية، وناسا بتوصفها بأنها علامة حيوية محتملة، مش دليل على حياة.",
+     "source": {
+      "name": "NASA/JPL — Perseverance finds intriguing Mars rock",
+      "url": "https://www.jpl.nasa.gov/news/nasas-perseverance-rover-scientists-find-intriguing-mars-rock/"
+     }
+    }
+   ],
+   "videoId": "wJkelkH_5Uk",
+   "match": [
+    "صخرة المريخ"
+   ],
+   "achievement": {
+    "id": "ach-card-mars-rock",
+    "title": "صخرة المريخ: بصمة محتملة مش دليل",
+    "desc": "قرأت بطاقة «صخرة المريخ: بصمة محتملة مش دليل» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-mercury-year",
+   "kind": "card",
+   "title": "عطارد: أسرع كوكب حول الشمس",
+   "icon": "card",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "عطارد بيلف حول الشمس مرة كل ٨٨ يوم أرضي، فهو أسرع كوكب في المجموعة الشمسية.",
+     "source": {
+      "name": "NASA — Mercury Facts",
+      "url": "https://science.nasa.gov/mercury/facts/"
+     }
+    }
+   ],
+   "videoId": "zu6ZXkRkGkY",
+   "match": [
+    "عطارد"
+   ],
+   "achievement": {
+    "id": "ach-card-mercury-year",
+    "title": "عطارد: أسرع كوكب حول الشمس",
+    "desc": "قرأت بطاقة «عطارد: أسرع كوكب حول الشمس» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-mid-ocean-ridge",
+   "kind": "card",
+   "title": "أطول سلسلة جبال على الأرض — تحت الماء",
+   "icon": "mountain",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "الحيد الأوسط للمحيطات أطول سلسلة جبال على الأرض، طوله نحو ٦٥ ألف كيلومتر، وأكتر من ٩٠٪ منه تحت الماء.",
+     "source": {
+      "name": "NOAA Ocean Exploration — What is a mid-ocean ridge?",
+      "url": "https://oceanexplorer.noaa.gov/ocean-fact/mid-ocean-ridge/"
+     }
+    }
+   ],
+   "videoId": "1fcWX4mBijA",
+   "match": [
+    "أطول سلسلة جبال على الأرض — تحت الماء"
+   ],
+   "achievement": {
+    "id": "ach-card-mid-ocean-ridge",
+    "title": "أطول سلسلة جبال على الأرض — تحت الماء",
+    "desc": "قرأت بطاقة «أطول سلسلة جبال على الأرض — تحت الماء» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-moon-exosphere",
+   "kind": "card",
+   "title": "القمر: غلاف جوي شبه معدوم",
+   "icon": "card",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "للقمر غلاف جوي رقيق جدًا اسمه الإكزوسفير، ومش صالح للتنفس، وده اللي يخلي الشمعة ما تلاقيش أكسجين يحترق بيه.",
+     "source": {
+      "name": "NASA — Moon Facts",
+      "url": "https://science.nasa.gov/moon/facts/"
+     }
+    }
+   ],
+   "videoId": "UmyjfNqLlF8",
+   "match": [
+    "القمر"
+   ],
+   "achievement": {
+    "id": "ach-card-moon-exosphere",
+    "title": "القمر: غلاف جوي شبه معدوم",
+    "desc": "قرأت بطاقة «القمر: غلاف جوي شبه معدوم» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-moon-laser",
+   "kind": "card",
+   "title": "إزاي بنقيس بُعد القمر بدقة سنتيمترات",
+   "icon": "card",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "بنبعت نبضات ليزر للعواكس اللي سابها رواد أبولو على القمر ونقيس زمن رجوعها، والقياس بيوضّح إن القمر بيبعد ٣٫٨ سنتيمتر في السنة.",
+     "source": {
+      "name": "NASA — The Apollo experiment that keeps on giving",
+      "url": "https://www.nasa.gov/missions/apollo/apollo-11/the-apollo-experiment-that-keeps-on-giving/"
+     }
+    }
+   ],
+   "videoId": "7WZaiY1UeMs",
+   "match": [
+    "إزاي بنقيس بُعد القمر بدقة سنتيمترات"
+   ],
+   "achievement": {
+    "id": "ach-card-moon-laser",
+    "title": "إزاي بنقيس بُعد القمر بدقة سنتيمترات",
+    "desc": "قرأت بطاقة «إزاي بنقيس بُعد القمر بدقة سنتيمترات» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-moon-recede",
+   "kind": "card",
+   "title": "القمر بيبعد عننا ٣٫٨ سم كل سنة",
+   "icon": "card",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "المسافة بين الأرض والقمر بتزيد ٣٫٨ سنتيمتر كل سنة، والقياس ده جاي من عواكس ليزر سابها رواد أبولو على سطح القمر.",
+     "source": {
+      "name": "NASA — The Apollo experiment that keeps on giving",
+      "url": "https://www.nasa.gov/missions/apollo/apollo-11/the-apollo-experiment-that-keeps-on-giving/"
+     }
+    }
+   ],
+   "videoId": "-mh2__zftT0",
+   "match": [
+    "القمر بيبعد عننا ٣٫٨ سم كل سنة"
+   ],
+   "achievement": {
+    "id": "ach-card-moon-recede",
+    "title": "القمر بيبعد عننا ٣٫٨ سم كل سنة",
+    "desc": "قرأت بطاقة «القمر بيبعد عننا ٣٫٨ سم كل سنة» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-moon-recede3",
+   "kind": "card",
+   "title": "القمر بيبعد عننا دلوقتي",
+   "icon": "card",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "المسافة بين الأرض والقمر بتزيد ٣٫٨ سنتيمتر كل سنة، والقياس جاي من عواكس الليزر اللي سابها رواد أبولو.",
+     "source": {
+      "name": "NASA — The Apollo experiment that keeps on giving",
+      "url": "https://www.nasa.gov/missions/apollo/apollo-11/the-apollo-experiment-that-keeps-on-giving/"
+     }
+    }
+   ],
+   "videoId": "xhib31cR1EQ",
+   "match": [
+    "القمر بيبعد عننا دلوقتي"
+   ],
+   "achievement": {
+    "id": "ach-card-moon-recede3",
+    "title": "القمر بيبعد عننا دلوقتي",
+    "desc": "قرأت بطاقة «القمر بيبعد عننا دلوقتي» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-neutron-star",
+   "kind": "card",
+   "title": "النجم النيوتروني: مكعب سكر يزن جبلًا",
+   "icon": "meteor",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "النجم النيوتروني يضغط كتلة تقارب كتلة الشمس في كرة قطرها نحو ٢٠ كيلومترًا، بحجم مدينة.",
+     "source": {
+      "name": "NASA — Imagine the Universe: Neutron Stars",
+      "url": "https://imagine.gsfc.nasa.gov/science/objects/neutron_stars1.html"
+     }
+    },
+    {
+     "text": "مادته أكثف مادة يمكن رصدها مباشرة، ولهذا يزن حجم صغير منها وحده أطنانًا هائلة.",
+     "source": {
+      "name": "NASA Science — Neutron stars are weird",
+      "url": "https://science.nasa.gov/universe/stories/quick-reads/neutron-stars-are-weird/"
+     }
+    }
+   ],
+   "videoId": "RADUJXLJwCg",
+   "match": [
+    "النجم النيوتروني"
+   ],
+   "achievement": {
+    "id": "ach-card-neutron-star",
+    "title": "النجم النيوتروني: مكعب سكر يزن جبلًا",
+    "desc": "قرأت بطاقة «النجم النيوتروني: مكعب سكر يزن جبلًا» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-ocean-avg-depth",
+   "kind": "card",
+   "title": "متوسط عمق المحيط وأعمق نقطة فيه",
+   "icon": "wave",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "متوسط عمق المحيط ٣٬٦٨٢ مترًا (١٢٬٠٨٠ قدمًا)، وأعمق نقطة فيه ١٠٬٩٣٥ مترًا (٣٥٬٨٧٦ قدمًا) في خندق ماريانا.",
+     "source": {
+      "name": "NOAA Ocean Exploration — Ocean depth",
+      "url": "https://oceanexplorer.noaa.gov/ocean-fact/ocean-depth/"
+     }
+    }
+   ],
+   "videoId": "UGVGK3M7Iz0",
+   "match": [
+    "متوسط عمق المحيط وأعمق نقطة فيه"
+   ],
+   "achievement": {
+    "id": "ach-card-ocean-avg-depth",
+    "title": "متوسط عمق المحيط وأعمق نقطة فيه",
+    "desc": "قرأت بطاقة «متوسط عمق المحيط وأعمق نقطة فيه» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-ocean-depth",
+   "kind": "card",
+   "title": "أعمق نقطة في المحيط",
+   "icon": "wave",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "أعمق نقطة في المحيط ١٠٬٩٣٥ مترًا (٣٥٬٨٧٦ قدمًا)، في خندق ماريانا في المحيط الهادئ.",
+     "source": {
+      "name": "NOAA Ocean Exploration — Ocean depth",
+      "url": "https://oceanexplorer.noaa.gov/ocean-fact/ocean-depth/"
+     }
+    }
+   ],
+   "videoId": "I2T7Q-iVN0Q",
+   "match": [
+    "أعمق نقطة في المحيط"
+   ],
+   "achievement": {
+    "id": "ach-card-ocean-depth",
+    "title": "أعمق نقطة في المحيط",
+    "desc": "قرأت بطاقة «أعمق نقطة في المحيط» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-ocean-depth2",
+   "kind": "card",
+   "title": "رحلة لقاع المحيط",
+   "icon": "wave",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "متوسط عمق المحيط ٣٬٦٨٢ مترًا، وأعمق نقطة فيه ١٠٬٩٣٥ مترًا في خندق ماريانا.",
+     "source": {
+      "name": "NOAA Ocean Exploration — Ocean depth",
+      "url": "https://oceanexplorer.noaa.gov/ocean-fact/ocean-depth/"
+     }
+    }
+   ],
+   "videoId": "vyuTNzmhQi8",
+   "match": [
+    "رحلة لقاع المحيط"
+   ],
+   "achievement": {
+    "id": "ach-card-ocean-depth2",
+    "title": "رحلة لقاع المحيط",
+    "desc": "قرأت بطاقة «رحلة لقاع المحيط» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-ocean-light",
+   "kind": "card",
+   "title": "لون المحيط الحقيقي: قشرة مضيئة فوق ظلام",
+   "icon": "wave",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "ضوء الشمس ممكن يوصل في الماء لحد نحو ١٠٠٠ متر، لكن نادرًا ما تلاقي ضوءًا معتبرًا بعد ٢٠٠ متر.",
+     "source": {
+      "name": "NOAA — How far does light travel in the ocean?",
+      "url": "https://oceanservice.noaa.gov/facts/light_travel.html"
+     }
+    }
+   ],
+   "videoId": "3dtgjF2TXZQ",
+   "match": [
+    "لون المحيط الحقيقي"
+   ],
+   "achievement": {
+    "id": "ach-card-ocean-light",
+    "title": "لون المحيط الحقيقي: قشرة مضيئة فوق ظلام",
+    "desc": "قرأت بطاقة «لون المحيط الحقيقي: قشرة مضيئة فوق ظلام» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-ozone",
+   "kind": "card",
+   "title": "ثقب الأوزون ٢٠٢٦",
+   "icon": "storm",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "ثقب الأوزون في ٢٠٢٦ جاء سابع أكبر ثقب بالمساحة في ٤٨ سنة من الرصد، بحسب ناسا والإدارة الأمريكية للأحياء المائية والمحيطات.",
+     "source": {
+      "name": "NASA Earth Observatory — Ozone Hole Reaches Its 2026 Maximum (٩ نوفمبر ٢٠٢٦)",
+      "url": "https://science.nasa.gov/earth/earth-observatory/ozone-hole-reaches-its-2026-maximum/"
+     }
+    },
+    {
+     "text": "السبب في حجمه كان دوامة قطبية قوية غير معتادة حبست الهواء البارد فوق القارة القطبية الجنوبية.",
+     "source": {
+      "name": "NOAA — NOAA, NASA release measurements of 2026 ozone hole (٤ نوفمبر ٢٠٢٦)",
+      "url": "https://www.noaa.gov/news-release/noaa-nasa-release-measurements-of-2026-ozone-hole"
+     }
+    }
+   ],
+   "videoId": "jOUWTomgl2c",
+   "match": [
+    "ثقب الأوزون ٢٠٢٦"
+   ],
+   "achievement": {
+    "id": "ach-card-ozone",
+    "title": "ثقب الأوزون ٢٠٢٦",
+    "desc": "قرأت بطاقة «ثقب الأوزون ٢٠٢٦» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-pale-blue-dot",
+   "kind": "card",
+   "title": "النقطة الزرقاء الباهتة",
+   "icon": "telescope",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "آخر صور فويجر ١ من بعيد وضّحت الأرض كنقطة صغيرة، والصورة دي هي اللي كارل ساجان سماها «النقطة الزرقاء الباهتة».",
+     "source": {
+      "name": "NASA — Voyager 1",
+      "url": "https://science.nasa.gov/mission/voyager/voyager-1/"
+     }
+    }
+   ],
+   "videoId": "yTdgEmEY1ls",
+   "match": [
+    "النقطة الزرقاء الباهتة"
+   ],
+   "achievement": {
+    "id": "ach-card-pale-blue-dot",
+    "title": "النقطة الزرقاء الباهتة",
+    "desc": "قرأت بطاقة «النقطة الزرقاء الباهتة» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-parachute",
+   "kind": "card",
+   "title": "مظلة في الفضاء لا تهبط بك",
+   "icon": "wave",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "المظلة تعمل لأنها تصنع مقاومة هواء كبيرة تبطئ السقوط. في الفضاء لا هواء، فلا مقاومة ولا هبوط.",
+     "source": {
+      "name": "Smithsonian — How Things Fly: Parachute",
+      "url": "https://howthingsfly.si.edu/media/parachute"
+     }
+    }
+   ],
+   "videoId": "yHCyCquvs_c",
+   "match": [
+    "مظلة في الفضاء لا تهبط بك"
+   ],
+   "achievement": {
+    "id": "ach-card-parachute",
+    "title": "مظلة في الفضاء لا تهبط بك",
+    "desc": "قرأت بطاقة «مظلة في الفضاء لا تهبط بك» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-pistol-shrimp",
+   "kind": "card",
+   "title": "روبيان المسدس: رصاصة من الماء",
+   "icon": "fish",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "لما الفقاعة اللي بيعملها الروبيان بتنهار، بتوصل الحرارة والضغط جواها لمستويات ٥٠٠٠ كلفن على الأقل، والانهيار بيطلع ومضة ضوء.",
+     "source": {
+      "name": "Nature (2001) — How snapping shrimp snap",
+      "url": "https://www.nature.com/articles/35097152"
+     }
+    }
+   ],
+   "videoId": "I03d7gsJBfg",
+   "match": [
+    "روبيان المسدس"
+   ],
+   "achievement": {
+    "id": "ach-card-pistol-shrimp",
+    "title": "روبيان المسدس: رصاصة من الماء",
+    "desc": "قرأت بطاقة «روبيان المسدس: رصاصة من الماء» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-quadrantids",
+   "kind": "card",
+   "title": "شهب الربعيات ٢٠٢٧",
+   "icon": "meteor",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "ذروة الربعيات ٢٠٢٧ متوقعة في ٤ يناير الساعة ٠٣:٢٥ بالتوقيت العالمي، أي ٠٥:٢٥ صباحًا بتوقيت القاهرة.",
+     "source": {
+      "name": "IMO — 2027 Meteor Shower Calendar",
+      "url": "https://www.imo.net/files/data/calendar/cal2027.pdf"
+     }
+    },
+    {
+     "text": "معدل الذروة نحو ٨٠ شهابًا في الساعة، وقد يتفاوت بين ٦٠ و٢٠٠، وذروتها تدوم ساعات قليلة فقط.",
+     "source": {
+      "name": "IMO — 2027 Meteor Shower Calendar",
+      "url": "https://www.imo.net/files/data/calendar/cal2027.pdf"
+     }
+    }
+   ],
+   "videoId": "VT4Ps1Uu0ys",
+   "match": [
+    "شهب الربعيات ٢٠٢٧"
+   ],
+   "achievement": {
+    "id": "ach-card-quadrantids",
+    "title": "شهب الربعيات ٢٠٢٧",
+    "desc": "قرأت بطاقة «شهب الربعيات ٢٠٢٧» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-quiz-ocean",
+   "kind": "card",
+   "title": "سؤال وجواب: قاع المحيط",
+   "icon": "wave",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "أعمق نقطة في المحيط ١٠٬٩٣٥ مترًا، في خندق ماريانا بالمحيط الهادئ.",
+     "source": {
+      "name": "NOAA Ocean Exploration — Ocean depth",
+      "url": "https://oceanexplorer.noaa.gov/ocean-fact/ocean-depth/"
+     }
+    }
+   ],
+   "videoId": "R9tV6v9YDZw",
+   "match": [
+    "سؤال وجواب"
+   ],
+   "achievement": {
+    "id": "ach-card-quiz-ocean",
+    "title": "سؤال وجواب: قاع المحيط",
+    "desc": "قرأت بطاقة «سؤال وجواب: قاع المحيط» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-red-fish",
+   "kind": "card",
+   "title": "لماذا لا نرى السمكة الحمراء؟",
+   "icon": "fish",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "الضوء الأحمر لا يصل إلى أعماق المحيط، فالحيوانات الحمراء هناك تبدو سوداء وتقل رؤيتها للمفترسات والفريسة.",
+     "source": {
+      "name": "NOAA Ocean Exploration — Why are so many deep-sea animals red?",
+      "url": "https://oceanexplorer.noaa.gov/ocean-fact/red-color/"
+     }
+    }
+   ],
+   "videoId": "Q_b8CMrxj4Q",
+   "match": [
+    "لماذا لا نرى السمكة الحمراء؟"
+   ],
+   "achievement": {
+    "id": "ach-card-red-fish",
+    "title": "لماذا لا نرى السمكة الحمراء؟",
+    "desc": "قرأت بطاقة «لماذا لا نرى السمكة الحمراء؟» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-rip-current",
+   "kind": "card",
+   "title": "تيارات السحب: أخطر خطر على الشاطئ",
+   "icon": "wave",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "تيار السحب قناة ماء ضيقة سريعة تجري بعيدًا عن الشاطئ، وقد تسبق سباحًا أولمبيًا في سرعتها.",
+     "source": {
+      "name": "NOAA — What is a rip current?",
+      "url": "https://oceanservice.noaa.gov/facts/ripcurrent.html"
+     }
+    },
+    {
+     "text": "علامته ممر ماء أغمق وأهدأ بين الأمواج المكسورة. لو علقت فيه: لا تقاومه، اسبح موازيًا للشاطئ ثم عُد بزاوية.",
+     "source": {
+      "name": "NOAA JetStream — Rip currents",
+      "url": "https://www.noaa.gov/jetstream/ocean/rip-currents"
+     }
+    }
+   ],
+   "videoId": "ZYBwLpEmxWs",
+   "match": [
+    "تيارات السحب"
+   ],
+   "achievement": {
+    "id": "ach-card-rip-current",
+    "title": "تيارات السحب: أخطر خطر على الشاطئ",
+    "desc": "قرأت بطاقة «تيارات السحب: أخطر خطر على الشاطئ» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-roman-telescope",
+   "kind": "card",
+   "title": "تلسكوب رومان: مجال أوسع من هابل",
+   "icon": "telescope",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "مجال رؤية تلسكوب نانسي جريس رومان الفضائي أكبر ١٠٠ مرة على الأقل من مجال هابل، وممكن يقيس ضوء مليار مجرة.",
+     "source": {
+      "name": "NASA — Nancy Grace Roman Space Telescope",
+      "url": "https://science.nasa.gov/mission/roman-space-telescope/"
+     }
+    }
+   ],
+   "videoId": "b94GWy2RDD4",
+   "match": [
+    "تلسكوب رومان"
+   ],
+   "achievement": {
+    "id": "ach-card-roman-telescope",
+    "title": "تلسكوب رومان: مجال أوسع من هابل",
+    "desc": "قرأت بطاقة «تلسكوب رومان: مجال أوسع من هابل» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-saturn-density",
+   "kind": "card",
+   "title": "زحل أخف من الماء",
+   "icon": "card",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "متوسط كثافة زحل ٦٨٧ كيلوجرام في المتر المكعب، وكثافة الماء ١٠٠٠، يعني زحل أقل كثافة من الماء.",
+     "source": {
+      "name": "NASA — Saturn Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html"
+     }
+    }
+   ],
+   "videoId": "Os4u3_vNV_Q",
+   "match": [
+    "زحل أخف من الماء"
+   ],
+   "achievement": {
+    "id": "ach-card-saturn-density",
+    "title": "زحل أخف من الماء",
+    "desc": "قرأت بطاقة «زحل أخف من الماء» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-saturn-float",
+   "kind": "card",
+   "title": "زحل: الكوكب اللي كان ممكن يطفو",
+   "icon": "card",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "متوسط كثافة زحل ٦٨٧ كيلوجرام في المتر المكعب، وكثافة الماء ١٠٠٠، فهو أقل كثافة من الماء.",
+     "source": {
+      "name": "NASA — Saturn Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html"
+     }
+    }
+   ],
+   "videoId": "gwEtv4OZCx8",
+   "match": [
+    "زحل"
+   ],
+   "achievement": {
+    "id": "ach-card-saturn-float",
+    "title": "زحل: الكوكب اللي كان ممكن يطفو",
+    "desc": "قرأت بطاقة «زحل: الكوكب اللي كان ممكن يطفو» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-saturn-hexagon",
+   "kind": "card",
+   "title": "مسدس قطب زحل",
+   "icon": "card",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "فوق القطب الشمالي لزحل فيه تيار هوائي على شكل مسدس، عرضه نحو ٣٠ ألف كيلومتر، برياح سرعتها نحو ٢٠٠ ميل في الساعة (نحو ٣٢٠ كم/س).",
+     "source": {
+      "name": "NASA — Saturn Facts",
+      "url": "https://science.nasa.gov/saturn/facts/"
+     }
+    },
+    {
+     "text": "أول ما اتشاف في صور فوياجر في أوائل الثمانينات، وكاسيني رصده بتفصيل أكتر بعد كده.",
+     "source": {
+      "name": "NASA — Saturn Facts",
+      "url": "https://science.nasa.gov/saturn/facts/"
+     }
+    }
+   ],
+   "videoId": "EN4QQRWxXfY",
+   "match": [
+    "مسدس قطب زحل"
+   ],
+   "achievement": {
+    "id": "ach-card-saturn-hexagon",
+    "title": "مسدس قطب زحل",
+    "desc": "قرأت بطاقة «مسدس قطب زحل» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-saturn-rings",
+   "kind": "card",
+   "title": "حلقات زحل: عرضها مئات آلاف الكيلومترات وسُمكها مترات",
+   "icon": "card",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "نظام حلقات زحل بيمتد حتى نحو ٢٨٢ ألف كيلومتر من الكوكب، وسُمكه الرأسي عادة نحو ١٠ أمتار بس.",
+     "source": {
+      "name": "NASA — Saturn Facts",
+      "url": "https://science.nasa.gov/saturn/facts/"
+     }
+    }
+   ],
+   "videoId": "8-sn81mYav4",
+   "match": [
+    "حلقات زحل"
+   ],
+   "achievement": {
+    "id": "ach-card-saturn-rings",
+    "title": "حلقات زحل: عرضها مئات آلاف الكيلومترات وسُمكها مترات",
+    "desc": "قرأت بطاقة «حلقات زحل: عرضها مئات آلاف الكيلومترات وسُمكها مترات» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-seamount",
+   "kind": "card",
+   "title": "الجزيرة الغارقة في وسط الأطلسي",
+   "icon": "island",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "جزيرة مرجانية غارقة عمرها نحو خمسة ملايين سنة، قمتها على عمق ٩٠٠ متر في منطقة روماش الصدعية وسط المحيط الأطلسي.",
+     "source": {
+      "name": "Schmidt Ocean Institute — ٢٣ نوفمبر ٢٠٢٦",
+      "url": "https://schmidtocean.org/scientists-discover-sunken-prehistoric-coral-island-rich-with-sea-life-on-mid-atlantic-ridge/"
+     }
+    },
+    {
+     "text": "فوقها حدائق مرجان وإسفنج، وبعض المرجان وثّق الباحثون أن عمره نحو ألف سنة.",
+     "source": {
+      "name": "Schmidt Ocean Institute — ٢٣ نوفمبر ٢٠٢٦",
+      "url": "https://schmidtocean.org/scientists-discover-sunken-prehistoric-coral-island-rich-with-sea-life-on-mid-atlantic-ridge/"
+     }
+    }
+   ],
+   "videoId": "-0Gv0HEtkII",
+   "match": [
+    "الجزيرة الغارقة في وسط الأطلسي"
+   ],
+   "achievement": {
+    "id": "ach-card-seamount",
+    "title": "الجزيرة الغارقة في وسط الأطلسي",
+    "desc": "قرأت بطاقة «الجزيرة الغارقة في وسط الأطلسي» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-seamounts",
+   "kind": "card",
+   "title": "براكين مخفية تحت البحر",
+   "icon": "mountain",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "الجبال البحرية (السيمَونتس) جبال تحت الماء بحواف شديدة، وكثير منها بقايا براكين خامدة.",
+     "source": {
+      "name": "NOAA Ocean Exploration — What is a seamount?",
+      "url": "https://oceanexplorer.noaa.gov/ocean-fact/seamounts/"
+     }
+    }
+   ],
+   "videoId": "qOQzb8GvHE4",
+   "match": [
+    "براكين مخفية تحت البحر"
+   ],
+   "achievement": {
+    "id": "ach-card-seamounts",
+    "title": "براكين مخفية تحت البحر",
+    "desc": "قرأت بطاقة «براكين مخفية تحت البحر» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-shell",
+   "kind": "card",
+   "title": "محارة تعيش داخل حلق قنفذ بحر",
+   "icon": "shell",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "نوع جديد من المحار اكتُشف يعيش داخل مريء قنفذ بحر في أعماق خليج أستراليا الكبير، على عمق نحو ٤٠٠٠ إلى ٥٠٠٠ متر.",
+     "source": {
+      "name": "ZooKeys — Life in a sea urchin esophagus (٢٠٢٦)",
+      "url": "https://zookeys.pensoft.net/article/204489"
+     }
+    },
+    {
+     "text": "طوله يصل إلى ١٩ مليمترًا، والباحثون لا يعرفون بعد كيف يتغذى داخل مضيفه.",
+     "source": {
+      "name": "Pensoft blog — ٢٤ نوفمبر ٢٠٢٦",
+      "url": "https://blog.pensoft.net/2026/11/24/deep-sea-clam-discovered-living-inside-the-throat-of-a-sea-urchin/"
+     }
+    }
+   ],
+   "videoId": "Nf5AoVLLMVE",
+   "match": [
+    "محارة تعيش داخل حلق قنفذ بحر"
+   ],
+   "achievement": {
+    "id": "ach-card-shell",
+    "title": "محارة تعيش داخل حلق قنفذ بحر",
+    "desc": "قرأت بطاقة «محارة تعيش داخل حلق قنفذ بحر» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-sky-december",
+   "kind": "card",
+   "title": "مواعيد سماء ديسمبر ٢٠٢٦",
+   "icon": "meteor",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "٣ ديسمبر ٢٠٢٦: مركبة Europa Clipper التابعة لناسا مرّت قرب الأرض لتكسب سرعة إضافية في طريقها إلى المشتري.",
+     "source": {
+      "name": "NASA — Europa Clipper Earth gravity assist (٣ ديسمبر ٢٠٢٦)",
+      "url": "https://science.nasa.gov/blogs/europa-clipper/2026/12/03/nasas-europa-clipper-successfully-completes-earth-gravity-assist/"
+     }
+    },
+    {
+     "text": "٢١ ديسمبر ٢٠٢٦: الانقلاب الشتوي، أطول ليلة في السنة في نصف الأرض الشمالي.",
+     "source": {
+      "name": "NOAA/NWS — Winter Solstice 2026",
+      "url": "https://www.weather.gov/rlx/Winter-Solstice-2026"
+     }
+    }
+   ],
+   "videoId": "2n640lYVNa0",
+   "match": [
+    "مواعيد سماء ديسمبر ٢٠٢٦"
+   ],
+   "achievement": {
+    "id": "ach-card-sky-december",
+    "title": "مواعيد سماء ديسمبر ٢٠٢٦",
+    "desc": "قرأت بطاقة «مواعيد سماء ديسمبر ٢٠٢٦» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-sofar-whale",
+   "kind": "card",
+   "title": "قناة الصوت الخفية في المحيط",
+   "icon": "wave",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "في المحيط طبقة اسمها قناة SOFAR، الصوت بيتكسر جواها ويتردد بين الأعلى والأسفل، فبيقطع مسافات طويلة جدًا، وبعض الحيتان بتستخدمها.",
+     "source": {
+      "name": "NOAA — What is SOFAR?",
+      "url": "https://oceanservice.noaa.gov/facts/sofar.html"
+     }
+    }
+   ],
+   "videoId": "STN4sfdAFuo",
+   "match": [
+    "قناة الصوت الخفية في المحيط"
+   ],
+   "achievement": {
+    "id": "ach-card-sofar-whale",
+    "title": "قناة الصوت الخفية في المحيط",
+    "desc": "قرأت بطاقة «قناة الصوت الخفية في المحيط» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-sound-space",
+   "kind": "card",
+   "title": "لماذا لا صوت في الفضاء؟",
+   "icon": "wave",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "الصوت موجة تحتاج وسطًا تهتز فيه، مثل الهواء أو الماء. الفضاء شبه فارغ، فلا وسط ينقل الموجة، ولهذا هو صامت.",
+     "source": {
+      "name": "Smithsonian — How Things Fly: sound in space",
+      "url": "https://howthingsfly.si.edu/ask-an-explainer/how-does-sound-travel-through-space"
+     }
+    }
+   ],
+   "videoId": "e5EpRqSqsd8",
+   "match": [
+    "لماذا لا صوت في الفضاء؟"
+   ],
+   "achievement": {
+    "id": "ach-card-sound-space",
+    "title": "لماذا لا صوت في الفضاء؟",
+    "desc": "قرأت بطاقة «لماذا لا صوت في الفضاء؟» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-titanic",
+   "kind": "card",
+   "title": "حطام تايتانيك",
+   "icon": "wave",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "معظم جسم السفينة يرقد في مكانه الأخير على عمق ١٢ ألف قدم تحت سطح البحر، أي نحو ٣٦٥٨ مترًا.",
+     "source": {
+      "name": "NOAA — RMS Titanic history and significance",
+      "url": "https://www.noaa.gov/office-of-general-counsel/gc-international-section/rms-titanic-history-and-significance"
+     }
+    },
+    {
+     "text": "الموقع يبعد أكثر من ٣٥٠ ميلًا بحريًا عن سواحل نيوفاوندلاند في كندا.",
+     "source": {
+      "name": "NOAA — RMS Titanic history and significance",
+      "url": "https://www.noaa.gov/office-of-general-counsel/gc-international-section/rms-titanic-history-and-significance"
+     }
+    }
+   ],
+   "videoId": "Wh_1ymD7YzU",
+   "match": [
+    "حطام تايتانيك"
+   ],
+   "achievement": {
+    "id": "ach-card-titanic",
+    "title": "حطام تايتانيك",
+    "desc": "قرأت بطاقة «حطام تايتانيك» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-tsunami",
+   "kind": "card",
+   "title": "موجة التسونامي: سريعة وطويلة ومنخفضة",
+   "icon": "wave",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "في المحيط العميق تتحرك موجة التسونامي بسرعة طائرة نفاثة، أكثر من ٥٠٠ ميل في الساعة، وطولها الموجي قد يبلغ مئات الأميال.",
+     "source": {
+      "name": "NOAA — Tsunami resource collection",
+      "url": "https://www.noaa.gov/education/resource-collections/ocean-coasts/tsunamis"
+     }
+    },
+    {
+     "text": "قرب الشاطئ تقل السرعة ويزيد الارتفاع، لأن الماء يتكدس في عمق أقل.",
+     "source": {
+      "name": "NOAA JetStream — Tsunami propagation",
+      "url": "https://www.noaa.gov/jetstream/tsunamis/tsunami-propagation"
+     }
+    }
+   ],
+   "videoId": "9Mvll1jcvHo",
+   "match": [
+    "موجة التسونامي"
+   ],
+   "achievement": {
+    "id": "ach-card-tsunami",
+    "title": "موجة التسونامي: سريعة وطويلة ومنخفضة",
+    "desc": "قرأت بطاقة «موجة التسونامي: سريعة وطويلة ومنخفضة» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-venera7",
+   "kind": "card",
+   "title": "فينيرا ٧: أول إرسال من سطح كوكب تاني",
+   "icon": "card",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "فينيرا ٧ السوفييتية كانت أول مركبة تبعت بيانات من سطح كوكب تاني (الزهرة) في ١٥ ديسمبر ١٩٧٠.",
+     "source": {
+      "name": "NASA — Deep Space Robotic Firsts",
+      "url": "https://science.nasa.gov/deep-space-exploration/"
+     }
+    }
+   ],
+   "videoId": "j8T48zLlzQs",
+   "match": [
+    "فينيرا ٧"
+   ],
+   "achievement": {
+    "id": "ach-card-venera7",
+    "title": "فينيرا ٧: أول إرسال من سطح كوكب تاني",
+    "desc": "قرأت بطاقة «فينيرا ٧: أول إرسال من سطح كوكب تاني» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-venus-day",
+   "kind": "card",
+   "title": "على الزهرة: اليوم أطول من السنة",
+   "icon": "card",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "الزهرة بتلف حول نفسها مرة كل ٢٤٣ يوم أرضي، وبتلف حول الشمس مرة كل ٢٢٥ يوم، فاليوم عليها أطول من سنتها.",
+     "source": {
+      "name": "NASA Space Place — All About Venus",
+      "url": "https://spaceplace.nasa.gov/all-about-venus/en/"
+     }
+    }
+   ],
+   "videoId": "0WnMrRU_PNE",
+   "match": [
+    "على الزهرة"
+   ],
+   "achievement": {
+    "id": "ach-card-venus-day",
+    "title": "على الزهرة: اليوم أطول من السنة",
+    "desc": "قرأت بطاقة «على الزهرة: اليوم أطول من السنة» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-venus-hell",
+   "kind": "card",
+   "title": "الزهرة: ضغط يكسر أي حاجة",
+   "icon": "card",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "الضغط على سطح الزهرة يعادل ضغط الماء على عمق ٩٣٠ مترًا تحت سطح البحر على الأرض.",
+     "source": {
+      "name": "NASA — Venus Facts",
+      "url": "https://science.nasa.gov/venus/venus-facts/"
+     }
+    },
+    {
+     "text": "والزهرة بتلف في اتجاه معاكس لمعظم الكواكب، فالشمس تشرق عليها من الغرب.",
+     "source": {
+      "name": "NASA Space Place — All About Venus",
+      "url": "https://spaceplace.nasa.gov/all-about-venus/en/"
+     }
+    }
+   ],
+   "videoId": "37oFdanOmQk",
+   "match": [
+    "الزهرة"
+   ],
+   "achievement": {
+    "id": "ach-card-venus-hell",
+    "title": "الزهرة: ضغط يكسر أي حاجة",
+    "desc": "قرأت بطاقة «الزهرة: ضغط يكسر أي حاجة» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-warm-pacific",
+   "kind": "card",
+   "title": "ماء دافئ يعبر المحيط الهادئ",
+   "icon": "wave",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "موجة كلفن موجة ماء دافئ مسطّحة وبطيئة، تمتد آلاف الأميال عبر المحيط الهادئ، وهي جزء من آلية النينيو.",
+     "source": {
+      "name": "NOAA — Kelvin waves",
+      "url": "https://oceanservice.noaa.gov/facts/kelvin-waves.html"
+     }
+    },
+    {
+     "text": "تتحرك شرقًا على طول خط الاستواء، وتنقل الدفء إلى سواحل الأمريكتين.",
+     "source": {
+      "name": "NOAA Fisheries — Kelvin waves explained (٦ أكتوبر ٢٠٢٦)",
+      "url": "https://www.fisheries.noaa.gov/feature-story/kelvin-waves-explained"
+     }
+    }
+   ],
+   "videoId": "T5BTm5x6qjA",
+   "match": [
+    "ماء دافئ يعبر المحيط الهادئ"
+   ],
+   "achievement": {
+    "id": "ach-card-warm-pacific",
+    "title": "ماء دافئ يعبر المحيط الهادئ",
+    "desc": "قرأت بطاقة «ماء دافئ يعبر المحيط الهادئ» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  },
+  {
+   "id": "card-whale-fall",
+   "kind": "card",
+   "title": "موت حوت = حياة في قاع المحيط",
+   "icon": "fish",
+   "place": "بطاقة معلومة — من فيديو القناة",
+   "facts": [
+    {
+     "text": "هيكل الحوت بعد ما يغرق بيقدر يدعم مجتمعات كاملة في القاع لسنين، ولحد عقود، كسطح تتثبت عليه الكائنات وكمصدر غذاء.",
+     "source": {
+      "name": "NOAA — What is a whale fall?",
+      "url": "https://oceanservice.noaa.gov/facts/whale-fall.html"
+     }
+    }
+   ],
+   "videoId": "CpvWuE3Zctg",
+   "match": [
+    "موت حوت = حياة في قاع المحيط"
+   ],
+   "achievement": {
+    "id": "ach-card-whale-fall",
+    "title": "موت حوت = حياة في قاع المحيط",
+    "desc": "قرأت بطاقة «موت حوت = حياة في قاع المحيط» اللي جاية من فيديو على قناة LampBook."
+   },
+   "verified": "2026-12-21"
+  }
+ ]
+}
