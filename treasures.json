@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T08:45:00+00:00",
+ "updated": "2026-12-22T09:36:26+00:00",
  "note": "كنوز التطبيق: كل حاجة اتكلمنا عنها في فيديو وبتتحط في مكانها الحقيقي. الإحداثيات حقيقية ومصدرها مكتوب معاها. الكنز المخفي (live=false) مبيظهرش في التطبيق غير لما الفيديو بتاعه ينشر — الربط بـvideoId مش بالعنوان.",
  "treasures": [
   {
@@ -29,7 +29,8 @@
    "quote_source": "transcript",
    "riddle": "حاجة البشر سابوها وهي لسه شغالة",
    "t": 8,
-   "model": "candle"
+   "model": "candle",
+   "visible": true
   },
   {
    "id": "europa-ocean",
@@ -60,7 +61,8 @@
    "bound_at": null,
    "riddle": "بحر كامل تحت قشرة متجمّدة — والسماء فوقه مفيهاش هواء",
    "t": 0,
-   "model": "europa"
+   "model": "europa",
+   "visible": true
   },
   {
    "id": "pacific-oxygen",
@@ -90,7 +92,8 @@
    "bound_at": null,
    "riddle": "نفس واحد من كل تلاتة بيطلع من مكان واحد في البحر",
    "t": 25,
-   "model": "oxygen"
+   "model": "oxygen",
+   "visible": true
   },
   {
    "id": "titan-lake",
@@ -121,7 +124,8 @@
    "bound_at": null,
    "riddle": "حاجة سائلة في مكان مش المفروض يكون فيه سائل",
    "t": 6,
-   "model": "titan"
+   "model": "titan",
+   "visible": true
   },
   {
    "id": "io-tvashtar",
@@ -151,7 +155,8 @@
    "quote_source": "voiceover",
    "bound_at": null,
    "riddle": "نافورة بتطلع لفوق مئات الكيلومترات من جسم لونه أصفر",
-   "t": null
+   "t": null,
+   "visible": false
   },
   {
    "id": "pluto-sputnik",
@@ -175,12 +180,13 @@
     "سبوتنيك",
     "القلب"
    ],
-   "videoId": null,
+   "videoId": "3BLLiDSGETE",
    "quote": "على بلوتو، السائل يصعد لا ينزل. الشق يحتاج ٢٥ مترًا مكعبًا في الثانية، والجليد ينتج مترًا واحدًا.",
    "quote_source": "voiceover",
    "bound_at": null,
    "riddle": "قلب متجمّد على جسم صغير أوي، على آخر الدنيا",
-   "t": null
+   "t": null,
+   "visible": true
   },
   {
    "id": "mercury-caloris",
@@ -210,7 +216,8 @@
    "bound_at": null,
    "riddle": "في أحر كوكب، مكان ما شافش الشمس ولا مرة — يمكن فيه مية متجمدة",
    "t": 20,
-   "where": "في فوهات قطب عطارد"
+   "where": "في فوهات قطب عطارد",
+   "visible": true
   },
   {
    "id": "jupiter-grs",
@@ -234,12 +241,13 @@
     "البقعة الحمراء",
     "عاصفة"
    ],
-   "videoId": null,
+   "videoId": "PpU9ZzgoBqA",
    "quote": null,
    "quote_source": "voiceover-pending",
    "bound_at": null,
    "riddle": "عاصفة أكبر من الأرض شغالة من مئات السنين",
-   "t": null
+   "t": null,
+   "visible": true
   },
   {
    "id": "earth-aurora",
@@ -267,7 +275,8 @@
    "quote_source": "voiceover",
    "bound_at": null,
    "riddle": "ضوء بيرقص في سما القطب لما الشمس تثور",
-   "t": null
+   "t": null,
+   "visible": false
   },
   {
    "id": "mars-olympus",
@@ -291,12 +300,13 @@
     "أوليمبوس",
     "بركان"
    ],
-   "videoId": null,
+   "videoId": "zoFLUr28C3w",
    "quote": null,
    "quote_source": "voiceover-pending",
    "bound_at": null,
    "riddle": "أطول جبل في المجموعة الشمسية كلها — تلات مرات إيفرست",
-   "t": null
+   "t": null,
+   "visible": true
   },
   {
    "id": "earth-night-migration",
@@ -325,7 +335,8 @@
    "quote_source": "voiceover",
    "bound_at": null,
    "riddle": "حاجة بتتحرك كل ليلة في نفس المكان، ومحدش شايفها",
-   "t": null
+   "t": null,
+   "visible": false
   },
   {
    "id": "mars-aurora",
@@ -354,7 +365,8 @@
    "quote_source": "transcript",
    "bound_at": "2026-12-12T11:57:32+00:00",
    "riddle": "ضوء في سما كوكب أحمر، ومحدش كان متوقع يلاقيه",
-   "t": 6
+   "t": 6,
+   "visible": true
   },
   {
    "id": "sun-spots",
@@ -384,7 +396,8 @@
    "bound_at": null,
    "riddle": "بقع سودا على ألمع حاجة في السما",
    "t": 8,
-   "model": "spots"
+   "model": "spots",
+   "visible": true
   },
   {
    "id": "bh-lens",
@@ -415,7 +428,8 @@
    "quote_source": "description",
    "bound_at": null,
    "riddle": "مفيش حاجة بتخرج منه، ولا حتى الضوء — ومع كده شكله حلقة من نور",
-   "t": 14
+   "t": 14,
+   "visible": true
   },
   {
    "id": "deep-dandelion",
@@ -445,7 +459,8 @@
    "bound_at": "2026-12-16T08:45:00+00:00",
    "riddle": "مش كائن واحد — مستعمرة، وبتعيش في مكان ما شافش نور ولا مرة",
    "t": 1.0,
-   "where": "في أعماق المحيط"
+   "where": "في أعماق المحيط",
+   "visible": true
   },
   {
    "id": "europa-octopus",
@@ -475,7 +490,8 @@
    "bound_at": "2026-12-16T08:45:00+00:00",
    "riddle": "مخلوق أرضي اتغيّر تحت جليد قمر بعيد",
    "t": 0,
-   "model": "europa"
+   "model": "europa",
+   "visible": true
   },
   {
    "id": "glass-squid",
@@ -505,7 +521,8 @@
    "bound_at": "2026-12-16T08:45:00+00:00",
    "riddle": "كائن تقدر تشوف اللي جواه من غير ما تفتحه",
    "t": 0,
-   "where": "في أعماق المحيط"
+   "where": "في أعماق المحيط",
+   "visible": true
   },
   {
    "id": "pluto-nitrogen",
@@ -535,7 +552,8 @@
    "bound_at": "2026-12-16T08:45:00+00:00",
    "riddle": "غاز متجمد على كوكب قزم وبيتحرك بين السطح والسماء",
    "t": 0,
-   "where": "على سطح بلوتو"
+   "where": "على سطح بلوتو",
+   "visible": true
   },
   {
    "id": "kilauea",
@@ -565,7 +583,8 @@
    "bound_at": "2026-12-16T08:45:00+00:00",
    "riddle": "نافورة من نار طولها أكتر من برج إيفل",
    "t": 0,
-   "where": "على سطح الأرض"
+   "where": "على سطح الأرض",
+   "visible": true
   },
   {
    "id": "chimera",
@@ -595,7 +614,8 @@
    "bound_at": "2026-12-16T08:45:00+00:00",
    "riddle": "سمكة من غير عظمة واحدة",
    "t": 0,
-   "where": "في أعماق المحيط"
+   "where": "في أعماق المحيط",
+   "visible": false
   },
   {
    "id": "mars-rocks",
@@ -625,7 +645,8 @@
    "bound_at": "2026-12-16T08:45:00+00:00",
    "riddle": "حجارة على كوكب أحمر بتحكي تاريخ الماء",
    "t": 0,
-   "where": "على سطح المريخ"
+   "where": "على سطح المريخ",
+   "visible": false
   },
   {
    "id": "titan-map",
@@ -655,7 +676,8 @@
    "bound_at": "2026-12-16T08:45:00+00:00",
    "riddle": "قمر ات رسم سطحه من غير ما حد ينزل عليه",
    "t": 0,
-   "where": "على سطح تيتان"
+   "where": "على سطح تيتان",
+   "visible": false
   }
  ]
 }
