@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T09:36:26+00:00",
+ "updated": "2026-12-22T12:13:40+00:00",
  "note": "كنوز التطبيق: كل حاجة اتكلمنا عنها في فيديو وبتتحط في مكانها الحقيقي. الإحداثيات حقيقية ومصدرها مكتوب معاها. الكنز المخفي (live=false) مبيظهرش في التطبيق غير لما الفيديو بتاعه ينشر — الربط بـvideoId مش بالعنوان.",
  "treasures": [
   {
@@ -677,6 +677,100 @@
    "riddle": "قمر ات رسم سطحه من غير ما حد ينزل عليه",
    "t": 0,
    "where": "على سطح تيتان",
+   "visible": false
+  },
+  {
+   "id": "mercury-craters",
+   "title": "سطح عطارد بالفوهات",
+   "icon": "crater",
+   "body": "mercury",
+   "lat": 30.5,
+   "lon": -189.8,
+   "place": "سطح عطارد — أكتر سطح في المجموعة الشمسية مليان فوهات",
+   "place_source": {
+    "name": "NASA — Mercury Facts",
+    "url": "https://science.nasa.gov/mercury/facts/"
+   },
+   "achievement": {
+    "id": "ach-mercury-craters",
+    "title": "سطح عطارد بالفوهات",
+    "desc": "شفت سطح عطارد عن قرب — كوكب صغير، فوهات فوق فوهات، ومن غير غلاف جوي يحميه."
+   },
+   "match": [
+    "عطارد",
+    "فوهات"
+   ],
+   "quote": null,
+   "quote_source": null,
+   "bound_at": null,
+   "riddle": "أصغر كوكب، وأكتر سطح اتضرب بالحجارة — ومفيش هوا يحمي حاجة",
+   "t": 1.5,
+   "where": "على سطح عطارد",
+   "hidden": true,
+   "visible": false
+  },
+  {
+   "id": "octopus-three-hearts",
+   "title": "الأخطبوط بثلاث قلوب",
+   "icon": "fish",
+   "body": "earth",
+   "lat": 0.0,
+   "lon": -160.0,
+   "place": "المحيط الهادي — الأخطبوط بثلاث قلوب ودم أزرق",
+   "place_source": {
+    "name": "NOAA Ocean Service — Octopus facts",
+    "url": "https://oceanservice.noaa.gov/facts/octopus.html"
+   },
+   "achievement": {
+    "id": "ach-octopus-three-hearts",
+    "title": "الأخطبوط بثلاث قلوب",
+    "desc": "ثلاث قلوب: واحد بيضخ الدم للخياشيم واتنين للجسم، والدم أزرق لأنه بيحمل نحاس مش حديد."
+   },
+   "match": [
+    "أخطبوط",
+    "محيط",
+    "قلوب"
+   ],
+   "videoId": "c9EkIuZwkys",
+   "quote": null,
+   "quote_source": null,
+   "bound_at": null,
+   "riddle": "مخلوق بثلاث قلوب ودم أزرق — وبيغيّر لونه في لمح البصر",
+   "t": 4.5,
+   "where": "في أعماق المحيط",
+   "flat": "<svg viewBox=\"0 0 360 420\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"الأخطبوط بثلاث قلوب\"><rect width=\"360\" height=\"420\" fill=\"#0b1026\"/><circle cx=\"52\" cy=\"46\" r=\"2.2\" fill=\"#3d4a7a\"/><circle cx=\"306\" cy=\"64\" r=\"1.9\" fill=\"#3d4a7a\"/><circle cx=\"268\" cy=\"34\" r=\"1.5\" fill=\"#2c3763\"/><circle cx=\"92\" cy=\"104\" r=\"1.5\" fill=\"#2c3763\"/>\n<circle cx=\"180\" cy=\"210\" r=\"72\" fill=\"#8f6ad6\"/>\n<circle cx=\"156\" cy=\"196\" r=\"10\" fill=\"#0b1026\"/><circle cx=\"204\" cy=\"196\" r=\"10\" fill=\"#0b1026\"/>\n<path d=\"M120 260 q-24 54 -58 66 M150 272 q-12 56 -34 76 M210 272 q12 56 34 76 M240 260 q24 54 58 66\" stroke=\"#8f6ad6\" stroke-width=\"16\" fill=\"none\" stroke-linecap=\"round\"/>\n<path d=\"M146 116 q10 -12 20 0 q10 -12 20 0 q0 16 -20 28 q-20 -12 -20 -28z\" fill=\"#e2564f\"/>\n<path d=\"M96 96 q7 -9 15 0 q7 -9 15 0 q0 12 -15 21 q-15 -9 -15 -21z\" fill=\"#e2564f\"/>\n<path d=\"M234 100 q7 -9 15 0 q7 -9 15 0 q0 12 -15 21 q-15 -9 -15 -21z\" fill=\"#e2564f\"/></svg>",
+   "model": "flat",
+   "visible": true
+  },
+  {
+   "id": "venera-7",
+   "title": "كبسولة فينيرا ٧",
+   "icon": "storm",
+   "body": "venus",
+   "lat": 0.0,
+   "lon": 0.0,
+   "place": "سطح الزهرة — أول مسبار يبعت بيانات من كوكب تاني",
+   "place_source": {
+    "name": "NASA — Venera 7",
+    "url": "https://science.nasa.gov/venus/exploration/"
+   },
+   "achievement": {
+    "id": "ach-venera-7",
+    "title": "كبسولة فينيرا ٧",
+    "desc": "فينيرا ٧ نزلت على الزهرة سنة ١٩٧٠ وبعتت بيانات من السطح — أول مرة في التاريخ."
+   },
+   "match": [
+    "الزهرة",
+    "فينيرا",
+    "مسبار"
+   ],
+   "quote": null,
+   "quote_source": null,
+   "bound_at": null,
+   "riddle": "أول حاجة صنعها الإنسان تنزل على كوكب تاني وتكلّمنا منه",
+   "t": 1.0,
+   "where": "على سطح الزهرة",
+   "hidden": true,
    "visible": false
   }
  ]
