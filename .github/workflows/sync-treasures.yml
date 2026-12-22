@@ -1,0 +1,53 @@
+name: sync-treasures
+
+# تحديث يومى لبيانات القناة والكنوز — من غير أى سر ولا مفتاح API:
+# RSS العام بتاع يوتيوب + فحص oEmbed. مفيش secrets مطلوبة.
+#
+# الملف اللى بيشغّل الشغل هو sync/daily.py (مش sync/sync.py، لأن sync.py بيبنى
+# الفيد من RSS من الأول وبيرجّعه آخر ١٥ فيديو، وده بيمسح الفيديوهات الأقدم).
+# daily.py بيدمج، ولو مفيش جديد ما بيكتبش حاجة خالص — فالكوميت مش بيتعمل غير
+# لما البيانات تتغيّر فعلاً، ومفيش كوميت تاريخ فاضى.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 3 * * *"   # كل يوم 03:23 UTC = 05:23 بتوقيت القاهرة
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-treasures
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sync feed + treasures
+        run: python sync/daily.py
+
+      - name: Commit only when something really changed
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "لا يوجد تغيير — مفيش كوميت" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git add -A
+          git commit -m "sync: feed + treasures $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push
+
+      - name: Report
+        if: always()
+        run: |
+          python3 -c "import json; f=json.load(open('feed.json')); t=json.load(open('treasures.json')); v=sum(1 for x in t['treasures'] if x.get('visible') is True); print('feed:', f['count'], 'videos | treasures:', len(t['treasures']), '| visible true:', v)" | tee -a "$GITHUB_STEP_SUMMARY"
