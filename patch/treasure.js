@@ -32,6 +32,10 @@
     if (t.model && !window['open_' + t.model]) return false;
     // الإنجاز اللي المستخدم خده ما يختفيش لو الفيديو خرج من آخر ١٥ فيديو في الفيد
     if (t.achievement && achState && achState[t.achievement.id]) return true;
+    // الظهور محسوب وقت التصدير: فيديو علنى أو unlisted = ظاهر، private أو من غير فيديو = مخفى.
+    // قبل كده كان بيتشرط إن الفيديو يبقى فى آخر ٢٤ فيديو فى الفيد، فكنز قديم كان بيختفى
+    // كل ما فيديو جديد ينزل — يعنى كنز اتفتح مرة يضيع. الرقم بقى من البيانات مش من نافذة الفيد.
+    if (typeof t.visible === 'boolean') return t.visible;
     return !!videoById(t.videoId);
   }
   function visibleTreasures() {
