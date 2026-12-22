@@ -6,7 +6,7 @@
 - القناة: LampBook — `UCy_z3vKMnY2cr0rd94JVSKw`
 - المصدر: RSS العام بتاع يوتيوب (`youtube.com/feeds/videos.xml`) + فحص `oEmbed` للتأكد إن الفيديو
   لسه متاح. **مفيش أي مفتاح API ولا سر في الريبو.**
-- الجدولة: GitHub Action كل ٣٠ دقيقة (`.github/workflows/sync.yml`)، وبيـcommit بس لما البيانات تتغيّر.
+- الجدولة: GitHub Action يوميًا 05:23 بتوقيت القاهرة (`.github/workflows/sync-treasures.yml`)، بيشغّل `sync/daily.py`، وبيـcommit بس لما البيانات تتغيّر فعلاً — ولو مفيش جديد مفيش كوميت خالص.
 
 ## الملفات
 
