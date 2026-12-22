@@ -195,6 +195,42 @@ def bind_treasures(videos):
     print("treasures: %d bound" % changed)
 
 
+def mark_visible():
+    """يكتب visible لكل كنز فى treasures.json، والقيمة دى هى الحكم فى التطبيق.
+
+    السبب: الظهور زمان كان بيتحسب فى التطبيق من نافذة آخر ٢٤ فيديو فى الفيد
+    (videoById)، فكنز قديم كان يختفى كل ما فيديو جديد ينزل — يعنى كنز المستخدم
+    فتحه مرة يضيع. الرقم بقى محسوب هنا من حالة الفيديو نفسه وقت التصدير:
+      true  -> الفيديو علنى أو unlisted (بيجاوب oEmbed بعنوانه)
+      false -> الفيديو private أو ممسوح، أو الكنز من غير videoId أصلاً
+    """
+    path = os.path.join(ROOT, "treasures.json")
+    if not os.path.exists(path):
+        return
+    with open(path, encoding="utf-8") as f:
+        doc = json.load(f)
+    changed = 0
+    visible = 0
+    for t in doc.get("treasures", []):
+        vid = (t.get("videoId") or "").strip()
+        flag = False
+        if vid:
+            flag = alive(vid)
+            if not flag:
+                flag = alive(vid)  # محاولة تانية قبل ما نحكم إن الفيديو مش متاح
+        if t.get("visible") is not flag:
+            t["visible"] = flag
+            changed += 1
+        if flag:
+            visible += 1
+    doc["updated"] = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(doc, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+    print("treasures: %d visible of %d, %d flags changed"
+          % (visible, len(doc.get("treasures", [])), changed))
+
+
 def main():
     rules = load_topics()["rules"]
     xml_text = fetch(RSS_URL)
@@ -232,6 +268,7 @@ def main():
     }
 
     bind_treasures(videos)
+    mark_visible()
 
     with open(os.path.join(ROOT, "feed.json"), "w", encoding="utf-8") as f:
         json.dump(feed, f, ensure_ascii=False, indent=1)
