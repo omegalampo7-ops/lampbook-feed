@@ -4,9 +4,27 @@
   "name": "LampBook",
   "url": "https://www.youtube.com/@LampBookOfficial"
  },
- "updated": "2026-12-22T09:47:35+00:00",
- "count": 37,
+ "updated": "2026-12-23T10:29:35+00:00",
+ "count": 38,
  "videos": [
+  {
+   "id": "Z9aoLGuvV0E",
+   "title": "من الأرض إلى آخر الكون: ٤٦ مليار سنة ضوئية",
+   "published": "2026-12-22T13:00:27+00:00",
+   "url": "https://www.youtube.com/watch?v=Z9aoLGuvV0E",
+   "thumb": "https://i.ytimg.com/vi/Z9aoLGuvV0E/hqdefault.jpg",
+   "summary": "رحلة من الأرض إلى حدّ الكون المرصود، ٤٦ مليار سنة ضوئية. ماذا لو خرجت من الأرض وابتعدت؟ كل ثانية فى الفيلم تسعة أضعاف المسافة السابقة. من مدار المحطة إلى القمر، إلى حدود النظام الشمسى، إلى مجرتنا، إلى آخر ما رصده…",
+   "desc": "رحلة من الأرض إلى حدّ الكون المرصود، ٤٦ مليار سنة ضوئية.\n\nماذا لو خرجت من الأرض وابتعدت؟ كل ثانية فى الفيلم تسعة أضعاف المسافة السابقة. من مدار المحطة إلى القمر، إلى حدود النظام الشمسى، إلى مجرتنا، إلى آخر ما رصده الإنسان.\n\nمصادر الأرقام والصور: NASA وESA.\n\nخط الإنتاج: LampBook\n\nتطبيق لامب بوك: https://omegalampo.itch.io/lampbook",
+   "source": {
+    "name": null,
+    "url": "https://omegalampo.itch.io/lampbook"
+   },
+   "topic": {
+    "kind": "body",
+    "id": "earth",
+    "label": "الأرض"
+   }
+  },
   {
    "id": "B2v7OjZxKks",
    "title": "أعمق سمكة شوهدت على الإطلاق — ٨٣٣٦ مترًا تحت السطح",
