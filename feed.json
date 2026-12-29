@@ -4,9 +4,146 @@
   "name": "LampBook",
   "url": "https://www.youtube.com/@LampBookOfficial"
  },
- "updated": "2026-12-28T11:55:52+00:00",
- "count": 70,
+ "updated": "2026-12-29T11:21:21+00:00",
+ "count": 78,
  "videos": [
+  {
+   "id": "v4H-xfXtMg0",
+   "title": "محيط المريخ القديم: عمقه بالأرقام",
+   "published": "2026-12-29T11:00:37+00:00",
+   "url": "https://www.youtube.com/watch?v=v4H-xfXtMg0",
+   "thumb": "https://i.ytimg.com/vi/v4H-xfXtMg0/hqdefault.jpg",
+   "summary": "بين ١٠٠ و١٥٠٠ متر. كان على المريخ من الماء ما يكفي لتغطية الكوكب بمحيط بهذا العمق، أي ما يعادل نصف حجم المحيط الأطلسي تقريبًا. واليوم لا توجد عليه بحيرة واحدة. فذهب الجزء الأكبر إلى صخور السطح، وهرب جزء إلى الفضاء، وما…",
+   "desc": "بين ١٠٠ و١٥٠٠ متر. كان على المريخ من الماء ما يكفي لتغطية الكوكب بمحيط بهذا العمق، أي ما يعادل نصف حجم المحيط الأطلسي تقريبًا.\n\nواليوم لا توجد عليه بحيرة واحدة. فذهب الجزء الأكبر إلى صخور السطح، وهرب جزء إلى الفضاء، وما تبقّى محبوس في القلنسوتين القطبيتين وفي جليد تحت السطح.\n\nالمصادر:\nhttps://science.nasa.gov/mars/facts/\nhttps://www.nasa.gov/solar-system/new-study-challenges-long-held-theory-of-fate-of-mars-water/\n\nالصور من أرشيف ناسا (NASA/JPL-Caltech). التعليق الصوتي مُولَّد بالذكاء الاصطناعي.\n\n#Shorts",
+   "source": {
+    "name": "",
+    "url": "https://science.nasa.gov/mars/facts/"
+   },
+   "topic": {
+    "kind": "body",
+    "id": "mars",
+    "label": "المريخ"
+   }
+  },
+  {
+   "id": "7Fy6jPMC3Tw",
+   "title": "ماذا يحدث لك إذا عبرت حافة ثقب أسود؟",
+   "published": "2026-12-28T22:47:58+00:00",
+   "url": "https://www.youtube.com/watch?v=7Fy6jPMC3Tw",
+   "thumb": "https://i.ytimg.com/vi/7Fy6jPMC3Tw/hqdefault.jpg",
+   "summary": "في اللحظة التي تعبر فيها حافة ثقب أسود لا ترتطم بجدار، ولا تسمع صوتًا، ولا تشعر بارتجاج. لا شيء يخبرك بأنك خرجت من هذا الكون إلى الأبد. هذا الفيلم يتبع رحلة سقوط كاملة إلى الثقب الأسود، مبنية على محاكاة أعدتها وكالة…",
+   "desc": "في اللحظة التي تعبر فيها حافة ثقب أسود لا ترتطم بجدار، ولا تسمع صوتًا، ولا تشعر بارتجاج. لا شيء يخبرك بأنك خرجت من هذا الكون إلى الأبد.\n\nهذا الفيلم يتبع رحلة سقوط كاملة إلى الثقب الأسود، مبنية على محاكاة أعدتها وكالة ناسا على حاسوب فائق: الكاميرا تبدأ على مسافة ٦٤٠ مليون كيلومتر، ثم تسقط نحوه، وتدور حوله مدارين كل منهما ٣٠ دقيقة، ثم تعبر الحافة. ومن لحظة عبور الحافة إلى المركز تستغرق المحاكاة ١٢٫٨ ثانية.\n\nالزمن نفسه يتغير: في محاكاة ناسا، رائد فضاء يقوم برحلة مدتها ست ساعات حول الثقب ويعود إلى سفينته، يجد زملاءه قد كبروا عليه ٣٦ دقيقة.\n\nالمصادر:\nمحاكاة ناسا للثقب الأسود (NASA Goddard, Black Hole Accretion Disk Visualization)\nصفحة الأسئلة الشائعة عن الثقوب السوداء على موقع ناسا (NASA, Black Holes FAQ)\n\nتنبيه: التعليق الصوتي في هذا الفيلم مولّد بالذكاء الاصطناعي.",
+   "source": null,
+   "topic": {
+    "kind": "deepsky-group",
+    "id": "bh",
+    "label": "الثقوب السوداء"
+   }
+  },
+  {
+   "id": "TXPCkE-nk_g",
+   "title": "لا محرك يصعد إلى الأمس",
+   "published": "2026-12-28T18:00:36+00:00",
+   "url": "https://www.youtube.com/watch?v=TXPCkE-nk_g",
+   "thumb": "https://i.ytimg.com/vi/TXPCkE-nk_g/hqdefault.jpg",
+   "summary": "جوه أفق الحدث، الاتجاه نحو المركز بيبقى هو المستقبل. لو حاولت تصعد، إنت بتحاول تسير إلى الأمس. الفيلم كامل (١٠:٢٨) — آخر رحلة داخل الثقب الأسود: المصادر: NASA — New NASA Black Hole Visualization Takes Viewers Beyond the…",
+   "desc": "جوه أفق الحدث، الاتجاه نحو المركز بيبقى هو المستقبل. لو حاولت تصعد، إنت بتحاول تسير إلى الأمس.\n\nالفيلم كامل (١٠:٢٨) — آخر رحلة داخل الثقب الأسود: https://youtu.be/yGYxi1IGNcg\n\nالمصادر:\nNASA — New NASA Black Hole Visualization Takes Viewers Beyond the Brink: https://science.nasa.gov/universe/black-holes/supermassive-black-holes/new-nasa-black-hole-visualization-takes-viewers-beyond-the-brink/\nNASA — What Happens When Something Gets Too Close to a Black Hole: https://science.nasa.gov/universe/what-happens-when-something-gets-too-close-to-a-black-hole/\n\nالحقوق: مشاهد الثقب الأسود من NASA Goddard Space Flight Center.\nالصوت مولّد بالذكاء الاصطناعي.",
+   "source": {
+    "name": "",
+    "url": "https://science.nasa.gov/universe/black-holes/supermassive-black-holes/new-nasa-black-hole-visualization-takes-viewers-beyond-the-brink/"
+   },
+   "topic": {
+    "kind": "deepsky-group",
+    "id": "bh",
+    "label": "الثقوب السوداء"
+   }
+  },
+  {
+   "id": "SC3trmNnbWo",
+   "title": "ماذا يحدث لو اختفى القمر فجأة؟",
+   "published": "2026-12-28T16:00:11+00:00",
+   "url": "https://www.youtube.com/watch?v=SC3trmNnbWo",
+   "thumb": "https://i.ytimg.com/vi/SC3trmNnbWo/hqdefault.jpg",
+   "summary": "اشترك في «لامبو» — حقيقة واحدة كل يوم عن الفضاء والمحيط. لو اختفى القمر الليلة، فلن يتوقف البحر. هذا أول ما يظنه الناس، وهو خطأ. القمر ليس زينة في السماء: غيابه تغيّر في ثلاثة أشياء — المد، وميل الأرض، ومدار القمر نفسه.…",
+   "desc": "اشترك في «لامبو» — حقيقة واحدة كل يوم عن الفضاء والمحيط.\n\nلو اختفى القمر الليلة، فلن يتوقف البحر. هذا أول ما يظنه الناس، وهو خطأ. القمر ليس زينة في السماء: غيابه تغيّر في ثلاثة أشياء — المد، وميل الأرض، ومدار القمر نفسه.\n\nالأرقام الواردة في الفيلم مأخوذة من:\n• المد يحدث بفعل القمر والشمس معًا، وقوة الشمس في المد نحو نصف قوة القمر، فينخفض المد إلى نحو النصف ولا يختفي.\n• ميل الأرض ٢٣٫٥ درجة ليس ثابتًا وحده: القمر هو الذي يثبّته، ومن دونه تترنح الأرض على محورها فتضطرب الفصول ويتغير المناخ.\n• القمر يبتعد عن الأرض ٣٫٨ سنتيمتر كل سنة، بسرعة نمو الأظافر، والقياس جاء من مرايا تركها رواد أبولو على سطحه.\n• أبولو ١١ وأبولو ١٤ تركا مئة موشور لكل واحد، وأبولو ١٥ ترك ثلاثمئة.\n• مسافة القمر عنا ٣٨٤ ألف كيلومتر، وفيها تتسع ثلاثون أرضًا بيننا وبينه.\n• نصف قطر القمر ١٧٤٠ كيلومترًا؛ ولو كانت الأرض بحجم عملة معدنية، لكان القمر بحجم حبة قهوة.\n• جاذبية القمر سدس جاذبية الأرض، ولهذا كان رواد الفضاء يقفزون على سطحه بدل أن يمشوا.\n\nالمصادر:\n• NASA — Moon Facts — https://science.nasa.gov/moon/facts/\n• NASA — Moon Formation — https://science.nasa.gov/moon/formation/\n• NASA — The Apollo Experiment That Keeps on Giving — https://www.nasa.gov/missions/apollo/apollo-11/the-apollo-experiment-that-keeps-on-giving/\n• NOAA — Tides and the Moon — https://oceanservice.noaa.gov/facts/moon-tide.html\n\nالصور والبيانات: NASA. محتوى NASA منشور للاستخدام العام (public domain).\n\nتنبيه: الفيلم لا يتوقع تاريخًا لاختفاء القمر؛ هو سؤال افتراضي لشرح دور القمر في المد وميل الأرض ومداره.\n\nتابع «لامبو» — حقيقة جديدة كل يوم، واشترك في القناة عشان يوصلك كل جديد.\n\nالفيلم الكامل: https://youtu.be/FpYny7pqkDw\n\n#القمر #المد_والجزر #الفضاء #علوم #لامبو\n\nمقالات وشرح أكتر: https://lampoblob.blogspot.com/2026/12/blog-post_411.html",
+   "source": {
+    "name": "",
+    "url": "https://science.nasa.gov/moon/facts/"
+   },
+   "topic": {
+    "kind": "body",
+    "id": "moon",
+    "label": "القمر"
+   }
+  },
+  {
+   "id": "ZlmCRl_DDY0",
+   "title": "جليد أوروبا: أخطبوط بيدوّر على ضوء",
+   "published": "2026-12-28T15:00:22+00:00",
+   "url": "https://www.youtube.com/watch?v=ZlmCRl_DDY0",
+   "thumb": "https://i.ytimg.com/vi/ZlmCRl_DDY0/hqdefault.jpg",
+   "summary": "لو أخذنا أخطبوطًا من الأرض ووضعناه في محيط تحت جليد أوروبا، قمر المشتري، لن يعيش يومًا واحدًا. لكن السؤال ليس عن يوم، بل عن مليون سنة: ماذا يبقى منه بعد كل هذا الوقت؟ سطح أوروبا جليد، وتحته محيط من ماء مالح فيه ضعف ماء…",
+   "desc": "لو أخذنا أخطبوطًا من الأرض ووضعناه في محيط تحت جليد أوروبا، قمر المشتري، لن يعيش يومًا واحدًا. لكن السؤال ليس عن يوم، بل عن مليون سنة: ماذا يبقى منه بعد كل هذا الوقت؟\n\nسطح أوروبا جليد، وتحته محيط من ماء مالح فيه ضعف ماء الأرض كله، ولا يصل إليه ضوء الشمس أبدًا. وعين الأخطبوط صنعت للضوء، وفي أوروبا لا ضوء.\n\nالمصادر: NASA و ESA (بيانات أوروبا وقشرة الجليد والمحيط)، ومشاهد تحت الماء: NOAA Ocean Exploration (public domain).\nبعض المشاهد مولّدة بالذكاء الاصطناعي.\nالصوت مولّد بالذكاء الاصطناعي.\nهذا محتوى تجربة فكرية مبنية على أرقام وكالة ناسا.\n\nتطبيق لامب بوك: https://omegalampo.itch.io/lampbook\n\nكل يوم معلومة جديدة عن الفضاء و أعماق البحر.\nاشترك فى القناة عشان يوصلك الجديد: https://www.youtube.com/@LampBookOfficial\n\nالفيلم الكامل: https://youtu.be/FpYny7pqkDw\n\nمقالات وشرح أكتر: https://lampoblob.blogspot.com/2026/12/blog-post_207.html",
+   "source": {
+    "name": null,
+    "url": "https://omegalampo.itch.io/lampbook"
+   },
+   "topic": {
+    "kind": "body",
+    "id": "europa",
+    "label": "أوروبا"
+   }
+  },
+  {
+   "id": "x6ypxvbJpYo",
+   "title": "التيار الساحب",
+   "published": "2026-12-28T14:00:28+00:00",
+   "url": "https://www.youtube.com/watch?v=x6ypxvbJpYo",
+   "thumb": "https://i.ytimg.com/vi/x6ypxvbJpYo/hqdefault.jpg",
+   "summary": "التيار الساحب تيار قوي يسحب السبّاح بعيدًا عن الشاطئ، ولا يظهر على سطح الماء. في هذا الفيديو نعرف كيف يتكوّن، وكيف نتعامل معه. الأرقام في الفيديو، وكلها من الإدارة الوطنية للمحيطات والغلاف الجوي الأمريكية (NOAA): • قد…",
+   "desc": "التيار الساحب تيار قوي يسحب السبّاح بعيدًا عن الشاطئ، ولا يظهر على سطح الماء. في هذا الفيديو نعرف كيف يتكوّن، وكيف نتعامل معه.\n\nالأرقام في الفيديو، وكلها من الإدارة الوطنية للمحيطات والغلاف الجوي الأمريكية (NOAA):\n• قد تصل سرعة التيار الساحب إلى ثمانية أقدام في الثانية، أسرع من سبّاح أولمبي.\n• تُقدّر NOAA عشرات الآلاف من عمليات الإنقاذ التي يقوم بها المنقذون سنويًا في الولايات المتحدة.\n• وتُقدّر NOAA نحو مئة حالة وفاة سنويًا بسبب التيارات الساحبة.\n• احتمال الغرق على شاطئ عليه منقذ واحد من ثمانية عشر مليونًا، نقلًا عن جمعية الإنقاذ الأمريكية (U.S. Lifesaving Association) عبر NOAA.\n\nالأرقام المذكورة كتقديرات هي تقديرات NOAA نفسها، وليست إحصاءً دقيقًا.\n\nالمصادر:\nhttps://oceanservice.noaa.gov/facts/ripcurrent.html\nhttps://www.weather.gov/safety/ripcurrent\n\nشاهد أيضًا: أعمق نقطة في المحيط — 10,935 مترًا تحت سطحك\nhttps://www.youtube.com/watch?v=vyuTNzmhQi8\n\nالصوت مولّد بالذكاء الاصطناعي.\nالموسيقى: everything_is_dead — «Cinematic Dark Ambient».\n\nتطبيق لامب بوك: https://omegalampo.itch.io/lampbook\n\n#التيار_الساحب #البحر #علوم",
+   "source": {
+    "name": "",
+    "url": "https://oceanservice.noaa.gov/facts/ripcurrent.html"
+   },
+   "topic": null
+  },
+  {
+   "id": "WUn7BfLCN6Y",
+   "title": "مفارقة المعلومات: المعلومة اللى دخلت الثقب",
+   "published": "2026-12-28T13:00:10+00:00",
+   "url": "https://www.youtube.com/watch?v=WUn7BfLCN6Y",
+   "thumb": "https://i.ytimg.com/vi/WUn7BfLCN6Y/hqdefault.jpg",
+   "summary": "فيه حاجات لسه مش عارفينها: إيه اللى جوه أفق الحدث بالظبط، وإيه مصير المعلومة اللى دخلت الثقب — المسألة اللى اسمها مفارقة المعلومات. وكمان مش عارفين إزاى الثقوب السوداء فائقة الكتلة كبرت بالسرعة دى. دى أسئلة مفتوحة، مش…",
+   "desc": "فيه حاجات لسه مش عارفينها: إيه اللى جوه أفق الحدث بالظبط، وإيه مصير المعلومة اللى دخلت الثقب — المسألة اللى اسمها مفارقة المعلومات.\nوكمان مش عارفين إزاى الثقوب السوداء فائقة الكتلة كبرت بالسرعة دى. دى أسئلة مفتوحة، مش إجابات.\n\nكل يوم معلومة جديدة عن الفضاء و أعماق البحر.\nاشترك فى القناة عشان يوصلك الجديد: https://www.youtube.com/@LampBookOfficial\nالفيلم الكامل: https://youtu.be/FpYny7pqkDw\n\nمقالات وشرح أكتر: https://lampoblob.blogspot.com/2026/12/blog-post_25.html",
+   "source": {
+    "name": null,
+    "url": "https://www.youtube.com/@LampBookOfficial"
+   },
+   "topic": {
+    "kind": "deepsky-group",
+    "id": "bh",
+    "label": "الثقوب السوداء"
+   }
+  },
+  {
+   "id": "ZUpHqKq563A",
+   "title": "كويكب بينو: صخرة ناسا راقبتها سنين",
+   "published": "2026-12-28T12:00:16+00:00",
+   "url": "https://www.youtube.com/watch?v=ZUpHqKq563A",
+   "thumb": "https://i.ytimg.com/vi/ZUpHqKq563A/hqdefault.jpg",
+   "summary": "بينو كويكب صغير قريب من الأرض، عرضه نحو نصف كيلومتر عند خط استوائه، ويقترب من الأرض كل ست سنوات حتى مسافة ٢٩٩ ألف كيلومتر تقريبًا. صخور بينو تكوّنت قبل نحو ٤٫٦ مليار سنة على عالم قديم تحطّم، ثم تجمّع بينو من بقاياه قبل…",
+   "desc": "بينو كويكب صغير قريب من الأرض، عرضه نحو نصف كيلومتر عند خط استوائه، ويقترب من الأرض كل ست سنوات حتى مسافة ٢٩٩ ألف كيلومتر تقريبًا.\n\nصخور بينو تكوّنت قبل نحو ٤٫٦ مليار سنة على عالم قديم تحطّم، ثم تجمّع بينو من بقاياه قبل مليار إلى ملياري سنة. ولهذا يعتبره العلماء كبسولة زمن من بداية النظام الشمسي.\n\nولهذا السبب أيضًا تراقبه ناسا ضمن برنامج الدفاع الكوكبي: معرفة مدار الكويكب وتكوينه هى أول خطوة لفهم أى خطر مستقبلى.\n\nالمصدر:\nhttps://science.nasa.gov/solar-system/asteroids/101955-bennu/\n\nالصور من أرشيف ناسا (NASA/Goddard/University of Arizona). التعليق الصوتي مُولَّد بالذكاء الاصطناعي.\n\nالفيلم الكامل: https://youtu.be/FpYny7pqkDw\n\n#Shorts",
+   "source": {
+    "name": "",
+    "url": "https://science.nasa.gov/solar-system/asteroids/101955-bennu/"
+   },
+   "topic": {
+    "kind": "space",
+    "id": "space",
+    "label": "كويكبات ونيازك"
+   }
+  },
   {
    "id": "3TYulWu3oFI",
    "title": "تموت قبل أن تصل",
