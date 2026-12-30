@@ -1,8 +1,9 @@
 name: sync-feed
 
+# Duplicate of sync-treasures (which runs sync/daily.py daily and merges). Left here
+# with no schedule on purpose: the daily job owns the feed, and two writers to feed.json
+# only create churn. Manual runs only.
 on:
-  schedule:
-    - cron: '*/30 * * * *'
   workflow_dispatch:
 
 permissions:
