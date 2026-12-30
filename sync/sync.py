@@ -41,15 +41,29 @@ def fetch(url, timeout=30):
 
 
 def alive(video_id):
-    """A public, playable video answers oEmbed with JSON; a dead or private one 404s."""
+    """What YouTube says about one video: "ok", "dead" or "restricted".
+
+    The three cases are NOT the same thing and must not be treated as one:
+      ok          oEmbed answered with JSON -> public and playable
+      dead        404 -> the video does not exist any more (deleted)
+      restricted  401 / 403 -> the video exists but is not public (private, unlisted
+                  in a way that blocks embedding, or region/age blocked). It must not
+                  be shown in the app, but it is not gone: it may come back.
+    Anything else (network error, 5xx) is treated as "ok" so a flaky call never
+    deletes a good video from the feed.
+    """
     q = urllib.parse.quote("https://www.youtube.com/watch?v=" + video_id, safe="")
     try:
         body = fetch("https://www.youtube.com/oembed?format=json&url=" + q, timeout=20)
-        return '"title"' in body
-    except urllib.error.HTTPError:
-        return False
+        return "ok" if '"title"' in body else "restricted"
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return "dead"
+        if e.code in (401, 403):
+            return "restricted"
+        return "ok"
     except Exception:
-        return True
+        return "ok"
 
 
 def clean(text):
@@ -236,13 +250,18 @@ def main():
     xml_text = fetch(RSS_URL)
     root = ET.fromstring(xml_text)
 
-    videos, dropped = [], []
+    videos, dropped, hidden = [], [], []
     for e in root.findall("a:entry", NS):
         vid = e.findtext("yt:videoId", namespaces=NS)
         if not vid:
             continue
-        if not alive(vid):
+        state = alive(vid)
+        if state == "dead":
             dropped.append(vid)
+            continue
+        if state == "restricted":
+            # exists but not public: keep it out of the app, remember why
+            hidden.append({"id": vid, "status": 401})
             continue
         title = clean(e.findtext("a:title", namespaces=NS))
         desc = e.findtext("m:group/m:description", namespaces=NS) or ""
@@ -259,12 +278,28 @@ def main():
             "topic": pick_topic(title, desc, rules),
         })
 
+    # Keep what the RSS window no longer carries: the channel has more videos than the
+    # 15 the feed returns, and a video that scrolled out must not vanish from the app.
+    try:
+        with open(os.path.join(ROOT, "feed.json"), encoding="utf-8") as f:
+            old_videos = json.load(f).get("videos") or []
+    except Exception:
+        old_videos = []
+    have = {v["id"] for v in videos}
+    skip = set(dropped) | {h["id"] for h in hidden}
+    kept = [v for v in old_videos if v.get("id") and v["id"] not in have and v["id"] not in skip]
+    if kept:
+        videos.extend(kept)
+        print("kept %d videos the RSS window no longer returns" % len(kept))
+
     videos.sort(key=lambda v: v["published"] or "", reverse=True)
     feed = {
         "channel": {"id": CHANNEL_ID, "name": CHANNEL_NAME, "url": CHANNEL_URL},
         "updated": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
         "count": len(videos),
         "videos": videos,
+        "hidden": hidden,
+        "dead": dropped,
     }
 
     bind_treasures(videos)
