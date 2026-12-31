@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T10:57:24+00:00",
+ "updated": "2026-12-31T11:17:52+00:00",
  "note": "كنوز التطبيق: كل حاجة اتكلمنا عنها في فيديو وبتتحط في مكانها الحقيقي. الإحداثيات حقيقية ومصدرها مكتوب معاها. الكنز المخفي (live=false) مبيظهرش في التطبيق غير لما الفيديو بتاعه ينشر — الربط بـvideoId مش بالعنوان.",
  "treasures": [
   {
@@ -30,7 +30,7 @@
    "riddle": "حاجة البشر سابوها وهي لسه شغالة",
    "t": 8,
    "model": "candle",
-   "visible": true
+   "visible": "ok"
   },
   {
    "id": "europa-ocean",
@@ -62,7 +62,7 @@
    "riddle": "بحر كامل تحت قشرة متجمّدة — والسماء فوقه مفيهاش هواء",
    "t": 0,
    "model": "europa",
-   "visible": true
+   "visible": "ok"
   },
   {
    "id": "pacific-oxygen",
@@ -93,7 +93,7 @@
    "riddle": "نفس واحد من كل تلاتة بيطلع من مكان واحد في البحر",
    "t": 25,
    "model": "oxygen",
-   "visible": true
+   "visible": "ok"
   },
   {
    "id": "titan-lake",
@@ -125,7 +125,7 @@
    "riddle": "حاجة سائلة في مكان مش المفروض يكون فيه سائل",
    "t": 6,
    "model": "titan",
-   "visible": true
+   "visible": "ok"
   },
   {
    "id": "io-tvashtar",
@@ -156,7 +156,7 @@
    "bound_at": "2026-12-30T10:57:23+00:00",
    "riddle": "نافورة بتطلع لفوق مئات الكيلومترات من جسم لونه أصفر",
    "t": null,
-   "visible": true
+   "visible": "ok"
   },
   {
    "id": "pluto-sputnik",
@@ -186,7 +186,7 @@
    "bound_at": null,
    "riddle": "قلب متجمّد على جسم صغير أوي، على آخر الدنيا",
    "t": null,
-   "visible": true
+   "visible": "ok"
   },
   {
    "id": "mercury-caloris",
@@ -217,7 +217,7 @@
    "riddle": "في أحر كوكب، مكان ما شافش الشمس ولا مرة — يمكن فيه مية متجمدة",
    "t": 20,
    "where": "في فوهات قطب عطارد",
-   "visible": true
+   "visible": "ok"
   },
   {
    "id": "jupiter-grs",
@@ -247,7 +247,7 @@
    "bound_at": null,
    "riddle": "عاصفة أكبر من الأرض شغالة من مئات السنين",
    "t": null,
-   "visible": true
+   "visible": "ok"
   },
   {
    "id": "earth-aurora",
@@ -306,7 +306,7 @@
    "bound_at": null,
    "riddle": "أطول جبل في المجموعة الشمسية كلها — تلات مرات إيفرست",
    "t": null,
-   "visible": true
+   "visible": "ok"
   },
   {
    "id": "earth-night-migration",
@@ -366,7 +366,7 @@
    "bound_at": "2026-12-12T11:57:32+00:00",
    "riddle": "ضوء في سما كوكب أحمر، ومحدش كان متوقع يلاقيه",
    "t": 6,
-   "visible": true
+   "visible": "ok"
   },
   {
    "id": "sun-spots",
@@ -397,7 +397,7 @@
    "riddle": "بقع سودا على ألمع حاجة في السما",
    "t": 8,
    "model": "spots",
-   "visible": true
+   "visible": "ok"
   },
   {
    "id": "bh-lens",
@@ -429,7 +429,7 @@
    "bound_at": null,
    "riddle": "مفيش حاجة بتخرج منه، ولا حتى الضوء — ومع كده شكله حلقة من نور",
    "t": 14,
-   "visible": true
+   "visible": "ok"
   },
   {
    "id": "deep-dandelion",
@@ -460,7 +460,7 @@
    "riddle": "مش كائن واحد — مستعمرة، وبتعيش في مكان ما شافش نور ولا مرة",
    "t": 1.0,
    "where": "في أعماق المحيط",
-   "visible": true
+   "visible": "ok"
   },
   {
    "id": "europa-octopus",
@@ -491,7 +491,7 @@
    "riddle": "مخلوق أرضي اتغيّر تحت جليد قمر بعيد",
    "t": 0,
    "model": "europa",
-   "visible": false
+   "visible": "restricted"
   },
   {
    "id": "glass-squid",
@@ -522,7 +522,7 @@
    "riddle": "كائن تقدر تشوف اللي جواه من غير ما تفتحه",
    "t": 0,
    "where": "في أعماق المحيط",
-   "visible": true
+   "visible": "ok"
   },
   {
    "id": "pluto-nitrogen",
@@ -553,7 +553,7 @@
    "riddle": "غاز متجمد على كوكب قزم وبيتحرك بين السطح والسماء",
    "t": 0,
    "where": "على سطح بلوتو",
-   "visible": true
+   "visible": "ok"
   },
   {
    "id": "kilauea",
@@ -584,7 +584,7 @@
    "riddle": "نافورة من نار طولها أكتر من برج إيفل",
    "t": 0,
    "where": "على سطح الأرض",
-   "visible": true
+   "visible": "ok"
   },
   {
    "id": "chimera",
@@ -615,7 +615,7 @@
    "riddle": "سمكة من غير عظمة واحدة",
    "t": 0,
    "where": "في أعماق المحيط",
-   "visible": false
+   "visible": "restricted"
   },
   {
    "id": "mars-rocks",
@@ -646,7 +646,7 @@
    "riddle": "حجارة على كوكب أحمر بتحكي تاريخ الماء",
    "t": 0,
    "where": "على سطح المريخ",
-   "visible": true
+   "visible": "ok"
   },
   {
    "id": "titan-map",
@@ -677,7 +677,7 @@
    "riddle": "قمر ات رسم سطحه من غير ما حد ينزل عليه",
    "t": 0,
    "where": "على سطح تيتان",
-   "visible": false
+   "visible": "restricted"
   },
   {
    "id": "mercury-craters",
@@ -707,7 +707,7 @@
    "t": 1.5,
    "where": "على سطح عطارد",
    "hidden": true,
-   "visible": true,
+   "visible": "ok",
    "videoId": "l8zkXXw56cI"
   },
   {
@@ -741,7 +741,7 @@
    "where": "في أعماق المحيط",
    "flat": "<svg viewBox=\"0 0 360 420\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"الأخطبوط بثلاث قلوب\"><rect width=\"360\" height=\"420\" fill=\"#0b1026\"/><circle cx=\"52\" cy=\"46\" r=\"2.2\" fill=\"#3d4a7a\"/><circle cx=\"306\" cy=\"64\" r=\"1.9\" fill=\"#3d4a7a\"/><circle cx=\"268\" cy=\"34\" r=\"1.5\" fill=\"#2c3763\"/><circle cx=\"92\" cy=\"104\" r=\"1.5\" fill=\"#2c3763\"/>\n<circle cx=\"180\" cy=\"210\" r=\"72\" fill=\"#8f6ad6\"/>\n<circle cx=\"156\" cy=\"196\" r=\"10\" fill=\"#0b1026\"/><circle cx=\"204\" cy=\"196\" r=\"10\" fill=\"#0b1026\"/>\n<path d=\"M120 260 q-24 54 -58 66 M150 272 q-12 56 -34 76 M210 272 q12 56 34 76 M240 260 q24 54 58 66\" stroke=\"#8f6ad6\" stroke-width=\"16\" fill=\"none\" stroke-linecap=\"round\"/>\n<path d=\"M146 116 q10 -12 20 0 q10 -12 20 0 q0 16 -20 28 q-20 -12 -20 -28z\" fill=\"#e2564f\"/>\n<path d=\"M96 96 q7 -9 15 0 q7 -9 15 0 q0 12 -15 21 q-15 -9 -15 -21z\" fill=\"#e2564f\"/>\n<path d=\"M234 100 q7 -9 15 0 q7 -9 15 0 q0 12 -15 21 q-15 -9 -15 -21z\" fill=\"#e2564f\"/></svg>",
    "model": "flat",
-   "visible": true
+   "visible": "ok"
   },
   {
    "id": "venera-7",
@@ -772,7 +772,7 @@
    "t": 1.0,
    "where": "على سطح الزهرة",
    "hidden": true,
-   "visible": true,
+   "visible": "ok",
    "videoId": "QncwfOgg9oI"
   }
  ]
