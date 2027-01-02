@@ -22,6 +22,8 @@ from datetime import datetime, timezone
 CHANNEL_ID = "UCy_z3vKMnY2cr0rd94JVSKw"
 CHANNEL_NAME = "LampBook"
 CHANNEL_URL = "https://www.youtube.com/@LampBookOfficial"
+# تنبيه: @lampbook_ar = UCcqdwQ8Gxp-BVVdO1Lv01cQ قناة أخرى بنفس الاسم، ليست قناتنا،
+# ولا تُستخدم ولا تُذكر فى أى رابط. قناتنا هى CHANNEL_ID فوق.
 RSS_URL = "https://www.youtube.com/feeds/videos.xml?channel_id=" + CHANNEL_ID
 UA = "LampBookFeed/1.0 (+https://github.com/omegalampo7-ops/lampbook-feed)"
 NS = {
